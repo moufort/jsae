@@ -1,4 +1,5 @@
 import { io } from 'socket.io-client';
+import Player from '../../server/Player/Player.js';
 
 const socket = io();
 
@@ -24,3 +25,16 @@ fond.src = './image/fond.jpg';
 fond.addEventListener('load', event => {
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
 });
+const joueur = new Player(userName, './image/joueur.webp');
+const avatar = new Image();
+avatar.src = joueur.avatarURL;
+avatar.addEventListener('load', event => {
+	context.drawImage(avatar, joueur.position[0], joueur.position[1]);
+});
+
+function render() {
+	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
+	context.drawImage(avatar, joueur.position[0], joueur.position[1]);
+	requestAnimationFrame(render);
+}
+render();
