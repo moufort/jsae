@@ -77,12 +77,16 @@ avatar.addEventListener('load', event => {
 		joueur.move(direction);
 	}, 1000 / 60);
 });
-
+const feu = new Image();
+feu.src = './image/feu.png';
 function render() {
+	shoot1.move();
+	shoot2.move();
+	shoot3.move();
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
-	context.drawImage(avatar, joueur.position[0], joueur.position[1]);
-	context.drawImage(shoot1, shoot1.position[0], shoot1.position[1]);
-	context.drawImage(shoot2, shoot2.position[0], shoot2.position[1]);
-	context.drawImage(shoot3, shoot3.position[0], shoot3.position[1]);
+	context.drawImage(avatar, joueur.position[0], joueur.position[1], 100, 45);
+	context.drawImage(feu, shoot1.position[0], shoot1.position[1], 10, 10);
+	context.drawImage(feu, shoot2.position[0], shoot2.position[1], 10, 10);
+	context.drawImage(feu, shoot3.position[0], shoot3.position[1], 10, 10);
 	requestAnimationFrame(render);
 }
