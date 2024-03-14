@@ -6,14 +6,14 @@ export default class Player {
 		this.speed = 3;
 	}
 
-	move(directionX, directionY) {
-		if (directionY == 'ArrowUp')
+	move(direction) {
+		if (direction[3] == 'ArrowUp')
 			this.position[1] = this.position[1] - this.speed;
-		else if (directionY == 'ArrowDown')
+		if (direction[2] == 'ArrowDown')
 			this.position[1] = this.position[1] + this.speed;
-		else if (directionX == 'ArrowLeft')
+		if (direction[1] == 'ArrowLeft')
 			this.position[0] = this.position[0] - this.speed;
-		else if (directionX == 'ArrowRight')
+		if (direction[0] == 'ArrowRight')
 			this.position[0] = this.position[0] + this.speed;
 	}
 }

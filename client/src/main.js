@@ -25,22 +25,21 @@ fond.src = './image/fond.jpg';
 fond.addEventListener('load', event => {
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
 });
-let directionX;
-let directionY;
+const direction = [4];
 document.addEventListener('keydown', e => {
 	console.log(e.key);
 	switch (e.key) {
 		case 'ArrowRight':
-			directionX = e.key;
+			direction[0] = e.key;
 			break;
 		case 'ArrowLeft':
-			directionX = e.key;
+			direction[1] = e.key;
 			break;
 		case 'ArrowDown':
-			directionY = e.key;
+			direction[2] = e.key;
 			break;
 		case 'ArrowUp':
-			directionY = e.key;
+			direction[3] = e.key;
 			break;
 		default:
 			break;
@@ -49,16 +48,16 @@ document.addEventListener('keydown', e => {
 document.addEventListener('keyup', e => {
 	switch (e.key) {
 		case 'ArrowRight':
-			directionX = '';
+			direction[0] = '';
 			break;
 		case 'ArrowLeft':
-			directionX = '';
+			direction[1] = '';
 			break;
 		case 'ArrowDown':
-			directionY = '';
+			direction[2] = '';
 			break;
 		case 'ArrowUp':
-			directionY = '';
+			direction[3] = '';
 			break;
 		default:
 			break;
@@ -72,7 +71,7 @@ avatar.addEventListener('load', event => {
 });
 
 function render() {
-	joueur.move(directionX, directionY);
+	joueur.move(direction);
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
 	context.drawImage(avatar, joueur.position[0], joueur.position[1]);
 	requestAnimationFrame(render);
