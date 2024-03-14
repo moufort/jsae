@@ -1,5 +1,6 @@
 import { io } from 'socket.io-client';
 import Player from '../../server/Player/Player.js';
+import Shoot from '../../server/Obstacle/EnnemyShoot.js';
 
 const socket = io();
 
@@ -64,6 +65,9 @@ document.addEventListener('keyup', e => {
 	}
 });
 const joueur = new Player(userName, './image/joueur.webp');
+const shoot1 = new Shoot(200);
+const shoot2 = new Shoot(400);
+const shoot3 = new Shoot(300);
 const avatar = new Image();
 avatar.src = joueur.avatarURL;
 avatar.addEventListener('load', event => {
@@ -76,6 +80,9 @@ avatar.addEventListener('load', event => {
 
 function render() {
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
-	context.drawImage(avatar, joueur.position[0], joueur.position[1], 45, 100);
+	context.drawImage(avatar, joueur.position[0], joueur.position[1]);
+	context.drawImage(shoot1, shoot1.position[0], shoot1.position[1]);
+	context.drawImage(shoot2, shoot2.position[0], shoot2.position[1]);
+	context.drawImage(shoot3, shoot3.position[0], shoot3.position[1]);
 	requestAnimationFrame(render);
 }
