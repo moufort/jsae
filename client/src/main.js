@@ -68,12 +68,14 @@ const avatar = new Image();
 avatar.src = joueur.avatarURL;
 avatar.addEventListener('load', event => {
 	context.drawImage(avatar, joueur.position[0], joueur.position[1]);
+	render();
+	setInterval(function () {
+		joueur.move(direction);
+	}, 1000 / 60);
 });
 
 function render() {
-	joueur.move(direction);
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
-	context.drawImage(avatar, joueur.position[0], joueur.position[1]);
+	context.drawImage(avatar, joueur.position[0], joueur.position[1], 45, 100);
 	requestAnimationFrame(render);
 }
-render();
