@@ -1,9 +1,10 @@
 export default class Player {
-	constructor(name, avatarURL) {
+	constructor(name, avatarURL, playerID) {
 		this.name = name;
 		this.avatarURL = avatarURL;
 		this.position = [0, 0]; // x et y
 		this.speed = 3;
+		this.playerID = playerID;
 	}
 
 	move(direction) {

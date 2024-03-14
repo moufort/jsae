@@ -3,6 +3,9 @@ import http from 'http';
 import { env } from 'node:process';
 import express from 'express';
 import { Server as IOServer } from 'socket.io';
+import Player from './Player/Player.js';
+import expressStatusMonitor from 'express-status-monitor';
+// permet d'avoir une page http://localhost/status pour suivre la consommation mémoire/cpu/etc.
 
 const firstName = argv[2];
 const fileOptions = { root: process.cwd() };
@@ -10,25 +13,76 @@ const fileOptions = { root: process.cwd() };
 const port = env.PORT || 8080;
 
 const app = express();
+
+//Crée le serveur HTTP
 const httpServer = http.createServer(app);
 
-const io = new IOServer(httpServer);
+const io = new IOServer(httpServer, {
+	// pour permettre à express-status-monitor de fonctionner
+	// cf. https://github.com/RafalWilinski/express-status-monitor/issues/181#issuecomment-1086649762
+	allowEIO3: true,
+});
+
+// SERT pour afficher le status du site web
+app.use(expressStatusMonitor({ websocket: io }));
+
+// Crée une liste de joueur
+const playerList = [];
+
+//Se lance quand un joueur se connecte
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
+	// Crée un avatar quand un joueur se connect avec ses info
+	socket.on('userName', userName => {
+		playerList.push(new Player(userName, './image/joueur.webp', socket.id));
+		//Envoie au joueur les informations de son propres avatars
+		socket.emit('init', playerList[0]);
+	});
+
+	// Quand un
+	socket.on('directionPlayerMove', direction => {
+		for (let i = 0; i < playerList.length; i++) {
+			if (playerList[i].playerId == socket.id) {
+				console.log(
+					'old position x:' +
+						playerList[i].position[0] +
+						' && y:' +
+						playerList[i].position[1]
+				);
+				playerList[i].move(direction);
+				console.log(
+					'old position x:' +
+						playerList[i].position[0] +
+						' && y:' +
+						playerList[i].position[1]
+				);
+			}
+		}
+	});
+
+	//Se lance quand un joueur se deconnecte
 	socket.on('disconnect', () => {
 		console.log(`Déconnexion du client ${socket.id}`);
 	});
 });
 
+// Sert à envoyer toutes les info à tous les joueurs
+function sendInfo() {
+	io.emit('Joueurs', playerList);
+}
+
+setInterval(sendInfo, 100);
+
 app.use(express.static('./client/public/'));
 
-app.use((req, res, next) => {
-	res.statusCode = 200;
-	res.setHeader('Content-Type', 'text/plain');
-	next(); // passe au middleware suivant
-});
+// app.use((req, res, next) => {
+// 	res.statusCode = 200;
+// 	res.setHeader('Content-Type', 'text/plain');
+// 	next(); // passe au middleware suivant
+// });
 
+// port d'écoute"
 httpServer.listen(port, () => {
 	console.log(`Think ${firstName}, Think !`);
 	console.log(`HOME ${port}`);
