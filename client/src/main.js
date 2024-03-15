@@ -22,14 +22,15 @@ socket.emit('userName', userName);
 
 const startButton = document.querySelector('.startButton');
 
-startButton.addEventListener('click', event => {
+startButton.addEventListener('click', () => {
 	canvas.style.display = 'block';
+	render();
 });
 
 const fond = new Image();
 fond.src = './image/fond.jpg';
 
-fond.addEventListener('load', event => {
+fond.addEventListener('load', () => {
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
 });
 
@@ -74,20 +75,22 @@ document.addEventListener('keyup', e => {
 	}
 });
 
-// let joueur;
+let joueur;
 socket.on('init', player => {
 	avatar.src = player.avatarURL;
-	avatar.addEventListener('load', event => {
-		context.drawImage(avatar, player.position[0], player.position[1]);
-		// joueur = new Player(player.name, player.avatarURL, player.playerID);
-		render();
-		setInterval(function () {
+	avatar.addEventListener('load', () => {
+		joueur = new Player(player.name, player.avatarURL, player.playerID);
+
+		setInterval(
 			// joueur.move(direction);
-			socket.emit('directionPlayerMove', direction);
-		}, 50);
+			emitDirection,
+			1000 / 60
+		);
 	});
 });
-
+function emitDirection() {
+	socket.emit('directionPlayerMove', direction);
+}
 // const shoot1 = new Shoot(200);
 // const shoot2 = new Shoot(400);
 // const shoot3 = new Shoot(300);
@@ -112,10 +115,11 @@ function render() {
 		// shoot1.move();
 		// shoot2.move();
 		// shoot3.move();
-		// // context.drawImage(avatar, joueur.position[0], joueur.position[1], 100, 45);
 		// context.drawImage(feu, shoot1.position[0], shoot1.position[1], 10, 10);
 		// context.drawImage(feu, shoot2.position[0], shoot2.position[1], 10, 10);
 		// context.drawImage(feu, shoot3.position[0], shoot3.position[1], 10, 10);
 	});
+	//context.drawImage(avatar, joueur.position[0], joueur.position[1], 100, 45);
+
 	requestAnimationFrame(render);
 }

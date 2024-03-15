@@ -37,28 +37,29 @@ io.on('connection', socket => {
 	socket.on('userName', userName => {
 		playerList.push(new Player(userName, './image/joueur.webp', socket.id));
 		//Envoie au joueur les informations de son propres avatars
-		socket.emit('init', playerList[0]);
-	});
-
-	// Quand un
-	socket.on('directionPlayerMove', direction => {
-		for (let i = 0; i < playerList.length; i++) {
-			if (playerList[i].playerId == socket.id) {
-				console.log(
-					'old position x:' +
-						playerList[i].position[0] +
-						' && y:' +
-						playerList[i].position[1]
-				);
-				playerList[i].move(direction);
-				console.log(
-					'old position x:' +
-						playerList[i].position[0] +
-						' && y:' +
-						playerList[i].position[1]
-				);
+		socket.emit('init', playerList[playerList.length - 1]);
+		// Quand un
+		socket.on('directionPlayerMove', direction => {
+			for (let i = 0; i < playerList.length; i++) {
+				if (playerList[i].playerID === socket.id) {
+					// console.log(
+					// 	'old position x:' +
+					// 		playerList[i].position[0] +
+					// 		' && y:' +
+					// 		playerList[i].position[1]
+					// );
+					playerList[i].move(direction);
+					// console.log(
+					// 	'old position x:' +
+					// 		playerList[i].position[0] +
+					// 		' && y:' +
+					// 		playerList[i].position[1]
+					// );
+				}
 			}
-		}
+		});
+
+		setInterval(sendInfo, 1000 / 10);
 	});
 
 	//Se lance quand un joueur se deconnecte
@@ -71,8 +72,6 @@ io.on('connection', socket => {
 function sendInfo() {
 	io.emit('Joueurs', playerList);
 }
-
-setInterval(sendInfo, 100);
 
 app.use(express.static('./client/public/'));
 
