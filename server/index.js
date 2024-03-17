@@ -33,43 +33,56 @@ const playerList = [];
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
+	let playerplace;
+
 	// Crée un avatar quand un joueur se connect avec ses info
 	socket.on('userName', userName => {
-		playerList.push(new Player(userName, './image/joueur.webp', socket.id));
+		playerplace = playerList.push(new Player(userName, './image/joueur.webp', socket.id)) -1;
 		//Envoie au joueur les informations de son propres avatars
 		socket.emit('init', playerList[playerList.length - 1]);
 		// Quand un
 		socket.on('directionPlayerMove', direction => {
-			for (let i = 0; i < playerList.length; i++) {
-				if (playerList[i].playerID === socket.id) {
+			// for (let i = 0; i < playerList.length; i++) {
+			// 	if (playerList[i].playerID === socket.id) {
 					// console.log(
 					// 	'old position x:' +
 					// 		playerList[i].position[0] +
 					// 		' && y:' +
 					// 		playerList[i].position[1]
 					// );
-					playerList[i].move(direction);
+					playerList[playerplace].move(direction);
 					// console.log(
 					// 	'old position x:' +
 					// 		playerList[i].position[0] +
 					// 		' && y:' +
 					// 		playerList[i].position[1]
 					// );
-				}
-			}
+			// 	}
+			// }
+			// socket.emit('Joueurs', playerList);
+			// console.log(`Liste des joueurs : ${playerList}`);	
 		});
-
-		setInterval(sendInfo, 1000 / 10);
 	});
 
 	//Se lance quand un joueur se deconnecte
 	socket.on('disconnect', () => {
 		console.log(`Déconnexion du client ${socket.id}`);
+		// playerList.splice(playerplace);
+		// playerList.
+		// for (let i = playerplace; i < playerList.length; i++) {
+
+		// }
 	});
 });
 
+setInterval(
+	sendInfo,
+	1000 / 60
+);
+
 // Sert à envoyer toutes les info à tous les joueurs
 function sendInfo() {
+	console.log(`Liste des joueurs : ${playerList}`);
 	io.emit('Joueurs', playerList);
 }
 

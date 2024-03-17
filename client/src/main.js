@@ -54,6 +54,8 @@ document.addEventListener('keydown', e => {
 		default:
 			break;
 	}
+
+	// 
 });
 
 document.addEventListener('keyup', e => {
@@ -89,7 +91,11 @@ socket.on('init', player => {
 	});
 });
 function emitDirection() {
-	socket.emit('directionPlayerMove', direction);
+	// if(direction[0] == '' && direction[1] == '' && direction[2] == '' && direction[3] == ''){
+		socket.emit('directionPlayerMove', direction);
+	// }
+	
+	// VOIR POUR EMMTRE UNIQUEMENT LORSQUE L'ON APPUIE SUR UNE TOUCHE
 }
 // const shoot1 = new Shoot(200);
 // const shoot2 = new Shoot(400);
@@ -99,27 +105,47 @@ const avatar = new Image();
 // const feu = new Image();
 // feu.src = './image/feu.png';
 
-function render() {
-	socket.on('Joueurs', playerList => {
-		context.clearRect(0, 0, canvas.width, canvas.height);
-		context.drawImage(fond, 0, 0, canvas.width, canvas.height);
-		playerList.forEach(player => {
-			context.drawImage(
-				avatar,
-				player.position[0],
-				player.position[1],
-				100,
-				45
-			);
-		});
-		// shoot1.move();
-		// shoot2.move();
-		// shoot3.move();
-		// context.drawImage(feu, shoot1.position[0], shoot1.position[1], 10, 10);
-		// context.drawImage(feu, shoot2.position[0], shoot2.position[1], 10, 10);
-		// context.drawImage(feu, shoot3.position[0], shoot3.position[1], 10, 10);
-	});
-	//context.drawImage(avatar, joueur.position[0], joueur.position[1], 100, 45);
+// function render() {
+// 	socket.on('Joueurs', playerList => {
+// 		context.clearRect(0, 0, canvas.width, canvas.height);
+// 		context.drawImage(fond, 0, 0, canvas.width, canvas.height);
+// 		playerList.forEach(player => {
+// 			context.drawImage(
+// 				avatar,
+// 				player.position[0],
+// 				player.position[1],
+// 				100,
+// 				45
+// 			);
+// 		});
+// 		// shoot1.move();
+// 		// shoot2.move();
+// 		// shoot3.move();
+// 		// context.drawImage(feu, shoot1.position[0], shoot1.position[1], 10, 10);
+// 		// context.drawImage(feu, shoot2.position[0], shoot2.position[1], 10, 10);
+// 		// context.drawImage(feu, shoot3.position[0], shoot3.position[1], 10, 10);
+// 	});
+// 	//context.drawImage(avatar, joueur.position[0], joueur.position[1], 100, 45);
 
-	requestAnimationFrame(render);
-}
+// 	requestAnimationFrame(render);
+// }
+
+socket.on('Joueurs', playerList => {
+	context.clearRect(0, 0, canvas.width, canvas.height);
+	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
+	playerList.forEach(player => {
+		context.drawImage(
+			avatar,
+			player.position[0],
+			player.position[1],
+			100,
+			45
+		);
+	});
+	// shoot1.move();
+	// shoot2.move();
+	// shoot3.move();
+	// context.drawImage(feu, shoot1.position[0], shoot1.position[1], 10, 10);
+	// context.drawImage(feu, shoot2.position[0], shoot2.position[1], 10, 10);
+	// context.drawImage(feu, shoot3.position[0], shoot3.position[1], 10, 10);
+});
