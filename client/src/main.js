@@ -55,7 +55,7 @@ document.addEventListener('keydown', e => {
 			break;
 	}
 
-	// 
+	//
 });
 
 document.addEventListener('keyup', e => {
@@ -92,9 +92,9 @@ socket.on('init', player => {
 });
 function emitDirection() {
 	// if(direction[0] == '' && direction[1] == '' && direction[2] == '' && direction[3] == ''){
-		socket.emit('directionPlayerMove', direction);
+	socket.emit('directionPlayerMove', direction);
 	// }
-	
+
 	// VOIR POUR EMMTRE UNIQUEMENT LORSQUE L'ON APPUIE SUR UNE TOUCHE
 }
 // const shoot1 = new Shoot(200);
@@ -105,43 +105,27 @@ const avatar = new Image();
 // const feu = new Image();
 // feu.src = './image/feu.png';
 
-// function render() {
-// 	socket.on('Joueurs', playerList => {
-// 		context.clearRect(0, 0, canvas.width, canvas.height);
-// 		context.drawImage(fond, 0, 0, canvas.width, canvas.height);
-// 		playerList.forEach(player => {
-// 			context.drawImage(
-// 				avatar,
-// 				player.position[0],
-// 				player.position[1],
-// 				100,
-// 				45
-// 			);
-// 		});
-// 		// shoot1.move();
-// 		// shoot2.move();
-// 		// shoot3.move();
-// 		// context.drawImage(feu, shoot1.position[0], shoot1.position[1], 10, 10);
-// 		// context.drawImage(feu, shoot2.position[0], shoot2.position[1], 10, 10);
-// 		// context.drawImage(feu, shoot3.position[0], shoot3.position[1], 10, 10);
-// 	});
-// 	//context.drawImage(avatar, joueur.position[0], joueur.position[1], 100, 45);
-
-// 	requestAnimationFrame(render);
-// }
-
-socket.on('Joueurs', playerList => {
+function render() {
 	context.clearRect(0, 0, canvas.width, canvas.height);
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
-	playerList.forEach(player => {
-		context.drawImage(
-			avatar,
-			player.position[0],
-			player.position[1],
-			100,
-			45
-		);
+	joueurs.forEach(player => {
+		context.drawImage(avatar, player.position[0], player.position[1], 100, 45);
+
+		// shoot1.move();
+		// shoot2.move();
+		// shoot3.move();
+		// context.drawImage(feu, shoot1.position[0], shoot1.position[1], 10, 10);
+		// context.drawImage(feu, shoot2.position[0], shoot2.position[1], 10, 10);
+		// context.drawImage(feu, shoot3.position[0], shoot3.position[1], 10, 10);
 	});
+	//context.drawImage(avatar, joueur.position[0], joueur.position[1], 100, 45);
+
+	requestAnimationFrame(render);
+}
+let joueurs = [];
+
+socket.on('Joueurs', playerList => {
+	joueurs = playerList;
 	// shoot1.move();
 	// shoot2.move();
 	// shoot3.move();
