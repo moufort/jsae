@@ -17,4 +17,8 @@ export default class Player {
 		if (direction[0] == 'ArrowRight')
 			this.position[0] = this.position[0] + this.speed;
 	}
+
+	setPlayerPlace(newPlayerPlace){
+		this.playerPlace = newPlayerPlace;
+	}
 }

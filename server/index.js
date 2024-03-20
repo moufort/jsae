@@ -33,11 +33,14 @@ const playerList = [];
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
-	let playerplace;
+	let player;
 
 	// Crée un avatar quand un joueur se connect avec ses info
 	socket.on('userName', userName => {
-		playerplace = playerList.push(new Player(userName, './image/joueur.webp', socket.id)) -1;
+		player = new Player(userName, './image/joueur.webp', socket.id, null);
+		player.setPlayerPlace(playerList.push(player)-1);
+		
+		// playerList.push(new Player(userName, './image/joueur.webp', socket.id))
 		//Envoie au joueur les informations de son propres avatars
 		socket.emit('init', playerList[playerList.length - 1]);
 		// Quand un
@@ -50,7 +53,7 @@ io.on('connection', socket => {
 					// 		' && y:' +
 					// 		playerList[i].position[1]
 					// );
-					playerList[playerplace].move(direction);
+					playerList[player.playerPlace].move(direction);
 					// console.log(
 					// 	'old position x:' +
 					// 		playerList[i].position[0] +
@@ -67,11 +70,10 @@ io.on('connection', socket => {
 	//Se lance quand un joueur se deconnecte
 	socket.on('disconnect', () => {
 		console.log(`Déconnexion du client ${socket.id}`);
-		// playerList.splice(playerplace);
-		// playerList.
-		// for (let i = playerplace; i < playerList.length; i++) {
-
-		// }
+		playerList.splice(player.playerPlace);
+		for (let i = player.playerPlace; i < playerList.length; i++) {
+			playerList[i].setPlayerPlace(playerList[i].playerPlace -1);
+		}
 	});
 });
 
