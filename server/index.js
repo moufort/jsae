@@ -4,6 +4,7 @@ import { env } from 'node:process';
 import express from 'express';
 import { Server as IOServer } from 'socket.io';
 import Player from './Player/Player.js';
+import Game from './Game/Game.js';
 import expressStatusMonitor from 'express-status-monitor';
 // permet d'avoir une page http://localhost/status pour suivre la consommation mémoire/cpu/etc.
 
@@ -27,7 +28,7 @@ const io = new IOServer(httpServer, {
 app.use(expressStatusMonitor({ websocket: io }));
 
 // Crée une liste de joueur
-const playerList = [];
+const game = new Game();
 
 //Se lance quand un joueur se connecte
 io.on('connection', socket => {
@@ -37,42 +38,36 @@ io.on('connection', socket => {
 
 	// Crée un avatar quand un joueur se connect avec ses info
 	socket.on('userName', userName => {
-		player = new Player(userName, './image/joueur.webp', socket.id, null);
-		player.setPlayerPlace(playerList.push(player)-1);
+		player = new Player(userName, './image/joueur.webp', socket.id, null); // Création du joueur
+		player.setPlayerPlace(game.playerList.push(player)-1); // On le met et on lui donne sa place dans le tableau de joueur
 		
-		// playerList.push(new Player(userName, './image/joueur.webp', socket.id))
 		//Envoie au joueur les informations de son propres avatars
-		socket.emit('init', playerList[playerList.length - 1]);
-		// Quand un
+		socket.emit('init', game.playerList[game.playerList.length - 1]);
+
+		// Quand un joueur se déplace
 		socket.on('directionPlayerMove', direction => {
-			// for (let i = 0; i < playerList.length; i++) {
-			// 	if (playerList[i].playerID === socket.id) {
 					// console.log(
 					// 	'old position x:' +
 					// 		playerList[i].position[0] +
 					// 		' && y:' +
 					// 		playerList[i].position[1]
 					// );
-					playerList[player.playerPlace].move(direction);
+					game.playerList[player.playerPlace].move(direction);
 					// console.log(
 					// 	'old position x:' +
 					// 		playerList[i].position[0] +
 					// 		' && y:' +
 					// 		playerList[i].position[1]
 					// );
-			// 	}
-			// }
-			// socket.emit('Joueurs', playerList);
-			// console.log(`Liste des joueurs : ${playerList}`);	
 		});
 	});
 
 	//Se lance quand un joueur se deconnecte
 	socket.on('disconnect', () => {
 		console.log(`Déconnexion du client ${socket.id}`);
-		playerList.splice(player.playerPlace);
-		for (let i = player.playerPlace; i < playerList.length; i++) {
-			playerList[i].setPlayerPlace(playerList[i].playerPlace -1);
+		game.playerList.splice(player.playerPlace);
+		for (let i = player.playerPlace; i < game.playerList.length; i++) {
+			game.playerList[i].setPlayerPlace(game.playerList[i].playerPlace -1);
 		}
 	});
 });
@@ -84,8 +79,8 @@ setInterval(
 
 // Sert à envoyer toutes les info à tous les joueurs
 function sendInfo() {
-	console.log(`Liste des joueurs : ${playerList}`);
-	io.emit('Joueurs', playerList);
+	console.log(`Liste des joueurs : ${game.playerList}`);
+	io.emit('Joueurs', game.playerList);
 }
 
 app.use(express.static('./client/public/'));

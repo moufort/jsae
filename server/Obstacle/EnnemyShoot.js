@@ -1,3 +1,6 @@
+// Classe de Test pour les ennemies, ce sont pour l'instant juste des tirs qui vont tout droit, 
+// ils sont censé faire du dégàts quand on les touches
+
 export default class Shoot {
 	constructor(origineY) {
 		this.avatarURL =

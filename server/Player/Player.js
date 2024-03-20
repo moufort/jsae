@@ -1,3 +1,6 @@
+// Classe des joueurs, içi on retrouve toute les infos lié aux joueurs, comme le nom, l'id, la position
+// c'est içi qu'il faudra gérer les fonctions comme le déplacement, les tirs, la vie du personnage...
+
 export default class Player {
 	constructor(name, avatarURL, playerID) {
 		this.name = name;
