@@ -7,6 +7,8 @@ export default class Shoot {
 			'client/public/image/png-clipart-mario-fire-fireball-heroes-orange.png';
 		this.position = [500, origineY]; // x et y
 		this.speed = 3;
+		this.width = 15;
+		this.heigth = 15;
 	}
 
 	move() {

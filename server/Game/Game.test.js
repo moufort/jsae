@@ -10,6 +10,6 @@ describe('Game', () => {
         const player = new Player();
         player.position = [500, 50]
         const ennemie = new EnnemyShoot(50);
-		assert.deepStrictEqual(true, game.colision(player, ennemie));
+		assert.deepStrictEqual(game.colisionPlayerAndEnnemy(player, ennemie), true);
 	});
 });
