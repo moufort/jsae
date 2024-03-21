@@ -12,4 +12,12 @@ describe('Game', () => {
         const ennemie = new EnnemyShoot(50);
 		assert.deepStrictEqual(game.colisionPlayerAndEnnemy(player, ennemie), true);
 	});
+
+    it('shouldn\'t had a colision between player and ennemie ', () => {
+		const game = new Game();
+        const player = new Player();
+        player.position = [500, 30]
+        const ennemie = new EnnemyShoot(50);
+		assert.deepStrictEqual(game.colisionPlayerAndEnnemy(player, ennemie), false);
+	});
 });
