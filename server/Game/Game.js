@@ -9,6 +9,10 @@ export default class Game{
     }
 
     colisionPlayerAndEnnemy(player, ennemy){
+        const upPlayerAndDownEnnemyColision = false;
+        const downPlayerAndUpEnnemyColision = false;
+        const rightPlayerAndLeftEnnemyColision = false;
+        const leftPlayerAndRightEnnemyColision = false;
         if(player.position[0] <= ennemy.position[0] && player.position[0] + player.width >= ennemy.position[0]){
             return true;
         }else if(player.position[0] <= ennemy.position[0] + ennemy.width && player.position[0] + player.width >= ennemy.position[0] + ennemy.width){
