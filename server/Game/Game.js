@@ -5,6 +5,6 @@ export default class Game{
 
     constructor(){
         this.playerList = []; // Liste des joueurs
-        this.playerObstacle = []; // Liste des obstacle
+        this.EnnemyList = []; // Liste des obstacle
     }
 }

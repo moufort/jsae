@@ -22,6 +22,10 @@ export default class Player {
 	}
 
 	setPlayerPlace(newPlayerPlace){
-		this.playerPlace = newPlayerPlace;
+		this.playerPlace = newPlayerPlace; // Place dans le tableau des joueurs dans le Game
+	}
+
+	setPosition(newPosition){
+		this.position = newPosition;
 	}
 }
