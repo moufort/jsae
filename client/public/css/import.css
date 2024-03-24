@@ -1,0 +1,15 @@
+@font-face {
+    font-family: cocogoose;
+    src: url(../font/cocogoose.ttf);
+  }
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
+
+@keyframes small-to-big {
+    0% {
+        transform: scale(1);
+    }
+    100% {
+        transform: scale(1.5);
+    }
+}

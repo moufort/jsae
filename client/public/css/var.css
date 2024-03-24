@@ -1,0 +1,10 @@
+/* create var file */ 
+
+:root {
+    --color-bg: linear-gradient(145deg, #0c1326 0%, #000000 100%);
+    --color-text: #ffffff;
+    --font-family-global: 'Roboto', sans-serif;
+    --font-family-title: 'cocogoose';
+    --font-size: 1rem;
+}
+

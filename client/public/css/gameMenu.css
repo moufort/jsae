@@ -1,0 +1,73 @@
+@import "./import.css";
+@import "./var.css";
+
+body {
+    display: flex;
+    height: 100vh;
+    width: 100vw;
+    background-image: var(--color-bg);
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+h1 {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border: none;
+    font-size: 1.5rem;
+    padding: 0.5rem;
+    margin: 0.5rem;
+    font-family: var(--font-family-title);
+    text-align: center;
+    align-self: center;
+}
+
+button {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border: none;
+    font-size: 1rem;
+    padding: 1rem;
+    margin: 1rem;
+    font-family: var(--font-family-global);
+    text-transform: uppercase;
+    cursor: pointer;
+    width: 100%;
+    background-color: #ffffff22;
+    border: 1px solid #ffffff22;
+    border-radius: 5px;
+}
+
+button:hover {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border: none;
+    font-size: 1rem;
+    font-family: var(--font-family-global);
+    text-transform: uppercase;
+    cursor: pointer;
+    animation: small-to-big 0.5s forwards; 
+    text-align: center;
+    background-color: #ffffff22;
+    border: 1px solid #ffffff22;
+    border-radius: 5px;
+}
+
+li {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border: none;
+    font-size: 1rem;
+    padding: 0.5rem;
+    margin: 0.5rem;
+    font-family: var(--font-family-global);
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
