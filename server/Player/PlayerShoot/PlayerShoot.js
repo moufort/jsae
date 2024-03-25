@@ -3,7 +3,7 @@
 
 export default class PlayerShoot {
 	constructor(origineX, origineY) {
-		this.avatarURL = '';
+		this.avatarURL = 'client/public/image/png-clipart-mario-fire-fireball-heroes-orange.png';
 		this.position = [origineX, origineY]; // x et y
 		this.speed = 3;
 		this.width = 15;

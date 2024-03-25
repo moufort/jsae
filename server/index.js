@@ -76,6 +76,10 @@ io.on('connection', socket => {
 			// 		playerList[i].position[1]
 			// );
 		});
+
+		socket.on(`PlayerHasShoot`, test => {
+			game.playerList[player.playerPlace].shoot();
+		})
 	});
 
 	//Se lance quand un joueur se deconnecte
