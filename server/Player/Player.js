@@ -2,7 +2,7 @@
 // c'est içi qu'il faudra gérer les fonctions comme le déplacement, les tirs, la vie du personnage...
 
 export default class Player {
-	constructor(name, avatarURL, playerID) {
+	constructor(name, avatarURL, playerID, canvasWidth, canvasHeigth) {
 		this.name = name;
 		this.avatarURL = avatarURL;
 		this.position = [0, 0]; // x et y
@@ -10,6 +10,8 @@ export default class Player {
 		this.playerID = playerID;
 		this.width = 15;
 		this.heigth = 15;
+		this.canvasWidth = canvasWidth;
+		this.canvasHeigth = canvasHeigth;
 	}
 
 	move(direction) {
@@ -21,13 +23,24 @@ export default class Player {
 			this.position[0] = this.position[0] - this.speed;
 		if (direction[0] == 'ArrowRight')
 			this.position[0] = this.position[0] + this.speed;
+
+		if (this.position[0] < 0) {
+			this.position[0] += this.speed;
+		} else if (this.position[0] + this.width > this.canvasWidth) {
+			this.position[0] -= this.speed;
+		}
+		if (this.position[1] < 0) {
+			this.position[1] += this.speed;
+		} else if (this.position[1] + this.heigth > this.canvasHeigth) {
+			this.position[1] -= this.speed;
+		}
 	}
 
-	setPlayerPlace(newPlayerPlace){
+	setPlayerPlace(newPlayerPlace) {
 		this.playerPlace = newPlayerPlace; // Place dans le tableau des joueurs dans le Game
 	}
 
-	setPosition(newPosition){
+	setPosition(newPosition) {
 		this.position = newPosition;
 	}
 }
