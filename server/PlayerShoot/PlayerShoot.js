@@ -1,11 +1,16 @@
-import assert from 'node:assert/strict';
-import { describe, it } from 'node:test';
-import shoot from './PlayerShoot.js';
+// Classe de tir de joueurs
+// Censé détruire les ennemies à leur contact
 
-describe('EnnemyShoot', () => {
-	it('should change player shoot position', () => {
-		const shootTest = new shoot(0, 0);
-		shootTest.move();
-		assert.deepStrictEqual(shootTest.position, 0);
-	});
-});
+export default class PlayerShoot {
+	constructor(origineX, origineY) {
+		this.avatarURL = '';
+		this.position = [origineX, origineY]; // x et y
+		this.speed = 3;
+		this.width = 15;
+		this.heigth = 15;
+	}
+
+	move() {
+		this.position[0] = this.position[0] + this.speed;
+	}
+}
