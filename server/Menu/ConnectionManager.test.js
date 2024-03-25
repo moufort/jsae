@@ -8,4 +8,10 @@ describe('ConnectionManager', () => {
         con.addUser("pseudo3", "mdp3");
         assert.deepStrictEqual(con.getUsersList().length, 3);
 	});
+
+    it('get user', () => {
+        const con = new ConnectionManager();
+        con.addUser("pseudo3", "mdp3");
+        assert.deepStrictEqual(con.getUser("pseudo3").mdp, "mdp3");
+    });
 });
