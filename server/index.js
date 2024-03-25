@@ -37,28 +37,36 @@ io.on('connection', socket => {
 	let player;
 
 	// Crée un avatar quand un joueur se connect avec ses info
-	socket.on('userName', userName => {
-		player = new Player(userName, './image/joueur.webp', socket.id, null); // Création du joueur
-		player.setPlayerPlace(game.playerList.push(player)-1); // On le met et on lui donne sa place dans le tableau de joueur
-		
+	socket.on('userName', (userName, canvasWidth, canvasHeigth) => {
+		player = new Player(
+			userName,
+			'./image/joueur.webp',
+			socket.id,
+			canvasWidth,
+			canvasHeigth
+		); // Création du joueur
+		player.setPlayerPlace(game.playerList.length);
+		game.playerList.push(player);
+		// On le met et on lui donne sa place dans le tableau de joueur
+
 		//Envoie au joueur les informations de son propres avatars
 		socket.emit('init', game.playerList[game.playerList.length - 1]);
 
 		// Quand un joueur se déplace
 		socket.on('directionPlayerMove', direction => {
-					// console.log(
-					// 	'old position x:' +
-					// 		playerList[i].position[0] +
-					// 		' && y:' +
-					// 		playerList[i].position[1]
-					// );
-					game.playerList[player.playerPlace].move(direction);
-					// console.log(
-					// 	'old position x:' +
-					// 		playerList[i].position[0] +
-					// 		' && y:' +
-					// 		playerList[i].position[1]
-					// );
+			// console.log(
+			// 	'old position x:' +
+			// 		playerList[i].position[0] +
+			// 		' && y:' +
+			// 		playerList[i].position[1]
+			// );
+			game.playerList[player.playerPlace].move(direction);
+			// console.log(
+			// 	'old position x:' +
+			// 		playerList[i].position[0] +
+			// 		' && y:' +
+			// 		playerList[i].position[1]
+			// );
 		});
 	});
 
@@ -67,18 +75,22 @@ io.on('connection', socket => {
 		console.log(`Déconnexion du client ${socket.id}`);
 		game.playerList.splice(player.playerPlace);
 		for (let i = player.playerPlace; i < game.playerList.length; i++) {
-			game.playerList[i].setPlayerPlace(game.playerList[i].playerPlace -1);
+			game.playerList[i].setPlayerPlace(game.playerList[i].playerPlace - 1);
 		}
 	});
 });
 
-setInterval(
-	sendInfo,
-	1000 / 60
-);
+setInterval(sendInfo, 1000 / 60);
 
 // Sert à envoyer toutes les info à tous les joueurs
 function sendInfo() {
+	game.playerList.forEach(player => {
+		game.EnnemyList.forEach(ennemy => {
+			if (game.colisionPlayerAndEnnemy(player, ennemy)) {
+				console.log(`touché entre ${player} et ${ennemy}`);
+			}
+		});
+	});
 	console.log(`Liste des joueurs : ${game.playerList}`);
 	io.emit('Joueurs', game.playerList);
 }

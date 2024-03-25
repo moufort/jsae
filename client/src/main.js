@@ -18,7 +18,7 @@ const userName = // récupère le nom de l'utilisateur
 
 // sauvegarde du userName en sessionStorage pour ne pas le redemander en cas de refresh
 sessionStorage.setItem('userName', userName);
-socket.emit('userName', userName);
+socket.emit('userName', userName, canvas.width, canvas.height);
 
 const startButton = document.querySelector('.startButton');
 
