@@ -19,7 +19,7 @@ export default class Game {
 			player.position[0] <= ennemy.position[0] + ennemy.width &&
 			player.position[0] + player.width >= ennemy.position[0] + ennemy.width
 		) {
-			XColisionn = true;
+			XColision = true;
 		}
 		if (
 			player.position[1] <= ennemy.position[1] &&

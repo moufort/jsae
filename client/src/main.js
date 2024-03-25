@@ -102,34 +102,31 @@ function emitDirection() {
 // const shoot3 = new Shoot(300);
 const avatar = new Image();
 
-// const feu = new Image();
-// feu.src = './image/feu.png';
+const feu = new Image();
+feu.src = './image/feu.png';
 
 function render() {
 	context.clearRect(0, 0, canvas.width, canvas.height);
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
 	joueurs.forEach(player => {
 		context.drawImage(avatar, player.position[0], player.position[1], 100, 45);
-
-		// shoot1.move();
-		// shoot2.move();
-		// shoot3.move();
-		// context.drawImage(feu, shoot1.position[0], shoot1.position[1], 10, 10);
-		// context.drawImage(feu, shoot2.position[0], shoot2.position[1], 10, 10);
-		// context.drawImage(feu, shoot3.position[0], shoot3.position[1], 10, 10);
 	});
-	//context.drawImage(avatar, joueur.position[0], joueur.position[1], 100, 45);
-
-	requestAnimationFrame(render);
-}
-let joueurs = [];
-
-socket.on('Joueurs', playerList => {
-	joueurs = playerList;
 	// shoot1.move();
 	// shoot2.move();
 	// shoot3.move();
 	// context.drawImage(feu, shoot1.position[0], shoot1.position[1], 10, 10);
 	// context.drawImage(feu, shoot2.position[0], shoot2.position[1], 10, 10);
 	// context.drawImage(feu, shoot3.position[0], shoot3.position[1], 10, 10);
+	ennemy.forEach(ennemi => {
+		console.log(ennemi.position[0]);
+		context.drawImage(feu, ennemi.position[0], ennemi.position[1], 10, 10);
+	});
+
+	requestAnimationFrame(render);
+}
+let joueurs = [];
+let ennemy = [new Shoot(500)];
+socket.on('Joueurs', game => {
+	joueurs = game.playerList;
+	ennemy = game.EnnemyList;
 });

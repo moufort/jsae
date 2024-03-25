@@ -4,6 +4,7 @@ import { env } from 'node:process';
 import express from 'express';
 import { Server as IOServer } from 'socket.io';
 import Player from './Player/Player.js';
+import Shoot from './Obstacle/EnnemyShoot.js';
 import Game from './Game/Game.js';
 import expressStatusMonitor from 'express-status-monitor';
 // permet d'avoir une page http://localhost/status pour suivre la consommation mémoire/cpu/etc.
@@ -45,7 +46,7 @@ io.on('connection', socket => {
 			canvasWidth,
 			canvasHeigth
 		); // Création du joueur
-		player.setPlayerPlace(game.playerList.length);
+		player.playerPlace = game.playerList.length;
 		game.playerList.push(player);
 		// On le met et on lui donne sa place dans le tableau de joueur
 
@@ -84,15 +85,26 @@ setInterval(sendInfo, 1000 / 60);
 
 // Sert à envoyer toutes les info à tous les joueurs
 function sendInfo() {
-	game.playerList.forEach(player => {
-		game.EnnemyList.forEach(ennemy => {
+	game.EnnemyList.forEach(ennemy => {
+		game.playerList.forEach(player => {
 			if (game.colisionPlayerAndEnnemy(player, ennemy)) {
-				console.log(`touché entre ${player} et ${ennemy}`);
+				console.log(
+					`touché entre ${player} et ${ennemy} a ${player.position[0]}, ${player.position[1]}`
+				);
 			}
 		});
+		ennemy.move();
+		//console.log(`ennemy : ${ennemy.position[0]}`);
+		if (ennemy.position[0] < 0) {
+			game.EnnemyList = [];
+		}
 	});
-	console.log(`Liste des joueurs : ${game.playerList}`);
-	io.emit('Joueurs', game.playerList);
+	while (game.EnnemyList.length <= 10) {
+		game.EnnemyList.push(new Shoot(Math.random() * 500));
+	}
+	//console.log(`Liste des joueurs : ${game.playerList}`);
+	//console.log(`Liste des ennemy : ${game.EnnemyList}`);
+	io.emit('Joueurs', game);
 }
 
 app.use(express.static('./client/public/'));
