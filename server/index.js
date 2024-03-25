@@ -33,22 +33,20 @@ const game = new Game();
 //Se lance quand un joueur se connecte
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
+	
 
 	let player;
 
 	// Crée un avatar quand un joueur se connect avec ses info
-	socket.on('userName', (userName, canvasWidth, canvasHeigth) => {
-		player = new Player(
-			userName,
-			'./image/joueur.webp',
-			socket.id,
-			canvasWidth,
-			canvasHeigth
-		); // Création du joueur
-		player.setPlayerPlace(game.playerList.length);
-		game.playerList.push(player);
-		// On le met et on lui donne sa place dans le tableau de joueur
 
+	socket.on('inscription', data => {
+		console.log(`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`);
+	});
+
+	socket.on('userName', userName => {
+		player = new Player(userName, './image/joueur.webp', socket.id, null); // Création du joueur
+		player.setPlayerPlace(game.playerList.push(player)-1); // On le met et on lui donne sa place dans le tableau de joueur
+		
 		//Envoie au joueur les informations de son propres avatars
 		socket.emit('init', game.playerList[game.playerList.length - 1]);
 
