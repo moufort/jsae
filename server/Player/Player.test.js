@@ -17,4 +17,13 @@ describe('player', () => {
 		playerTest.move(['', 'ArrowLeft', '', 'ArrowUp']);
 		assert.deepStrictEqual(playerTest.position, [0, 0]);
 	});
+
+	it(`shouldn player shoot`, () => {
+		const playerTest = new player('player1', '', '');
+		playerTest.heigth = 10;
+		playerTest.width = 10;
+		playerTest.shoot();
+		assert.deepStrictEqual(playerTest.shootList.length, 1);
+		assert.deepStrictEqual(playerTest.shootList[0].position, [10, 5]);
+	});
 });
