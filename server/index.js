@@ -45,7 +45,9 @@ io.on('connection', socket => {
 			canvasWidth,
 			canvasHeigth
 		); // Création du joueur
-		player.setPlayerPlace(game.playerList.push(player) - 1); // On le met et on lui donne sa place dans le tableau de joueur
+		player.setPlayerPlace(game.playerList.length);
+		game.playerList.push(player);
+		// On le met et on lui donne sa place dans le tableau de joueur
 
 		//Envoie au joueur les informations de son propres avatars
 		socket.emit('init', game.playerList[game.playerList.length - 1]);
