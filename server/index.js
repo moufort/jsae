@@ -95,7 +95,7 @@ function sendInfo() {
 	for (let index = 0; index < game.EnnemyList.length; index++) {
 		const ennemy = new Shoot(game.EnnemyList[index].position[1]);
 		game.playerList.forEach(player => {
-			if (game.colisionPlayerAndEnnemy(player, ennemy)) {
+			if (game.colisionPlayerAndEnnemy(player, game.EnnemyList[index])) {
 				console.log(
 					`touché entre ${player} et ${ennemy} a ${player.position[0]}, ${player.position[1]}`
 				);
