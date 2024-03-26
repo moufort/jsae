@@ -6,15 +6,14 @@ describe('player', () => {
 	it('should player position change', () => {
 		const playerTest = new player('player1', '', '');
 		playerTest.move(['ArrowRight', '', 'ArrowDown', '']);
-		assert.deepStrictEqual(playerTest.position, [
-			playerTest.speed,
-			playerTest.speed,
-		]);
+		playerTest.speed = 3;
+		assert.deepStrictEqual(playerTest.position, [3, 3]);
 	});
 
 	it(`shouldn't player position change outside screen`, () => {
 		const playerTest = new player('player1', '', '');
 		playerTest.move(['', 'ArrowLeft', '', 'ArrowUp']);
+		playerTest.speed = 3;
 		assert.deepStrictEqual(playerTest.position, [0, 0]);
 	});
 

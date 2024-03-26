@@ -41,9 +41,10 @@ fond.addEventListener('load', () => {
 });
 
 const direction = [4];
+let isShooting = false;
 
 document.addEventListener('keydown', e => {
-	// console.log(e.key);
+	console.log(e.key);
 	switch (e.key) {
 		case 'ArrowRight':
 			direction[0] = e.key;
@@ -57,11 +58,12 @@ document.addEventListener('keydown', e => {
 		case 'ArrowUp':
 			direction[3] = e.key;
 			break;
+		case ' ':
+			isShooting = true;
+			break;
 		default:
 			break;
 	}
-
-	//
 });
 
 document.addEventListener('keyup', e => {
@@ -78,15 +80,8 @@ document.addEventListener('keyup', e => {
 		case 'ArrowUp':
 			direction[3] = '';
 			break;
-		default:
-			break;
-	}
-});
-
-document.addEventListener('keypress', e => {
-	switch (e.key) {
 		case ' ':
-			socket.emit('PlayerHasShoot');
+			isShooting = false;
 			break;
 		default:
 			break;
@@ -99,6 +94,8 @@ socket.on('init', player => {
 	avatar.addEventListener('load', () => {
 		joueur = new Player(player.name, player.avatarURL, player.playerID);
 
+		setInterval(emitShoot, 100);
+
 		setInterval(
 			// joueur.move(direction);
 			emitDirection,
@@ -106,6 +103,10 @@ socket.on('init', player => {
 		);
 	});
 });
+
+function emitShoot() {
+	if (isShooting) socket.emit('PlayerHasShoot');
+}
 function emitDirection() {
 	// if(direction[0] == '' && direction[1] == '' && direction[2] == '' && direction[3] == ''){
 	socket.emit('directionPlayerMove', direction);
@@ -129,7 +130,7 @@ function render() {
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
 	joueurs.forEach(player => {
 		if (player.playerID == joueur.playerID) {
-			console.log(joueur);
+			// console.log(joueur);
 			for (let index = 0; index < player.life; index++) {
 				context.drawImage(coeur, 30 * index, 0, 30, 25);
 			}
