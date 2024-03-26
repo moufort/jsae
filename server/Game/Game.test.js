@@ -34,6 +34,6 @@ describe('Game', () => {
 		ennemyShoot1.position[0] = -100;
 		game.EnnemyList = [ennemyShoot1, ennemyShoot2];
 		game.destroyEnnemyOutScreen();
-		game.assert.deepStrictEqual(game.EnnemyList, [ennemyShoot1]);
+		assert.deepStrictEqual(game.EnnemyList, [ennemyShoot1]);
 	});
 });

@@ -34,6 +34,7 @@ export default class Game {
 		}
 		return YColision && XColision;
 	}
+
 	gameLoop() {
 		for (let index = 0; index < this.EnnemyList.length; index++) {
 			this.EnnemyList[index].move();
@@ -64,6 +65,14 @@ export default class Game {
 		}
 		while (this.EnnemyList.length <= 10) {
 			this.EnnemyList.push(new Shoot(Math.random() * 500));
+		}
+	}
+
+	destroyEnnemyOutScreen() {
+		for (let index = 0; index < this.EnnemyList.length; index++) {
+			if (this.EnnemyList[index].position[0] < 0) {
+				this.EnnemyList.splice(index, 1);
+			}
 		}
 	}
 }
