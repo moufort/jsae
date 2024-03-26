@@ -22,6 +22,11 @@ sessionStorage.setItem('userName', userName);
 socket.emit('userName', userName, canvas.width, canvas.height);
 
 const startButton = document.querySelector('.startButton');
+const startButtonDebug = document.querySelector('.startButtonDebug');
+startButtonDebug.addEventListener('click', () => {
+	canvas.style.display = 'block';
+	render();
+});
 
 startButton.addEventListener('click', () => {
 	canvas.style.display = 'block';
