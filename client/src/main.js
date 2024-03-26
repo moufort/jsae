@@ -130,3 +130,15 @@ socket.on('Joueurs', game => {
 	joueurs = game.playerList;
 	ennemy = game.EnnemyList;
 });
+
+document.querySelectorAll('.form_container').forEach(formCont => {
+	formCont.addEventListener('mouseover', () => {
+		formCont.querySelector('form').classList.remove('hide');
+	});
+});
+
+document.querySelectorAll('.form_container').forEach(formCont => {
+	formCont.addEventListener('mouseout', () => {
+		formCont.querySelector('form').classList.add('hide');
+	});
+});

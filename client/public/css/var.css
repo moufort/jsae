@@ -6,5 +6,8 @@
     --font-family-global: 'Roboto', sans-serif;
     --font-family-title: 'cocogoose';
     --font-size: 1rem;
+
+    --menu-color-bg: #ffffff22;
+    --menu-button-color-selected-bg: #ffffff00;
 }
 
