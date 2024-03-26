@@ -123,6 +123,12 @@ function render() {
 	context.clearRect(0, 0, canvas.width, canvas.height);
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
 	joueurs.forEach(player => {
+		if (player.playerID == joueur.playerID) {
+			console.log(joueur);
+			for (let index = 0; index < player.life; index++) {
+				context.drawImage(coeur, 30 * index, 0, 30, 25);
+			}
+		}
 		context.drawImage(avatar, player.position[0], player.position[1], 100, 45);
 		player.shootList.forEach(playerShoot => {
 			context.drawImage(
@@ -144,9 +150,7 @@ function render() {
 		// console.log(ennemi.position[0]);
 		context.drawImage(feu, ennemi.position[0], ennemi.position[1], 10, 10);
 	});
-	for (let index = 0; index < joueur.life; index++) {
-		context.drawImage(coeur, 30 * index, 0, 30, 25);
-	}
+
 	requestAnimationFrame(render);
 }
 let joueurs = [];
