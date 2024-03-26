@@ -103,8 +103,9 @@ function sendInfo() {
 					`touché entre ${player} et ${game.EnnemyList[index]} a ${player.position[0]}, ${player.position[1]}`
 				);
 				game.EnnemyList.splice(index, 1);
+				player.life--;
 			}
-			player.shootList.forEach(playerShoot => {
+			player.shootList.forEach((playerShoot, ishoot) => {
 				playerShoot.move();
 			});
 		});
