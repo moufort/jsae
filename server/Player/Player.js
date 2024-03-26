@@ -14,6 +14,7 @@ export default class Player {
 		this.shootList = [];
 		this.canvasWidth = canvasWidth;
 		this.canvasHeigth = canvasHeigth;
+		this.life = 3;
 	}
 
 	move(direction) {

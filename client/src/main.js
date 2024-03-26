@@ -116,6 +116,9 @@ const avatar = new Image();
 const feu = new Image();
 feu.src = './image/feu.png';
 
+const coeur = new Image();
+coeur.src = './image/coeur.png';
+
 function render() {
 	context.clearRect(0, 0, canvas.width, canvas.height);
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
@@ -141,7 +144,9 @@ function render() {
 		// console.log(ennemi.position[0]);
 		context.drawImage(feu, ennemi.position[0], ennemi.position[1], 10, 10);
 	});
-
+	for (let index = 0; index < joueur.life; index++) {
+		context.drawImage(coeur, 30 * index, 0, 30, 25);
+	}
 	requestAnimationFrame(render);
 }
 let joueurs = [];
