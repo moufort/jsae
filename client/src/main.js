@@ -173,24 +173,41 @@ document.querySelectorAll('.form_container').forEach(formCont => {
 	});
 });
 
+
 document.querySelector('.inscriptionForm').addEventListener('submit', e => {
 	e.preventDefault();
 	const pseudo = e.target.querySelector('.pseudo').value;
 	const mdp = e.target.querySelector('.mdp').value;
-	if (conManager.inscription(pseudo, mdp)) {
-		alert('inscription réussie');
-	} else {
-		alert('inscription échouée');
-	}
+	console.log(pseudo, mdp);
+	socket.emit('register', ({pseudo, mdp}));
+
+	socket.on('register', (value) => {
+		if(value){
+			window.alert('inscription réussie ! Vous pouvez vous connecter...');
+		} else {
+			window.alert('pseudo déjà utilisé');
+		}
+	});
 });
 
 document.querySelector('.connectionForm').addEventListener('submit', e => {
 	e.preventDefault();
 	const pseudo = e.target.querySelector('.pseudo').value;
 	const mdp = e.target.querySelector('.mdp').value;
-	if (conManager.verifyUser(pseudo, mdp)) {
-		alert('connexion réussie');
-	} else {
-		alert('connexion échouée');
-	}
+	socket.emit('login', ({pseudo, mdp}));
+
+	socket.on('login', (value) => {
+		if(value){
+			document.querySelectorAll('.forConnected').forEach(forConnected => {
+				forConnected.classList.remove('hide');
+				forConnected.classList.add('show');
+			});
+			document.querySelector('.inscription').classList.remove('show');
+			document.querySelector('.inscription').classList.add('hide');
+			document.querySelector('.connection').classList.remove('show');
+			document.querySelector('.connection').classList.add('hide');
+		} else {
+			window.alert('pseudo ou mot de passe incorrect');
+		}
+	});
 });
