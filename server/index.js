@@ -99,7 +99,7 @@ function sendInfo() {
 				console.log(
 					`touché entre ${player} et ${ennemy} a ${player.position[0]}, ${player.position[1]}`
 				);
-				game.EnnemyList[index] = [];
+				game.EnnemyList.splice(index, 1);
 			}
 			player.shootList.forEach(playerShoot => {
 				playerShoot.move();
@@ -107,8 +107,8 @@ function sendInfo() {
 		});
 		game.EnnemyList[index].move();
 		//console.log(`ennemy : ${ennemy.position[0]}`);
-		if (ennemy.position[0] < 0) {
-			game.EnnemyList[index] = [];
+		if (game.EnnemyList[index].position[0] < 0) {
+			game.EnnemyList.splice(index, 1);
 		}
 	}
 	//});
@@ -117,6 +117,7 @@ function sendInfo() {
 	}
 	//console.log(`Liste des joueurs : ${game.playerList}`);
 	//console.log(`Liste des ennemy : ${game.EnnemyList}`);
+	//console.log(`Liste des ennemy : ${game.EnnemyList.length}`);
 	io.emit('Joueurs', game);
 }
 
