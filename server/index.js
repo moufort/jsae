@@ -93,10 +93,10 @@ setInterval(sendInfo, 1000 / 60);
 function sendInfo() {
 	//game.EnnemyList.forEach(ennemy => {
 	for (let index = 0; index < game.EnnemyList.length; index++) {
+		game.EnnemyList[index].move();
 		if (game.EnnemyList[index].position[0] < 0) {
 			game.EnnemyList.splice(index, 1);
 		}
-		game.EnnemyList[index].move();
 		game.playerList.forEach(player => {
 			if (game.colisionPlayerAndEnnemy(player, game.EnnemyList[index])) {
 				console.log(
