@@ -7,6 +7,7 @@ import Player from './Player/Player.js';
 import Shoot from './Obstacle/EnnemyShoot.js';
 import Game from './Game/Game.js';
 import expressStatusMonitor from 'express-status-monitor';
+import ConnectionManager from './Menu/ConnectionManager.js';
 // permet d'avoir une page http://localhost/status pour suivre la consommation mémoire/cpu/etc.
 
 const firstName = argv[2];
@@ -30,10 +31,21 @@ app.use(expressStatusMonitor({ websocket: io }));
 
 // Crée une liste de joueur
 const game = new Game();
+let conManager = new ConnectionManager();
 
 //Se lance quand un joueur se connecte
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
+
+	socket.on('register', (data) => {
+		console.log(`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`);
+		socket.emit('register', conManager.register(data.pseudo, data.mdp));
+	});
+
+	socket.on(('login'), (data) => {
+		console.log(`Connexion de ${data.pseudo} avec le mot de passe ${data.mdp}`);
+		socket.emit('login', conManager.verify(data.pseudo, data.mdp));
+	});
 
 	let player = new Player('', './image/joueur.webp', socket.id); // Création du joueur
 	player.playerPlace = game.playerList.length;
