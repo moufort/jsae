@@ -38,7 +38,7 @@ fond.addEventListener('load', () => {
 const direction = [4];
 
 document.addEventListener('keydown', e => {
-	// console.log(e.key);
+	console.log(e.key);
 	switch (e.key) {
 		case 'ArrowRight':
 			direction[0] = e.key;
@@ -78,17 +78,6 @@ document.addEventListener('keyup', e => {
 	}
 });
 
-document.addEventListener('keypress', e => {
-	switch (e.key) {
-		case ' ':
-			console.log("rentrer");
-			socket.emit("PlayerHasShoot");
-			break;
-		default:
-			break;
-	}
-});
-
 let joueur;
 socket.on('init', player => {
 	avatar.src = player.avatarURL;
@@ -122,9 +111,6 @@ function render() {
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
 	joueurs.forEach(player => {
 		context.drawImage(avatar, player.position[0], player.position[1], 100, 45);
-		player.shootList.forEach(playerShoot => {
-			context.drawImage(feu, playerShoot.position[0], playerShoot.position[1], 100, 45);
-		});
 	});
 	// shoot1.move();
 	// shoot2.move();
@@ -133,7 +119,7 @@ function render() {
 	// context.drawImage(feu, shoot2.position[0], shoot2.position[1], 10, 10);
 	// context.drawImage(feu, shoot3.position[0], shoot3.position[1], 10, 10);
 	ennemy.forEach(ennemi => {
-		// console.log(ennemi.position[0]);
+		console.log(ennemi.position[0]);
 		context.drawImage(feu, ennemi.position[0], ennemi.position[1], 10, 10);
 	});
 
@@ -159,7 +145,7 @@ document.querySelectorAll('.form_container').forEach(formCont => {
     });
 });
 
-let conManager = new ConnectionManager();
+
 
 document.querySelector('.inscriptionForm').addEventListener('submit', e => {
 	e.preventDefault();
