@@ -126,18 +126,31 @@ const coeur = new Image();
 coeur.src = './image/coeur.png';
 
 function render() {
+	context.font = '48px serif';
 	context.clearRect(0, 0, canvas.width, canvas.height);
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
 	joueurs.forEach(player => {
 		if (player.playerID == joueur.playerID) {
+<<<<<<< HEAD
 			// console.log(joueur);
+=======
+>>>>>>> refs/remotes/origin/main
 			for (let index = 0; index < player.life; index++) {
 				context.drawImage(coeur, 30 * index, 0, 30, 25);
 			}
-			context.font = '48px serif';
+
 			context.fillText(`Score = ${player.score}`, 0, 65);
 		}
+
 		context.drawImage(avatar, player.position[0], player.position[1], 100, 45);
+		context.fillText(
+			`${player.name}`,
+			player.position[0] + 27,
+			player.position[1] + 80
+		);
+		console.log(player.position[0]);
+		console.log(player.position[1]);
+		console.log(player.height);
 		player.shootList.forEach(playerShoot => {
 			context.drawImage(
 				feu,
