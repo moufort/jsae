@@ -35,22 +35,17 @@ const game = new Game();
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
-	let player = new Player(
-		"",
-		'./image/joueur.webp',
-		socket.id
-	); // Création du joueur
+	let player = new Player('', './image/joueur.webp', socket.id); // Création du joueur
 	player.playerPlace = game.playerList.length;
 	// On le met et on lui donne sa place dans le tableau de joueur
 	game.playerList.push(player);
 
 	// Crée un avatar quand un joueur se connect avec ses info
 	socket.on('userName', (userName, canvasWidth, canvasHeigth) => {
-
 		game.playerList[player.playerPlace].name = userName;
 		game.playerList[player.playerPlace].canvasWidth = canvasWidth;
 		game.playerList[player.playerPlace].canvasHeigth = canvasHeigth;
-		
+
 		socket.on('inscription', data => {
 			console.log(
 				`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`
@@ -79,7 +74,7 @@ io.on('connection', socket => {
 
 		socket.on(`PlayerHasShoot`, test => {
 			game.playerList[player.playerPlace].shoot();
-		})
+		});
 	});
 
 	//Se lance quand un joueur se deconnecte
@@ -96,20 +91,27 @@ setInterval(sendInfo, 1000 / 60);
 
 // Sert à envoyer toutes les info à tous les joueurs
 function sendInfo() {
-	game.EnnemyList.forEach(ennemy => {
+	//game.EnnemyList.forEach(ennemy => {
+	for (let index = 0; index < game.EnnemyList.length; index++) {
+		const ennemy = new Shoot(game.EnnemyList[index].position[1]);
 		game.playerList.forEach(player => {
 			if (game.colisionPlayerAndEnnemy(player, ennemy)) {
 				console.log(
 					`touché entre ${player} et ${ennemy} a ${player.position[0]}, ${player.position[1]}`
 				);
+				game.EnnemyList[index] = [];
 			}
+			player.shootList.forEach(playerShoot => {
+				playerShoot.move();
+			});
 		});
-		ennemy.move();
+		game.EnnemyList[index].move();
 		//console.log(`ennemy : ${ennemy.position[0]}`);
 		if (ennemy.position[0] < 0) {
-			game.EnnemyList = [];
+			game.EnnemyList[index] = [];
 		}
-	});
+	}
+	//});
 	while (game.EnnemyList.length <= 10) {
 		game.EnnemyList.push(new Shoot(Math.random() * 500));
 	}
