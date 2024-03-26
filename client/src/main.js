@@ -146,7 +146,7 @@ function render() {
 }
 let joueurs = [];
 let ennemy = [new Shoot(500)];
-socket.on('Joueurs', game => {
+socket.on('Jeu', game => {
 	joueurs = game.playerList;
 	ennemy = game.EnnemyList;
 });

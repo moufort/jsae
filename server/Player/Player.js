@@ -9,8 +9,8 @@ export default class Player {
 		this.position = [0, 0]; // x et y
 		this.speed = 3;
 		this.playerID = playerID;
-		this.width = 15;
-		this.heigth = 15;
+		this.width = 100;
+		this.heigth = 45;
 		this.shootList = [];
 		this.canvasWidth = canvasWidth;
 		this.canvasHeigth = canvasHeigth;

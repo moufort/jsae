@@ -93,11 +93,14 @@ setInterval(sendInfo, 1000 / 60);
 function sendInfo() {
 	//game.EnnemyList.forEach(ennemy => {
 	for (let index = 0; index < game.EnnemyList.length; index++) {
-		const ennemy = new Shoot(game.EnnemyList[index].position[1]);
+		if (game.EnnemyList[index].position[0] < 0) {
+			game.EnnemyList.splice(index, 1);
+		}
+		game.EnnemyList[index].move();
 		game.playerList.forEach(player => {
 			if (game.colisionPlayerAndEnnemy(player, game.EnnemyList[index])) {
 				console.log(
-					`touché entre ${player} et ${ennemy} a ${player.position[0]}, ${player.position[1]}`
+					`touché entre ${player} et ${game.EnnemyList[index]} a ${player.position[0]}, ${player.position[1]}`
 				);
 				game.EnnemyList.splice(index, 1);
 			}
@@ -105,11 +108,8 @@ function sendInfo() {
 				playerShoot.move();
 			});
 		});
-		game.EnnemyList[index].move();
+
 		//console.log(`ennemy : ${ennemy.position[0]}`);
-		if (game.EnnemyList[index].position[0] < 0) {
-			game.EnnemyList.splice(index, 1);
-		}
 	}
 	//});
 	while (game.EnnemyList.length <= 10) {
@@ -118,7 +118,7 @@ function sendInfo() {
 	//console.log(`Liste des joueurs : ${game.playerList}`);
 	//console.log(`Liste des ennemy : ${game.EnnemyList}`);
 	//console.log(`Liste des ennemy : ${game.EnnemyList.length}`);
-	io.emit('Joueurs', game);
+	io.emit('Jeu', game);
 }
 
 app.use(express.static('./client/public/'));
