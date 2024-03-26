@@ -1,6 +1,6 @@
 // Classe qui devrait contenir toute les infos du jeu, comme les joueurs, obstacle, ennemie...ect
 // Il faudra faire içi les fonctions le calcul des collision, qu'il faudra boucler dans le server, et envoyer en cas de collision au client
-
+import Shoot from '../Obstacle/EnnemyShoot.js';
 export default class Game {
 	constructor() {
 		this.playerList = []; // Liste des joueurs
@@ -33,5 +33,32 @@ export default class Game {
 			YColision = true;
 		}
 		return YColision && XColision;
+	}
+	gameLoop() {
+		for (let index = 0; index < this.EnnemyList.length; index++) {
+			this.EnnemyList[index].move();
+			if (this.EnnemyList[index].position[0] < 0) {
+				this.EnnemyList.splice(index, 1);
+			}
+			this.playerList.forEach(player => {
+				if (this.colisionPlayerAndEnnemy(player, this.EnnemyList[index])) {
+					console.log(
+						`touché entre ${player} et ${this.EnnemyList[index]} a ${player.position[0]}, ${player.position[1]}`
+					);
+					this.EnnemyList.splice(index, 1);
+					player.life = player.life - 1;
+				}
+
+				for (let index2 = 0; index2 < player.shootList.length; index2++) {
+					player.shootList[index2].move();
+					if (player.shootList[index2].position[0] > 2000) {
+						player.shootList.splice(index2, 1);
+					}
+				}
+			});
+		}
+		while (this.EnnemyList.length <= 10) {
+			this.EnnemyList.push(new Shoot(Math.random() * 500));
+		}
 	}
 }

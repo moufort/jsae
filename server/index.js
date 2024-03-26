@@ -91,38 +91,7 @@ setInterval(sendInfo, 1000 / 60);
 
 // Sert à envoyer toutes les info à tous les joueurs
 function sendInfo() {
-	//game.EnnemyList.forEach(ennemy => {
-	for (let index = 0; index < game.EnnemyList.length; index++) {
-		game.EnnemyList[index].move();
-		if (game.EnnemyList[index].position[0] < 0) {
-			game.EnnemyList.splice(index, 1);
-		}
-		game.playerList.forEach(player => {
-			if (game.colisionPlayerAndEnnemy(player, game.EnnemyList[index])) {
-				console.log(
-					`touché entre ${player} et ${game.EnnemyList[index]} a ${player.position[0]}, ${player.position[1]}`
-				);
-				game.EnnemyList.splice(index, 1);
-				player.life = player.life - 1;
-			}
-
-			for (let index2 = 0; index2 < player.shootList.length; index2++) {
-				player.shootList[index2].move();
-				if (player.shootList[index2].position[0] > 2000) {
-					player.shootList.splice(index2, 1);
-				}
-			}
-		});
-
-		//console.log(`ennemy : ${ennemy.position[0]}`);
-	}
-	//});
-	while (game.EnnemyList.length <= 10) {
-		game.EnnemyList.push(new Shoot(Math.random() * 500));
-	}
-	//console.log(`Liste des joueurs : ${game.playerList}`);
-	//console.log(`Liste des ennemy : ${game.EnnemyList}`);
-	//console.log(`Liste des ennemy : ${game.EnnemyList.length}`);
+	game.gameLoop();
 	io.emit('Jeu', game);
 }
 
