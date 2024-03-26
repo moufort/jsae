@@ -1,15 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
+@import './var.css';
+
 @font-face {
     font-family: cocogoose;
     src: url(../font/cocogoose.ttf);
   }
 
-@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300&display=swap');
 
-@keyframes small-to-big {
+@keyframes button-hover {
     0% {
         transform: scale(1);
+        
     }
     100% {
-        transform: scale(1.5);
+        transform: scale(1.1);
+        background-color: var(--menu-button-color-selected-bg);
+        border-color: #fff;
     }
 }

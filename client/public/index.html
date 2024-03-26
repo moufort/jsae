@@ -9,25 +9,69 @@
 		<link rel="stylesheet" href="css/main.css" />
 		<link rel="stylesheet" href="css/gameMenu.css" />
 		<script src="/build/main.bundle.js" defer></script>
-
-
 	</head>
 	<body>
-		<header>
-			<h1>JSAÉ</h1>
-		</header>
 		<main>
-			<ul>
+			<div class="global_menu">
+				<ul>
+					<li>
+						<div class="connection form_container">
+							<h2>
+								Se Connecter
+							</h2>
+							<form class="connection hide" action="./main.html" method="POST">
+								<div>
+									<div>
+										<label for="pseudo">Pseudo du joueur :</label>
+										<input type="text" id="pseudo" name="pseudo" required>
+									</div>
+									<div>
+										<label for="mdp">Mot de passe :</label>
+										<input type="mdp" id="mdp" name="mdp" required>
+									</div>
+								</div>
+								
+								<button type="submit">Se connecter</button>
+							</form>
+						</div>
+					</li>
+					<li>
+						<div class="inscription form_container">
+							<h2>
+								S'inscrire
+							</h2>
+							<form class="inscription hide" action="./main.html" method="POST">
+								<div>
+									<div>
+										<label for="pseudo">Pseudo du joueur :</label>
+										<input type="text" id="pseudo" name="pseudo" required>
+									</div>
+									<div>
+										<label for="mdp">Mot de passe :</label>
+										<input type="mdp" id="mdp" name="mdp" required>
+									</div>
+								</div>
+								<button type="submit">S'inscrire</button>
+							</form>
+						</div>
+					</li>
+					<li>
+						<button class="exitButton">sortir</button>
+					</li>
+				</ul>
+			</div>
+
+			<div class="global_menu"> 
 				<li>
-					<a href="./connection.html"  class="conButton">Se connecter</button>
+					<button class="startButton">Nouvelle partie</button>
 				</li>
 				<li>
-					<a href="./inscription.html" class="regButton">S'inscrire</button>
+					<button class="creditButton">credit</button>
 				</li>
-				<li>
-					<button class="exitButton">sortir</button>
-				</li>
-			</ul>
+			</div>
+			
+			
+			<canvas height="500" width="500" class="gameCanvas"></canvas>
 		</main>
 		<footer>
 
