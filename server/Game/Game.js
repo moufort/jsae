@@ -62,6 +62,9 @@ export default class Game {
 				this.EnnemyList.splice(index, 1);
 			}
 		}
+		this.playerList.forEach(player => {
+			player.score = player.score + 1;
+		});
 		while (this.EnnemyList.length <= 10) {
 			this.EnnemyList.push(new Shoot(Math.random() * 500));
 		}
