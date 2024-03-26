@@ -35,22 +35,17 @@ const game = new Game();
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
-	let player = new Player(
-		"",
-		'./image/joueur.webp',
-		socket.id
-	); // Création du joueur
+	let player = new Player('', './image/joueur.webp', socket.id); // Création du joueur
 	player.playerPlace = game.playerList.length;
 	// On le met et on lui donne sa place dans le tableau de joueur
 	game.playerList.push(player);
 
 	// Crée un avatar quand un joueur se connect avec ses info
 	socket.on('userName', (userName, canvasWidth, canvasHeigth) => {
-
 		game.playerList[player.playerPlace].name = userName;
 		game.playerList[player.playerPlace].canvasWidth = canvasWidth;
 		game.playerList[player.playerPlace].canvasHeigth = canvasHeigth;
-		
+
 		socket.on('inscription', data => {
 			console.log(
 				`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`
@@ -79,7 +74,7 @@ io.on('connection', socket => {
 
 		socket.on(`PlayerHasShoot`, test => {
 			game.playerList[player.playerPlace].shoot();
-		})
+		});
 	});
 
 	//Se lance quand un joueur se deconnecte
@@ -103,6 +98,9 @@ function sendInfo() {
 					`touché entre ${player} et ${ennemy} a ${player.position[0]}, ${player.position[1]}`
 				);
 			}
+			player.shootList.forEach(playerShoot => {
+				playerShoot.move();
+			});
 		});
 		ennemy.move();
 		//console.log(`ennemy : ${ennemy.position[0]}`);
