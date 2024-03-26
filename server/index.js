@@ -105,9 +105,13 @@ function sendInfo() {
 				game.EnnemyList.splice(index, 1);
 				player.life--;
 			}
-			player.shootList.forEach((playerShoot, ishoot) => {
-				playerShoot.move();
-			});
+
+			for (let index2 = 0; index2 < player.shootList.length; index2++) {
+				player.shootList[index2].move();
+				if (player.shootList[index2].position[0] > 2000) {
+					player.shootList.splice(index2, 1);
+				}
+			}
 		});
 
 		//console.log(`ennemy : ${ennemy.position[0]}`);
