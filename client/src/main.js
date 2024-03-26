@@ -133,6 +133,8 @@ function render() {
 			for (let index = 0; index < player.life; index++) {
 				context.drawImage(coeur, 30 * index, 0, 30, 25);
 			}
+			context.font = '48px serif';
+			context.fillText(`Score = ${player.score}`, 0, 65);
 		}
 		context.drawImage(avatar, player.position[0], player.position[1], 100, 45);
 		player.shootList.forEach(playerShoot => {
@@ -178,16 +180,15 @@ document.querySelectorAll('.form_container').forEach(formCont => {
 	});
 });
 
-
 document.querySelector('.inscriptionForm').addEventListener('submit', e => {
 	e.preventDefault();
 	const pseudo = e.target.querySelector('.pseudo').value;
 	const mdp = e.target.querySelector('.mdp').value;
 	console.log(pseudo, mdp);
-	socket.emit('register', ({pseudo, mdp}));
+	socket.emit('register', { pseudo, mdp });
 
-	socket.on('register', (value) => {
-		if(value){
+	socket.on('register', value => {
+		if (value) {
 			window.alert('inscription réussie ! Vous pouvez vous connecter...');
 		} else {
 			window.alert('pseudo déjà utilisé');
@@ -199,10 +200,10 @@ document.querySelector('.connectionForm').addEventListener('submit', e => {
 	e.preventDefault();
 	const pseudo = e.target.querySelector('.pseudo').value;
 	const mdp = e.target.querySelector('.mdp').value;
-	socket.emit('login', ({pseudo, mdp}));
+	socket.emit('login', { pseudo, mdp });
 
-	socket.on('login', (value) => {
-		if(value){
+	socket.on('login', value => {
+		if (value) {
 			document.querySelectorAll('.forConnected').forEach(forConnected => {
 				forConnected.classList.remove('hide');
 				forConnected.classList.add('show');

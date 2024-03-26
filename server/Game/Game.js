@@ -42,7 +42,6 @@ export default class Game {
 				touched = true;
 			}
 			this.playerList.forEach(player => {
-				console.log(this.EnnemyList[index]);
 				if (this.colisionPlayerAndEnnemy(player, this.EnnemyList[index])) {
 					console.log(
 						`touché entre ${player} et ${this.EnnemyList[index]} a ${player.position[0]}, ${player.position[1]}`

@@ -15,6 +15,7 @@ export default class Player {
 		this.canvasWidth = canvasWidth;
 		this.canvasHeigth = canvasHeigth;
 		this.life = 3;
+		this.score = 0;
 	}
 
 	move(direction) {
