@@ -18,3 +18,25 @@
         border-color: #fff;
     }
 }
+
+@keyframes fadeInForm {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 500px; 
+    }
+}
+
+@keyframes fadeOutForm {
+    from {
+        opacity: 1;
+        max-height: 500px; 
+    }
+    to {
+        opacity: 0;
+        max-height: 0;
+    }
+}

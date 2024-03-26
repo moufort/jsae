@@ -13,12 +13,15 @@ export default class ConnectionManager {
         }]
     }
 
-    addUser(pseudo, mdp) {  
+    inscription(pseudo, mdp) {  
+        if (!pseudo || !mdp) return false;
+        if (this.usersList.find(user => user.pseudo === pseudo)) return false;
         this.usersList.push({
             pseudo: pseudo,
             mdp: mdp,
             score: 0
         });
+        return true;
     }
 
     getUsersList() {
@@ -27,5 +30,9 @@ export default class ConnectionManager {
 
     getUser(pseudo) {
         return this.usersList.find(user => user.pseudo === pseudo);
+    }
+
+    verifyUser(pseudo, mdp) {
+        return this.usersList.find(user => user.pseudo === pseudo && user.mdp === mdp);
     }
 }

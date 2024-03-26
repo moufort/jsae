@@ -1,6 +1,7 @@
 import { io } from 'socket.io-client';
 import Player from '../../server/Player/Player.js';
 import Shoot from '../../server/Obstacle/EnnemyShoot.js';
+import ConnectionManager from '../../server/Menu/ConnectionManager.js';
 
 const socket = io();
 
@@ -146,13 +147,38 @@ socket.on('Joueurs', game => {
 });
 
 document.querySelectorAll('.form_container').forEach(formCont => {
-	formCont.addEventListener('mouseover', () => {
-		formCont.querySelector('form').classList.remove('hide');
-	});
+    const form = formCont.querySelector('form');
+    formCont.addEventListener('mouseover', () => {
+        form.classList.remove('hide');
+		form.classList.add('show');
+    });
+
+    formCont.addEventListener('mouseout', () => {
+        form.classList.add('hide');
+		form.classList.remove('show');
+    });
 });
 
-document.querySelectorAll('.form_container').forEach(formCont => {
-	formCont.addEventListener('mouseout', () => {
-		formCont.querySelector('form').classList.add('hide');
-	});
+let conManager = new ConnectionManager();
+
+document.querySelector('.inscriptionForm').addEventListener('submit', e => {
+	e.preventDefault();
+	const pseudo = e.target.querySelector('.pseudo').value;
+	const mdp = e.target.querySelector('.mdp').value;
+	if (conManager.inscription(pseudo, mdp)) {
+		alert('inscription réussie');
+	} else {
+		alert('inscription échouée');
+	}
+});
+
+document.querySelector('.connectionForm').addEventListener('submit', e => {
+	e.preventDefault();
+	const pseudo = e.target.querySelector('.pseudo').value;
+	const mdp = e.target.querySelector('.mdp').value;
+	if (conManager.verifyUser(pseudo, mdp)) {
+		alert('connexion réussie');
+	} else {
+		alert('connexion échouée');
+	}
 });

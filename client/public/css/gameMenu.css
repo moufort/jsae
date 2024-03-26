@@ -44,7 +44,7 @@ main {
     border-width: 1px;
     border-style: solid;
     border-color: var(--color-bg);
-    width: 100%;
+    width: 60%;
 }
 
 form div {
@@ -55,12 +55,33 @@ form div {
     width: calc(100% - 1rem);
 }
 
+.form_container form {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.5s, max-height 0.5s ease-in-out;
+}
+
+.form_container form.show {
+    opacity: 1;
+    max-height: 500px;
+}
+
+.form_container form.hide {
+    opacity: 0;
+    max-height: 0;
+    animation: fadeOutForm 0.5s forwards;
+}
+
+.form_container:hover form {
+    animation: fadeInForm 0.5s forwards;
+}
+
 form div div {
     display: grid;
     grid-template-columns: 1fr 1fr;
     justify-content: center;
     width: 100%;
-
 }
 
 form {
@@ -106,7 +127,6 @@ button {
     border: none;
     font-size: 1rem;
     padding: 1rem;
-    margin: 0.5rem;
     font-family: var(--font-family-global);
     text-transform: uppercase;
     cursor: pointer;
@@ -116,7 +136,15 @@ button {
     border-radius: 5px;
     transition: 0.5s;
     width: 100%;
+    margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
 }
+
+li>button {
+    width: 60%;
+}
+
+
 
 button:hover {
     background-color: var(--color-bg);
@@ -134,6 +162,8 @@ button:hover {
 }
 
 li {
+    display: flex;
+    justify-content: center;
     background-color: var(--color-bg);
     color: var(--color-text);
     border: none;
@@ -142,6 +172,7 @@ li {
     margin: 0.5rem;
     font-family: var(--font-family-global);
     width: 100%;
+    text-align: center;
 }
 
 ul {
@@ -154,7 +185,6 @@ ul {
     flex-direction: column;
     width: 100%;
 }
-
 
 .hide {
     display: none;
@@ -172,4 +202,16 @@ input {
     width: 100%;
     border-radius: 5px;
     font-family: 'Roboto';
+}
+
+ul>li>h1 {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border: none;
+    font-size: 5rem;
+    padding: 0.5rem;
+    margin: 0.5rem;
+    font-family: var(--font-family-title);
+    text-align: center;
+    align-self: center;
 }
