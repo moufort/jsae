@@ -57,19 +57,7 @@ io.on('connection', socket => {
 
 		// Quand un joueur se déplace
 		socket.on('directionPlayerMove', direction => {
-			// console.log(
-			// 	'old position x:' +
-			// 		playerList[i].position[0] +
-			// 		' && y:' +
-			// 		playerList[i].position[1]
-			// );
 			game.playerList[player.playerPlace].move(direction);
-			// console.log(
-			// 	'old position x:' +
-			// 		playerList[i].position[0] +
-			// 		' && y:' +
-			// 		playerList[i].position[1]
-			// );
 		});
 
 		socket.on(`PlayerHasShoot`, test => {
@@ -96,12 +84,6 @@ function sendInfo() {
 }
 
 app.use(express.static('./client/public/'));
-
-// app.use((req, res, next) => {
-// 	res.statusCode = 200;
-// 	res.setHeader('Content-Type', 'text/plain');
-// 	next(); // passe au middleware suivant
-// });
 
 // port d'écoute"
 httpServer.listen(port, () => {

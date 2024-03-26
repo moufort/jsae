@@ -37,15 +37,18 @@ export default class Game {
 	gameLoop() {
 		for (let index = 0; index < this.EnnemyList.length; index++) {
 			this.EnnemyList[index].move();
+			let touched = false;
 			if (this.EnnemyList[index].position[0] < 0) {
-				this.EnnemyList.splice(index, 1);
+				touched = true;
 			}
 			this.playerList.forEach(player => {
+				console.log(this.EnnemyList[index]);
 				if (this.colisionPlayerAndEnnemy(player, this.EnnemyList[index])) {
 					console.log(
 						`touché entre ${player} et ${this.EnnemyList[index]} a ${player.position[0]}, ${player.position[1]}`
 					);
-					this.EnnemyList.splice(index, 1);
+					touched = true;
+
 					player.life = player.life - 1;
 				}
 
@@ -56,6 +59,9 @@ export default class Game {
 					}
 				}
 			});
+			if (touched) {
+				this.EnnemyList.splice(index, 1);
+			}
 		}
 		while (this.EnnemyList.length <= 10) {
 			this.EnnemyList.push(new Shoot(Math.random() * 500));
