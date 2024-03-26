@@ -38,7 +38,7 @@ fond.addEventListener('load', () => {
 const direction = [4];
 
 document.addEventListener('keydown', e => {
-	console.log(e.key);
+	// console.log(e.key);
 	switch (e.key) {
 		case 'ArrowRight':
 			direction[0] = e.key;
@@ -78,6 +78,16 @@ document.addEventListener('keyup', e => {
 	}
 });
 
+document.addEventListener('keypress', e => {
+	switch (e.key) {
+		case ' ':
+			socket.emit('PlayerHasShoot');
+			break;
+		default:
+			break;
+	}
+});
+
 let joueur;
 socket.on('init', player => {
 	avatar.src = player.avatarURL;
@@ -111,6 +121,15 @@ function render() {
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
 	joueurs.forEach(player => {
 		context.drawImage(avatar, player.position[0], player.position[1], 100, 45);
+		player.shootList.forEach(playerShoot => {
+			context.drawImage(
+				feu,
+				playerShoot.position[0],
+				playerShoot.position[1],
+				20,
+				20
+			);
+		});
 	});
 	// shoot1.move();
 	// shoot2.move();
@@ -119,7 +138,7 @@ function render() {
 	// context.drawImage(feu, shoot2.position[0], shoot2.position[1], 10, 10);
 	// context.drawImage(feu, shoot3.position[0], shoot3.position[1], 10, 10);
 	ennemy.forEach(ennemi => {
-		console.log(ennemi.position[0]);
+		// console.log(ennemi.position[0]);
 		context.drawImage(feu, ennemi.position[0], ennemi.position[1], 10, 10);
 	});
 
@@ -133,19 +152,17 @@ socket.on('Joueurs', game => {
 });
 
 document.querySelectorAll('.form_container').forEach(formCont => {
-    const form = formCont.querySelector('form');
-    formCont.addEventListener('mouseover', () => {
-        form.classList.remove('hide');
+	const form = formCont.querySelector('form');
+	formCont.addEventListener('mouseover', () => {
+		form.classList.remove('hide');
 		form.classList.add('show');
-    });
+	});
 
-    formCont.addEventListener('mouseout', () => {
-        form.classList.add('hide');
+	formCont.addEventListener('mouseout', () => {
+		form.classList.add('hide');
 		form.classList.remove('show');
-    });
+	});
 });
-
-
 
 document.querySelector('.inscriptionForm').addEventListener('submit', e => {
 	e.preventDefault();
