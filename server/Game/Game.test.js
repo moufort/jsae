@@ -36,4 +36,18 @@ describe('Game', () => {
 		game.destroyEnnemyOutScreen();
 		assert.deepStrictEqual(game.EnnemyList, [ennemyShoot1]);
 	});
+
+	it('should move all ennemie', () => {
+		const game = new Game();
+		const ennemyShoot1 = new EnnemyShoot(200);
+		ennemyShoot1.position[0] = 100;
+		const ennemyShoot2 = new EnnemyShoot(200);
+		ennemyShoot2.position[0] = 200;
+		ennemyShoot1.speed = 3;
+		ennemyShoot2.speed = 3;
+		game.EnnemyList = [ennemyShoot1, ennemyShoot2];
+		game.moveAllEnnemie();
+		assert.deepStrictEqual(game.EnnemyList[0].position[0], 97);
+		assert.deepStrictEqual(game.EnnemyList[1].position[0], 197);
+	});
 });
