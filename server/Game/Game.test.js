@@ -86,4 +86,23 @@ describe('Game', () => {
 		assert.deepStrictEqual(game.EnnemyList, [ennemyShoot2]);
 		assert.deepStrictEqual(playerTest.life, 2);
 	});
+
+	it('should had colision between two list of entity', () => {
+		const game = new Game();
+		const ennemyShoot1 = new EnnemyShoot(200);
+		ennemyShoot1.position[0] = 100;
+		const ennemyShoot2 = new EnnemyShoot(200);
+		ennemyShoot2.position[0] = 200;
+		game.EnnemyList = [ennemyShoot1, ennemyShoot2];
+
+		const playerTest = new Player('test');
+		playerTest.position = [100, 200];
+		playerTest.life = 3;
+		game.playerList = [playerTest];
+
+		game.colisionBetweenTwoList(game.playerList, game.EnnemyList);
+
+		assert.deepStrictEqual(game.EnnemyList, [ennemyShoot2]);
+		assert.deepStrictEqual(playerTest.life, 2);
+	});
 });
