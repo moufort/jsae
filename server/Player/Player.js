@@ -64,4 +64,10 @@ export default class Player {
 			}
 		}
 	}
+
+	moveAllShoot() {
+		this.shootList.forEach(shoot => {
+			shoot.move();
+		});
+	}
 }
