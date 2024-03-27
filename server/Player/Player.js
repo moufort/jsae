@@ -3,7 +3,6 @@
 import shoot from './PlayerShoot/PlayerShoot.js';
 
 export default class Player {
-	
 	constructor(name, avatarURL, playerID, canvasWidth, canvasHeigth) {
 		this.name = name;
 		this.avatarURL = avatarURL;
@@ -56,5 +55,13 @@ export default class Player {
 				this.position[1] + this.heigth / 2
 			)
 		);
+	}
+
+	destroyPlayerShootOutOfScreen() {
+		for (let index = 0; index < this.shootList.length; index++) {
+			if (this.shootList[index].position[0] > this.canvasWidth) {
+				this.shootList.splice(index, 1);
+			}
+		}
 	}
 }
