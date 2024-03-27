@@ -36,12 +36,10 @@ export default class Game {
 	}
 
 	gameLoop() {
+		this.destroyEnnemyOutScreen();
 		for (let index = 0; index < this.EnnemyList.length; index++) {
 			this.EnnemyList[index].move();
 			let touched = false;
-			if (this.EnnemyList[index].position[0] < 0) {
-				touched = true;
-			}
 			this.playerList.forEach(player => {
 				if (this.colisionPlayerAndEnnemy(player, this.EnnemyList[index])) {
 					console.log(

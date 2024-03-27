@@ -31,7 +31,7 @@ describe('Game', () => {
 		const ennemyShoot1 = new EnnemyShoot(200);
 		ennemyShoot1.position[0] = 100;
 		const ennemyShoot2 = new EnnemyShoot(200);
-		ennemyShoot1.position[0] = -100;
+		ennemyShoot2.position[0] = -100;
 		game.EnnemyList = [ennemyShoot1, ennemyShoot2];
 		game.destroyEnnemyOutScreen();
 		assert.deepStrictEqual(game.EnnemyList, [ennemyShoot1]);

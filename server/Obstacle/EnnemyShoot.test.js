@@ -6,7 +6,8 @@ describe('EnnemyShoot', () => {
 	it('should change ennemy shoot position', () => {
 		const shootTest = new shoot(200);
 		shootTest.speed = 3;
+		shootTest.position[0] = 500;
 		shootTest.move();
-		assert.deepStrictEqual(shootTest.position, [3, 200]);
+		assert.deepStrictEqual(shootTest.position, [497, 200]);
 	});
 });
