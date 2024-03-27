@@ -10,7 +10,7 @@
 </head>
 <body>
     <main>
-        <div class="global_menu">
+        <section class="global_menu">
             <ul>
                 <li>
                     <h1>JSAÉ</h1>
@@ -60,7 +60,25 @@
                     <button class="disconnectButton">Déconexion</button>
                 </li>
             </ul>
-        </div>
+        </section>
+
+        <section class="global_menu edit_player show">
+            <h2>Menu d'edition</h2>
+            <div>
+                <form class="editPlayerForm">
+                    <div>
+                        <label for="pseudo">Skin :</label>
+                        <select name="skin" class="skin">
+                        </select>
+                    </div>
+                    <button type="submit">Editer</button>
+                </form>
+                <div class="preview">
+                    <h3>Preview</h3>
+                    <img src="" alt="preview" class="previewImg">
+                </div>
+            </div>
+        </section>
         <canvas height="500" width="500" class="gameCanvas"></canvas>
     </main>
     <footer>

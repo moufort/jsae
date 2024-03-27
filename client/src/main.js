@@ -3,6 +3,7 @@ import Player from '../../server/Player/Player.js';
 import Shoot from '../../server/Obstacle/EnnemyShoot.js';
 import ConnectionManager from '../../server/Menu/ConnectionManager.js';
 import AuthenticationHandler from './auth.js';
+import WelcomeNewPlayer from './welcomeNewPlayer.js';
 
 const socket = io();
 
@@ -195,5 +196,8 @@ document.querySelectorAll('.form_container').forEach(formCont => {
 	});
 });
 
+const welcomeNewPlayer = new WelcomeNewPlayer(socket);
+welcomeNewPlayer.init();
+ 
 const auth = new AuthenticationHandler(socket, canvas);
 auth.init();
