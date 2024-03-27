@@ -49,6 +49,9 @@ export default class Game {
 				player.destroyPlayerShootOutOfScreen();
 			});
 		}
+
+		this.colisionBetweenPlayerShootAndEnnemy();
+
 		this.playerList.forEach(player => {
 			player.score = player.score + 1;
 		});
