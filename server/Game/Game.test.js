@@ -11,7 +11,7 @@ describe('Game', () => {
 		player.position = [500, 50];
 		player.heigth = 15;
 		const ennemie = new EnnemyShoot(50);
-		assert.deepStrictEqual(game.colisionPlayerAndEnnemy(player, ennemie), true);
+		assert.deepStrictEqual(game.colisionBetweenEntity(player, ennemie), true);
 	});
 
 	it("shouldn't had a colision between player and ennemie ", () => {
@@ -20,10 +20,7 @@ describe('Game', () => {
 		player.position = [500, 30];
 		player.heigth = 15;
 		const ennemie = new EnnemyShoot(50);
-		assert.deepStrictEqual(
-			game.colisionPlayerAndEnnemy(player, ennemie),
-			false
-		);
+		assert.deepStrictEqual(game.colisionBetweenEntity(player, ennemie), false);
 	});
 
 	it('should destroy ennemie when they are out of screen', () => {

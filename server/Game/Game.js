@@ -7,28 +7,28 @@ export default class Game {
 		this.EnnemyList = []; // Liste des obstacle
 	}
 
-	colisionPlayerAndEnnemy(player, ennemy) {
+	colisionBetweenEntity(entity, ennemy) {
 		let YColision = false;
 		let XColision = false;
 		if (
-			player.position[0] <= ennemy.position[0] &&
-			player.position[0] + player.width >= ennemy.position[0]
+			entity.position[0] <= ennemy.position[0] &&
+			entity.position[0] + entity.width >= ennemy.position[0]
 		) {
 			XColision = true;
 		} else if (
-			player.position[0] <= ennemy.position[0] + ennemy.width &&
-			player.position[0] + player.width >= ennemy.position[0] + ennemy.width
+			entity.position[0] <= ennemy.position[0] + ennemy.width &&
+			entity.position[0] + entity.width >= ennemy.position[0] + ennemy.width
 		) {
 			XColision = true;
 		}
 		if (
-			player.position[1] <= ennemy.position[1] &&
-			player.position[1] + player.heigth >= ennemy.position[1]
+			entity.position[1] <= ennemy.position[1] &&
+			entity.position[1] + entity.heigth >= ennemy.position[1]
 		) {
 			YColision = true;
 		} else if (
-			player.position[1] <= ennemy.position[1] + ennemy.heigth &&
-			player.position[1] + player.heigth >= ennemy.position[1] + ennemy.heigth
+			entity.position[1] <= ennemy.position[1] + ennemy.heigth &&
+			entity.position[1] + entity.heigth >= ennemy.position[1] + ennemy.heigth
 		) {
 			YColision = true;
 		}
@@ -40,22 +40,14 @@ export default class Game {
 		this.destroyEnnemyOutScreen();
 		for (let index = 0; index < this.EnnemyList.length; index++) {
 			this.EnnemyList[index].move();
-			let touched = false;
 			this.playerList.forEach(player => {
-				if (this.colisionPlayerAndEnnemy(player, this.EnnemyList[index])) {
-					console.log(
-						`touché entre ${player} et ${this.EnnemyList[index]} a ${player.position[0]}, ${player.position[1]}`
-					);
-					touched = true;
+				if (this.colisionBetweenEntity(player, this.EnnemyList[index])) {
+					this.EnnemyList.splice(index, 1);
 					player.life = player.life - 1;
 				}
-				console.log('player.shootlist === ' + player.shootList);
 				player.moveAllShoot();
 				player.destroyPlayerShootOutOfScreen();
 			});
-			if (touched) {
-				this.EnnemyList.splice(index, 1);
-			}
 		}
 		this.playerList.forEach(player => {
 			player.score = player.score + 1;
