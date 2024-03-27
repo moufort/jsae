@@ -99,4 +99,19 @@ export default class Game {
 			}
 		});
 	}
+
+	colisionBetweenPlayerAndEnnemy() {
+		this.playerList.forEach(player => {
+			for (
+				let ennemyIndex = 0;
+				ennemyIndex < this.EnnemyList.length;
+				ennemyIndex++
+			) {
+				if (this.colisionBetweenEntity(player, this.EnnemyList[ennemyIndex])) {
+					this.EnnemyList.splice(ennemyIndex, 1);
+					player.life--;
+				}
+			}
+		});
+	}
 }
