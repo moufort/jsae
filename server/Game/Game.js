@@ -114,4 +114,32 @@ export default class Game {
 			}
 		});
 	}
+
+	colisionBetweenTwoList(firstList, secondList) {
+		for (
+			let firstListIndex = 0;
+			firstListIndex < firstList.length;
+			firstListIndex++
+		) {
+			for (
+				let secondListIndex = 0;
+				secondListIndex < secondList.length;
+				secondListIndex++
+			) {
+				if (
+					this.colisionBetweenEntity(
+						firstList[firstListIndex],
+						secondList[secondListIndex]
+					)
+				) {
+					firstList[firstListIndex].life--;
+					secondList[secondListIndex].life--;
+				}
+				if (secondList[secondListIndex].life == 0)
+					secondList.splice(secondListIndex, 1);
+			}
+			if (firstList[firstListIndex].life == 0)
+				firstList.splice(firstListIndex, 1);
+		}
+	}
 }

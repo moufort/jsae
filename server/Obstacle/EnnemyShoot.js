@@ -1,4 +1,4 @@
-// Classe de Test pour les ennemies, ce sont pour l'instant juste des tirs qui vont tout droit, 
+// Classe de Test pour les ennemies, ce sont pour l'instant juste des tirs qui vont tout droit,
 // ils sont censé faire du dégàts quand on les touches
 
 export default class Shoot {
@@ -9,6 +9,7 @@ export default class Shoot {
 		this.speed = 3;
 		this.width = 15;
 		this.heigth = 15;
+		this.life = 1;
 	}
 
 	move() {
