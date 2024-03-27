@@ -60,6 +60,8 @@ describe('Game', () => {
 		playerTest.shoot();
 		playerTest.shootList[0].position = [100, 200];
 
+		game.playerList = [playerTest];
+
 		game.colisionBetweenPlayerShootAndEnnemy();
 
 		assert.deepStrictEqual(game.EnnemyList, [ennemyShoot2]);
