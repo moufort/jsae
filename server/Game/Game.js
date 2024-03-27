@@ -7,9 +7,12 @@ export default class Game {
 		this.EnnemyList = []; // Liste des obstacle
 	}
 
+	// Verifiy si une entité et son ennemie sont en colision
 	colisionBetweenEntity(entity, ennemy) {
 		let YColision = false;
 		let XColision = false;
+
+		//Verifie si ils se chevauche dans l'axe X
 		if (
 			entity.position[0] <= ennemy.position[0] &&
 			entity.position[0] + entity.width >= ennemy.position[0]
@@ -21,6 +24,8 @@ export default class Game {
 		) {
 			XColision = true;
 		}
+
+		//Verifie si ils se chevauche dans l'axe Y
 		if (
 			entity.position[1] <= ennemy.position[1] &&
 			entity.position[1] + entity.heigth >= ennemy.position[1]
@@ -35,31 +40,36 @@ export default class Game {
 		return YColision && XColision;
 	}
 
+	// correspond à un tour de jeu
 	gameLoop() {
+		// on fait se déplacer tout les ennemie et on détruit ceux en dehors de l'écran
 		this.moveAllEnnemie();
 		this.destroyEnnemyOutScreen();
-		for (let index = 0; index < this.EnnemyList.length; index++) {
-			this.EnnemyList[index].move();
-			this.playerList.forEach(player => {
-				if (this.colisionBetweenEntity(player, this.EnnemyList[index])) {
-					this.EnnemyList.splice(index, 1);
-					player.life = player.life - 1;
-				}
-				player.moveAllShoot();
-				player.destroyPlayerShootOutOfScreen();
-			});
-		}
 
+		// on fait se déplacer tout les tir des joueurs et on détruit ceux en dehors de l'écran
+		this.playerList.forEach(player => {
+			player.moveAllShoot();
+			player.destroyPlayerShootOutOfScreen();
+		});
+
+		// On vérifie si les joueurs et les ennemies rentre en colision
+		this.colisionBetweenPlayerAndEnnemy();
+
+		// On vérifie si les tirs des joueurs et les ennemies rentre en colision
 		this.colisionBetweenPlayerShootAndEnnemy();
 
+		// Augmente le score avec le temps
 		this.playerList.forEach(player => {
 			player.score = player.score + 1;
 		});
+
+		// Fais apparaître des ennemies tant qu'il y en as moins de 10
 		while (this.EnnemyList.length <= 10) {
 			this.EnnemyList.push(new Shoot(Math.random() * 500));
 		}
 	}
 
+	// Sert à détruire les ennemis en dehors de l'écran
 	destroyEnnemyOutScreen() {
 		for (let index = 0; index < this.EnnemyList.length; index++) {
 			if (this.EnnemyList[index].position[0] < 0) {
@@ -68,53 +78,26 @@ export default class Game {
 		}
 	}
 
+	// sert à déplacer tout les ennemies de la liste des ennemies
 	moveAllEnnemie() {
 		this.EnnemyList.forEach(ennemy => {
 			ennemy.move();
 		});
 	}
 
+	// Sert à vérifier si il y a colision entre les ennemies et les tirs des joueurs
 	colisionBetweenPlayerShootAndEnnemy() {
 		this.playerList.forEach(player => {
-			for (
-				let shootIndex = 0;
-				shootIndex < player.shootList.length;
-				shootIndex++
-			) {
-				for (
-					let ennemyIndex = 0;
-					ennemyIndex < this.EnnemyList.length;
-					ennemyIndex++
-				) {
-					if (
-						this.colisionBetweenEntity(
-							player.shootList[shootIndex],
-							this.EnnemyList[ennemyIndex]
-						)
-					) {
-						this.EnnemyList.splice(ennemyIndex, 1);
-						player.shootList.splice(shootIndex, 1);
-					}
-				}
-			}
+			this.colisionBetweenTwoList(player.shootList, this.EnnemyList);
 		});
 	}
 
+	// Sert à vérifier si il y a colision entre les ennemies et les joueurs
 	colisionBetweenPlayerAndEnnemy() {
-		this.playerList.forEach(player => {
-			for (
-				let ennemyIndex = 0;
-				ennemyIndex < this.EnnemyList.length;
-				ennemyIndex++
-			) {
-				if (this.colisionBetweenEntity(player, this.EnnemyList[ennemyIndex])) {
-					this.EnnemyList.splice(ennemyIndex, 1);
-					player.life--;
-				}
-			}
-		});
+		this.colisionBetweenTwoList(this.playerList, this.EnnemyList);
 	}
 
+	// Sert à vérifier si il y a colision entre 2 list d'entité, et retire la vie des entité qui sont rentré en colision
 	colisionBetweenTwoList(firstList, secondList) {
 		for (
 			let firstListIndex = 0;
@@ -132,12 +115,15 @@ export default class Game {
 						secondList[secondListIndex]
 					)
 				) {
+					// on retire la vie des entité en contact
 					firstList[firstListIndex].life--;
 					secondList[secondListIndex].life--;
 				}
+				// on retire les entité de la seconde liste qui n'ont plus de vie
 				if (secondList[secondListIndex].life == 0)
 					secondList.splice(secondListIndex, 1);
 			}
+			// on retire les entité de la premiére liste qui n'ont plus de vie
 			if (firstList[firstListIndex].life == 0)
 				firstList.splice(firstListIndex, 1);
 		}
