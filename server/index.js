@@ -39,12 +39,12 @@ io.on('connection', socket => {
 
 	socket.on('register', (data) => {
 		console.log(`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`);
-		socket.emit('register', conManager.register(data.pseudo, data.mdp));
+		socket.emit('registerResponse', conManager.register(data.pseudo, data.mdp));
 	});
 
 	socket.on(('login'), (data) => {
 		console.log(`Connexion de ${data.pseudo} avec le mot de passe ${data.mdp}`);
-		socket.emit('login', conManager.verify(data.pseudo, data.mdp));
+		socket.emit('loginResponse', conManager.verify(data.pseudo, data.mdp));
 	});
 
 	let player = new Player('', './image/joueur.webp', socket.id); // Création du joueur

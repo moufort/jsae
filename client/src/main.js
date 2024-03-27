@@ -2,27 +2,32 @@ import { io } from 'socket.io-client';
 import Player from '../../server/Player/Player.js';
 import Shoot from '../../server/Obstacle/EnnemyShoot.js';
 import ConnectionManager from '../../server/Menu/ConnectionManager.js';
+import AuthenticationHandler from './auth.js';
 
 const socket = io();
 
-const canvas = document.querySelector('.gameCanvas'),
-	context = canvas.getContext('2d');
+const canvas = document.querySelector('.gameCanvas'), context = canvas.getContext('2d');
 
 canvas.width = document.documentElement.clientWidth;
 canvas.height = document.documentElement.clientHeight;
 
-const userName = // récupère le nom de l'utilisateur
-	// soit en sessionStorage
-	sessionStorage.getItem('userName') ||
-	// soit depuis la popup de prompt
-	window.prompt('veuillez entrer votre nom', '');
+// récupère le nom de l'utilisateur en sessionStorage
+const userName = sessionStorage.getItem('userName') || null;
 
-// sauvegarde du userName en sessionStorage pour ne pas le redemander en cas de refresh
-sessionStorage.setItem('userName', userName);
-socket.emit('userName', userName, canvas.width, canvas.height);
+if (userName!=null) {
+	document.querySelectorAll('.forConnected').forEach(forConnected => {
+		forConnected.classList.remove('hide');
+		forConnected.classList.add('show');
+	});
+	document.querySelector('.inscription').classList.remove('show');
+	document.querySelector('.inscription').classList.add('hide');
+	document.querySelector('.connection').classList.remove('show');
+	document.querySelector('.connection').classList.add('hide');
+}
 
 const startButton = document.querySelector('.startButton');
 const startButtonDebug = document.querySelector('.startButtonDebug');
+
 startButtonDebug.addEventListener('click', () => {
 	canvas.style.display = 'block';
 	render();
@@ -131,10 +136,6 @@ function render() {
 	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
 	joueurs.forEach(player => {
 		if (player.playerID == joueur.playerID) {
-<<<<<<< HEAD
-			// console.log(joueur);
-=======
->>>>>>> refs/remotes/origin/main
 			for (let index = 0; index < player.life; index++) {
 				context.drawImage(coeur, 30 * index, 0, 30, 25);
 			}
@@ -194,40 +195,5 @@ document.querySelectorAll('.form_container').forEach(formCont => {
 	});
 });
 
-document.querySelector('.inscriptionForm').addEventListener('submit', e => {
-	e.preventDefault();
-	const pseudo = e.target.querySelector('.pseudo').value;
-	const mdp = e.target.querySelector('.mdp').value;
-	console.log(pseudo, mdp);
-	socket.emit('register', { pseudo, mdp });
-
-	socket.on('register', value => {
-		if (value) {
-			window.alert('inscription réussie ! Vous pouvez vous connecter...');
-		} else {
-			window.alert('pseudo déjà utilisé');
-		}
-	});
-});
-
-document.querySelector('.connectionForm').addEventListener('submit', e => {
-	e.preventDefault();
-	const pseudo = e.target.querySelector('.pseudo').value;
-	const mdp = e.target.querySelector('.mdp').value;
-	socket.emit('login', { pseudo, mdp });
-
-	socket.on('login', value => {
-		if (value) {
-			document.querySelectorAll('.forConnected').forEach(forConnected => {
-				forConnected.classList.remove('hide');
-				forConnected.classList.add('show');
-			});
-			document.querySelector('.inscription').classList.remove('show');
-			document.querySelector('.inscription').classList.add('hide');
-			document.querySelector('.connection').classList.remove('show');
-			document.querySelector('.connection').classList.add('hide');
-		} else {
-			window.alert('pseudo ou mot de passe incorrect');
-		}
-	});
-});
+const auth = new AuthenticationHandler(socket, canvas);
+auth.init();

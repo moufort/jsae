@@ -3,6 +3,7 @@
 import shoot from './PlayerShoot/PlayerShoot.js';
 
 export default class Player {
+	
 	constructor(name, avatarURL, playerID, canvasWidth, canvasHeigth) {
 		this.name = name;
 		this.avatarURL = avatarURL;
