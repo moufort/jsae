@@ -60,7 +60,7 @@ export default class Player {
 	destroyPlayerShootOutOfScreen() {
 		for (let index = 0; index < this.shootList.length; index++) {
 			if (this.shootList[index].position[0] > this.canvasWidth) {
-				this.shootList.splice(index, 1);
+				this.shootList.splice(index, index + 1);
 			}
 		}
 	}

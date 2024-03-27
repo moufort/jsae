@@ -36,6 +36,7 @@ export default class Game {
 	}
 
 	gameLoop() {
+		this.moveAllEnnemie();
 		this.destroyEnnemyOutScreen();
 		for (let index = 0; index < this.EnnemyList.length; index++) {
 			this.EnnemyList[index].move();
@@ -48,6 +49,8 @@ export default class Game {
 					touched = true;
 					player.life = player.life - 1;
 				}
+				console.log('player.shootlist === ' + player.shootList);
+				player.moveAllShoot();
 				player.destroyPlayerShootOutOfScreen();
 			});
 			if (touched) {
