@@ -29,7 +29,7 @@ describe('player', () => {
 
 	it('should destroy player Shoot when they are out of screen', () => {
 		const playerTest = new player('test');
-		playerTest.canvasHeigth = 2000;
+		playerTest.canvasWidth = 2000;
 		playerTest.canvasHeigth = 1000;
 		const playerShoot1 = new Shoot(2500, 200);
 		const playerShoot2 = new Shoot(400, 200);
