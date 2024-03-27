@@ -37,34 +37,31 @@ let conManager = new ConnectionManager();
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
-	socket.on('register', data => {
-		console.log(
-			`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`
-		);
+	socket.on('register', (data) => {
+		console.log(`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`);
 		socket.emit('registerResponse', conManager.register(data.pseudo, data.mdp));
 	});
 
-	socket.on('login', data => {
+	socket.on(('login'), (data) => {
 		console.log(`Connexion de ${data.pseudo} avec le mot de passe ${data.mdp}`);
 		socket.emit('loginResponse', conManager.verify(data.pseudo, data.mdp));
 	});
-	socket.on('startGame', () => {
-		let player = new Player('', './image/joueur.webp', socket.id); // Création du joueur
-		player.playerPlace = game.playerList.length;
-		// On le met et on lui donne sa place dans le tableau de joueur
-		game.playerList.push(player);
 
-		// Crée un avatar quand un joueur se connect avec ses info
-		socket.on('userName', (userName, canvasWidth, canvasHeigth) => {
-			game.playerList[player.playerPlace].name = userName;
-			game.playerList[player.playerPlace].canvasWidth = canvasWidth;
-			game.playerList[player.playerPlace].canvasHeigth = canvasHeigth;
+	let player = new Player('', './image/joueur.webp', socket.id); // Création du joueur
+	player.playerPlace = game.playerList.length;
+	// On le met et on lui donne sa place dans le tableau de joueur
+	game.playerList.push(player);
 
-			socket.on('inscription', data => {
-				console.log(
-					`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`
-				);
-			});
+	// Crée un avatar quand un joueur se connect avec ses info
+	socket.on('userName', (userName, canvasWidth, canvasHeigth) => {
+		game.playerList[player.playerPlace].name = userName;
+		game.playerList[player.playerPlace].canvasWidth = canvasWidth;
+		game.playerList[player.playerPlace].canvasHeigth = canvasHeigth;
+
+		socket.on('inscription', data => {
+			console.log(
+				`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`
+			);
 		});
 
 		//Envoie au joueur les informations de son propres avatars
@@ -78,15 +75,15 @@ io.on('connection', socket => {
 		socket.on(`PlayerHasShoot`, test => {
 			game.playerList[player.playerPlace].shoot();
 		});
+	});
 
-		//Se lance quand un joueur se deconnecte
-		socket.on('disconnect', () => {
-			console.log(`Déconnexion du client ${socket.id}`);
-			game.playerList.splice(player.playerPlace);
-			for (let i = player.playerPlace; i < game.playerList.length; i++) {
-				game.playerList[i].setPlayerPlace(game.playerList[i].playerPlace - 1);
-			}
-		});
+	//Se lance quand un joueur se deconnecte
+	socket.on('disconnect', () => {
+		console.log(`Déconnexion du client ${socket.id}`);
+		game.playerList.splice(player.playerPlace);
+		for (let i = player.playerPlace; i < game.playerList.length; i++) {
+			game.playerList[i].setPlayerPlace(game.playerList[i].playerPlace - 1);
+		}
 	});
 });
 
