@@ -69,4 +69,10 @@ export default class Game {
 			}
 		}
 	}
+
+	moveAllEnnemie() {
+		this.EnnemyList.forEach(ennemy => {
+			ennemy.move();
+		});
+	}
 }
