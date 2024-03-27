@@ -46,16 +46,9 @@ export default class Game {
 						`touché entre ${player} et ${this.EnnemyList[index]} a ${player.position[0]}, ${player.position[1]}`
 					);
 					touched = true;
-
 					player.life = player.life - 1;
 				}
-
-				for (let index2 = 0; index2 < player.shootList.length; index2++) {
-					player.shootList[index2].move();
-					if (player.shootList[index2].position[0] > 2000) {
-						player.shootList.splice(index2, 1);
-					}
-				}
+				player.destroyPlayerShootOutOfScreen();
 			});
 			if (touched) {
 				this.EnnemyList.splice(index, 1);

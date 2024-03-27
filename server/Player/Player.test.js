@@ -38,4 +38,16 @@ describe('player', () => {
 		playerTest.destroyPlayerShootOutOfScreen();
 		assert.deepStrictEqual(playerTest.shootList, [playerShoot2]);
 	});
+
+	it('should move all player Shoot', () => {
+		const playerTest = new player('test');
+		const playerShoot1 = new Shoot(500, 200);
+		playerShoot1.speed = 3;
+		const playerShoot2 = new Shoot(400, 200);
+		playerShoot2.speed = 3;
+		playerTest.shootList = [playerShoot1, playerShoot2];
+		playerTest.moveAllShoot();
+		assert.deepStrictEqual(playerTest.shootList[0].position[0], 503);
+		assert.deepStrictEqual(playerTest.shootList[1].position[0], 403);
+	});
 });
