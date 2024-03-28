@@ -37,7 +37,12 @@ const startButtonDebug = document.querySelector('.startButtonDebug');
 startButtonDebug.addEventListener('click', () => {
 	rendering.canvas.style.display = 'block';
 	socket.emit('startGame');
-	socket.emit('userName');
+	socket.emit(
+		'userName',
+		userName,
+		rendering.canvas.width,
+		rendering.canvas.height
+	);
 	startButtonDebug.disabled = true;
 });
 
@@ -45,7 +50,12 @@ startButtonDebug.addEventListener('click', () => {
 startButton.addEventListener('click', () => {
 	rendering.canvas.style.display = 'block';
 	socket.emit('startGame');
-	socket.emit('userName');
+	socket.emit(
+		'userName',
+		userName,
+		rendering.canvas.width,
+		rendering.canvas.height
+	);
 	startButton.disabled = true;
 });
 
