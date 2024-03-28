@@ -37,14 +37,24 @@ const startButtonDebug = document.querySelector('.startButtonDebug');
 startButtonDebug.addEventListener('click', () => {
 	rendering.canvas.style.display = 'block';
 	socket.emit('startGame');
-	socket.emit('userName');
+	socket.emit(
+		'userName',
+		userName,
+		rendering.canvas.width,
+		rendering.canvas.height
+	);
 });
 
 // Start button
 startButton.addEventListener('click', () => {
 	rendering.canvas.style.display = 'block';
 	socket.emit('startGame');
-	socket.emit('userName');
+	socket.emit(
+		'userName',
+		userName,
+		rendering.canvas.width,
+		rendering.canvas.height
+	);
 });
 
 // sert à initialiser quand le server le demande
