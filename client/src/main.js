@@ -38,6 +38,7 @@ startButtonDebug.addEventListener('click', () => {
 	rendering.canvas.style.display = 'block';
 	socket.emit('startGame');
 	socket.emit('userName');
+	startButtonDebug.disabled = true;
 });
 
 // Start button
@@ -45,6 +46,7 @@ startButton.addEventListener('click', () => {
 	rendering.canvas.style.display = 'block';
 	socket.emit('startGame');
 	socket.emit('userName');
+	startButton.disabled = true;
 });
 
 // sert à initialiser quand le server le demande

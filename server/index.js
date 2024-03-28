@@ -55,7 +55,7 @@ io.on('connection', socket => {
 	});
 	socket.on('startGame', () => {
 		console.log('hello');
-		let player = new Player('', './image/joueur.webp', socket.id); // Création du joueur
+		const player = new Player('', './image/joueur.webp', socket.id); // Création du joueur
 		player.playerPlace = game.playerList.length;
 		// On le met et on lui donne sa place dans le tableau de joueur
 		game.playerList.push(player);
@@ -104,10 +104,10 @@ let sendIfnoIntervalID;
 // Sert à envoyer toutes les info à tous les joueurs
 function sendInfo() {
 	game.gameLoop();
-	console.log('GAME LENGTH PLAYER == ' + game.playerList.length);
+	// console.log('GAME LENGTH PLAYER == ' + game.playerList.length);
 	if (game.playerList.length == 0) {
 		clearInterval(sendIfnoIntervalID);
-		console.log('SetInterval arreter');
+		// console.log('SetInterval arreter');
 	} else io.emit('Jeu', game);
 }
 
