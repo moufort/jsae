@@ -53,48 +53,50 @@ io.on('connection', socket => {
 		console.log(`Changement de skin de ${data.pseudo} pour ${data.skin}`);
 		conManager.setSkinPath(data.pseudo, data.skin);
 	});
+	socket.on('startGame', () => {
+		console.log('hello');
+		let player = new Player('', './image/joueur.webp', socket.id); // Création du joueur
+		player.playerPlace = game.playerList.length;
+		// On le met et on lui donne sa place dans le tableau de joueur
+		game.playerList.push(player);
 
-	let player = new Player('', './image/joueur.webp', socket.id); // Création du joueur
-	player.playerPlace = game.playerList.length;
-	// On le met et on lui donne sa place dans le tableau de joueur
-	game.playerList.push(player);
+		// Crée un avatar quand un joueur se connect avec ses info
+		socket.on('userName', (userName, canvasWidth, canvasHeigth) => {
+			game.playerList[player.playerPlace].name = userName;
+			game.playerList[player.playerPlace].canvasWidth = canvasWidth;
+			game.playerList[player.playerPlace].canvasHeigth = canvasHeigth;
 
-	// Crée un avatar quand un joueur se connect avec ses info
-	socket.on('userName', (userName, canvasWidth, canvasHeigth) => {
-		game.playerList[player.playerPlace].name = userName;
-		game.playerList[player.playerPlace].canvasWidth = canvasWidth;
-		game.playerList[player.playerPlace].canvasHeigth = canvasHeigth;
+			socket.on('inscription', data => {
+				console.log(
+					`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`
+				);
+			});
 
-		socket.on('inscription', data => {
-			console.log(
-				`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`
-			);
+			//Envoie au joueur les informations de son propres avatars
+			socket.emit('init', game.playerList[game.playerList.length - 1]);
+
+			// Quand un joueur se déplace
+			socket.on('directionPlayerMove', direction => {
+				if (game.playerList.length != 0)
+					game.playerList[player.playerPlace].move(direction);
+			});
+
+			socket.on(`PlayerHasShoot`, test => {
+				if (game.playerList.length != 0)
+					game.playerList[player.playerPlace].shoot();
+			});
 		});
 
-		//Envoie au joueur les informations de son propres avatars
-		socket.emit('init', game.playerList[game.playerList.length - 1]);
-
-		// Quand un joueur se déplace
-		socket.on('directionPlayerMove', direction => {
-			if (game.playerList.length != 0)
-				game.playerList[player.playerPlace].move(direction);
+		//Se lance quand un joueur se deconnecte
+		socket.on('disconnect', () => {
+			console.log(`Déconnexion du client ${socket.id}`);
+			game.playerList.splice(player.playerPlace);
+			for (let i = player.playerPlace; i < game.playerList.length; i++) {
+				game.playerList[i].setPlayerPlace(game.playerList[i].playerPlace - 1);
+			}
 		});
-
-		socket.on(`PlayerHasShoot`, test => {
-			if (game.playerList.length != 0)
-				game.playerList[player.playerPlace].shoot();
-		});
+		sendIfnoIntervalID = setInterval(sendInfo, 1000 / 60);
 	});
-
-	//Se lance quand un joueur se deconnecte
-	socket.on('disconnect', () => {
-		console.log(`Déconnexion du client ${socket.id}`);
-		game.playerList.splice(player.playerPlace);
-		for (let i = player.playerPlace; i < game.playerList.length; i++) {
-			game.playerList[i].setPlayerPlace(game.playerList[i].playerPlace - 1);
-		}
-	});
-	sendIfnoIntervalID = setInterval(sendInfo, 1000 / 60);
 });
 
 let sendIfnoIntervalID;

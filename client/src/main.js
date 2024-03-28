@@ -32,12 +32,14 @@ const startButtonDebug = document.querySelector('.startButtonDebug');
 
 startButtonDebug.addEventListener('click', () => {
 	canvas.style.display = 'block';
-	render();
+	socket.emit('startGame');
+	socket.emit('userName');
 });
 
 startButton.addEventListener('click', () => {
 	canvas.style.display = 'block';
-	render();
+	socket.emit('startGame');
+	socket.emit('userName');
 });
 
 const fond = new Image();
@@ -95,7 +97,7 @@ document.addEventListener('keyup', e => {
 	}
 });
 
-let joueur;
+let joueur = new Player('', '', 0);
 socket.on('init', player => {
 	avatar.src = player.avatarURL;
 	avatar.addEventListener('load', () => {
@@ -109,6 +111,7 @@ socket.on('init', player => {
 			1000 / 60
 		);
 	});
+	render();
 });
 
 function emitShoot() {
@@ -153,7 +156,7 @@ function render() {
 		);
 		console.log(player.position[0]);
 		console.log(player.position[1]);
-		console.log(player.height);
+		console.log(player.name);
 		player.shootList.forEach(playerShoot => {
 			context.drawImage(
 				feu,

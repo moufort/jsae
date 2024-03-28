@@ -42,14 +42,16 @@ export default class Game {
 
 	// correspond à un tour de jeu
 	gameLoop() {
+		//console.log(this.playerList);
 		// on fait se déplacer tout les ennemie et on détruit ceux en dehors de l'écran
 		this.moveAllEnnemie();
 		this.destroyEnnemyOutScreen();
 
-		// on fait se déplacer tout les tir des joueurs et on détruit ceux en dehors de l'écran
+		// on fait se déplacer tout les tir des joueurs et on détruit ceux en dehors de l'écran et augmente le score avec le temps
 		this.playerList.forEach(player => {
 			player.moveAllShoot();
 			player.destroyPlayerShootOutOfScreen();
+			player.score = player.score + 1;
 		});
 
 		// On vérifie si les joueurs et les ennemies rentre en colision
@@ -57,11 +59,6 @@ export default class Game {
 
 		// On vérifie si les tirs des joueurs et les ennemies rentre en colision
 		this.colisionBetweenPlayerShootAndEnnemy();
-
-		// Augmente le score avec le temps
-		this.playerList.forEach(player => {
-			player.score = player.score + 1;
-		});
 
 		// Fais apparaître des ennemies tant qu'il y en as moins de 10
 		while (this.EnnemyList.length <= 10) {
