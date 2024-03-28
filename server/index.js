@@ -37,17 +37,19 @@ let conManager = new ConnectionManager();
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
 
-	socket.on('register', (data) => {
-		console.log(`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`);
+	socket.on('register', data => {
+		console.log(
+			`Inscription de ${data.pseudo} avec le mot de passe ${data.mdp}`
+		);
 		socket.emit('registerResponse', conManager.register(data.pseudo, data.mdp));
 	});
 
-	socket.on(('login'), (data) => {
+	socket.on('login', data => {
 		console.log(`Connexion de ${data.pseudo} avec le mot de passe ${data.mdp}`);
 		socket.emit('loginResponse', conManager.verify(data.pseudo, data.mdp));
 	});
 
-	socket.on('editPlayerSkin', (data) => {
+	socket.on('editPlayerSkin', data => {
 		console.log(`Changement de skin de ${data.pseudo} pour ${data.skin}`);
 		conManager.setSkinPath(data.pseudo, data.skin);
 	});
@@ -74,11 +76,13 @@ io.on('connection', socket => {
 
 		// Quand un joueur se déplace
 		socket.on('directionPlayerMove', direction => {
-			game.playerList[player.playerPlace].move(direction);
+			if (game.playerList.length != 0)
+				game.playerList[player.playerPlace].move(direction);
 		});
 
 		socket.on(`PlayerHasShoot`, test => {
-			game.playerList[player.playerPlace].shoot();
+			if (game.playerList.length != 0)
+				game.playerList[player.playerPlace].shoot();
 		});
 	});
 
@@ -90,14 +94,19 @@ io.on('connection', socket => {
 			game.playerList[i].setPlayerPlace(game.playerList[i].playerPlace - 1);
 		}
 	});
+	sendIfnoIntervalID = setInterval(sendInfo, 1000 / 60);
 });
 
-setInterval(sendInfo, 1000 / 60);
+let sendIfnoIntervalID;
 
 // Sert à envoyer toutes les info à tous les joueurs
 function sendInfo() {
 	game.gameLoop();
-	io.emit('Jeu', game);
+	console.log('GAME LENGTH PLAYER == ' + game.playerList.length);
+	if (game.playerList.length == 0) {
+		clearInterval(sendIfnoIntervalID);
+		console.log('SetInterval arreter');
+	} else io.emit('Jeu', game);
 }
 
 app.use(express.static('./client/public/'));
