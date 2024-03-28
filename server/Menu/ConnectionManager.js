@@ -4,11 +4,13 @@ export default class ConnectionManager {
         this.usersList = [{
             pseudo: "pseudo", 
             mdp: "mdp",
+            skinPath : "../../client/public/image/skins/default.png",
             score: 0
         },
         {
             pseudo: "pseudo2", 
             mdp: "mdp2",
+            skinPath : "../../client/public/image/skins/default.png",
             score: 0
         }]
     }
@@ -19,9 +21,14 @@ export default class ConnectionManager {
         this.usersList.push({
             pseudo: pseudo,
             mdp: mdp,
+            skinPath : "../../client/public/image/skins/default.png",
             score: 0
         });
         return true;
+    }
+
+    setSkinPath(pseudo, skinPath) {
+        this.usersList.find(user => user.pseudo === pseudo).skinPath = "../../client/public/image/skins/" + skinPath + ".png";
     }
 
     getUsersList() {

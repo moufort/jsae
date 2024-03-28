@@ -195,9 +195,8 @@ document.querySelectorAll('.form_container').forEach(formCont => {
 		form.classList.remove('show');
 	});
 });
-
-const welcomeNewPlayer = new WelcomeNewPlayer(socket);
-welcomeNewPlayer.init();
  
 const auth = new AuthenticationHandler(socket, canvas);
 auth.init();
+
+document.querySelector('.edit_player').classList.add('hide');

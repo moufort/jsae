@@ -47,6 +47,11 @@ io.on('connection', socket => {
 		socket.emit('loginResponse', conManager.verify(data.pseudo, data.mdp));
 	});
 
+	socket.on('editPlayerSkin', (data) => {
+		console.log(`Changement de skin de ${data.pseudo} pour ${data.skin}`);
+		conManager.setSkinPath(data.pseudo, data.skin);
+	});
+
 	let player = new Player('', './image/joueur.webp', socket.id); // Création du joueur
 	player.playerPlace = game.playerList.length;
 	// On le met et on lui donne sa place dans le tableau de joueur
