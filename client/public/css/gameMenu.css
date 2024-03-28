@@ -215,3 +215,80 @@ ul>li>h1 {
     text-align: center;
     align-self: center;
 }
+
+.edit_player {
+    color: #fff;
+    font-family: 'Cocogoose';
+}
+
+.edit_player>div {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.edit_player>div>div, .edit_player>div>form {
+    width: 50%;
+}
+
+.edit_player>div>form>div {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.edit_player form div label {
+    color:#fff;
+    font-size: 1.5rem;
+    font-family: var(--font-family-global);
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    width: 50%;
+}
+
+.edit_player form div select {
+    background-color: #fff;
+    color: #0c1326;
+    border: none;
+    font-size: 1rem;
+    padding: 0.5rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-family: var(--font-family-global);
+    width: 150%;
+    border-radius: 5px;
+    font-family: 'Roboto';
+
+}
+
+.preview {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+}
+
+.previewImg {
+    width: calc(60% - 1rem);
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+    border-width: 1px;
+    border-style: solid;
+    margin: 0.5rem;
+    padding: 2rem;
+    border-color: #fff;
+}
+
+.editPlayerForm {
+    display: flex;
+    justify-content: center;
+    align-content: space-around;
+    flex-direction: column;
+}
