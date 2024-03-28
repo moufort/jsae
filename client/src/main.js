@@ -7,7 +7,8 @@ import WelcomeNewPlayer from './welcomeNewPlayer.js';
 
 const socket = io();
 
-const canvas = document.querySelector('.gameCanvas'), context = canvas.getContext('2d');
+const canvas = document.querySelector('.gameCanvas'),
+	context = canvas.getContext('2d');
 
 canvas.width = document.documentElement.clientWidth;
 canvas.height = document.documentElement.clientHeight;
@@ -15,7 +16,7 @@ canvas.height = document.documentElement.clientHeight;
 // récupère le nom de l'utilisateur en sessionStorage
 const userName = sessionStorage.getItem('userName') || null;
 
-if (userName!=null) {
+if (userName != null) {
 	document.querySelectorAll('.forConnected').forEach(forConnected => {
 		forConnected.classList.remove('hide');
 		forConnected.classList.add('show');
@@ -195,7 +196,7 @@ document.querySelectorAll('.form_container').forEach(formCont => {
 		form.classList.remove('show');
 	});
 });
- 
+
 const auth = new AuthenticationHandler(socket, canvas);
 auth.init();
 
