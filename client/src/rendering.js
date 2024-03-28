@@ -1,35 +1,89 @@
-export default function render(players, ennemy) {
-	context.font = '48px serif';
-	context.clearRect(0, 0, canvas.width, canvas.height);
-	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
-	players.forEach(player => {
-		if (player.playerID == joueur.playerID) {
-			for (let index = 0; index < player.life; index++) {
-				context.drawImage(coeur, 30 * index, 0, 30, 25);
-			}
+import { joueur } from './main.js';
+import { players } from './main.js';
+import { ennemy } from './main.js';
 
-			context.fillText(`Score = ${player.score}`, 0, 65);
-		}
-		context.drawImage(avatar, player.position[0], player.position[1], 100, 45);
-		context.fillText(
-			`${player.name}`,
-			player.position[0] + 27,
-			player.position[1] + 80
-		);
-		player.shootList.forEach(playerShoot => {
-			context.drawImage(
-				feu,
-				playerShoot.position[0],
-				playerShoot.position[1],
-				20,
-				20
+export default class Rendering {
+	constructor() {
+		this.canvas = document.querySelector('.gameCanvas');
+		this.context = this.canvas.getContext('2d');
+
+		this.canvas.width = document.documentElement.clientWidth;
+		this.canvas.height = document.documentElement.clientHeight;
+		this.avatar = new Image();
+
+		this.feu = new Image();
+		this.feu.src = './image/feu.png';
+
+		this.coeur = new Image();
+		this.coeur.src = './image/coeur.png';
+
+		this.fond = new Image();
+		this.fond.src = './image/fond.jpg';
+
+		this.fond.addEventListener('load', () => {
+			this.context.drawImage(
+				this.fond,
+				0,
+				0,
+				this.canvas.width,
+				this.canvas.height
 			);
 		});
-	});
 
-	ennemy.forEach(ennemi => {
-		context.drawImage(feu, ennemi.position[0], ennemi.position[1], 10, 10);
-	});
+		this.render = this.render.bind(this);
+	}
 
-	requestAnimationFrame(render);
+	render() {
+		this.context.font = '48px serif';
+		this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
+		this.context.drawImage(
+			this.fond,
+			0,
+			0,
+			this.canvas.width,
+			this.canvas.height
+		);
+		players.forEach(player => {
+			if (player.playerID == joueur.playerID) {
+				for (let index = 0; index < player.life; index++) {
+					this.context.drawImage(this.coeur, 30 * index, 0, 30, 25);
+				}
+
+				this.context.fillText(`Score = ${player.score}`, 0, 65);
+			}
+			this.context.drawImage(
+				this.avatar,
+				player.position[0],
+				player.position[1],
+				100,
+				45
+			);
+			this.context.fillText(
+				`${player.name}`,
+				player.position[0] + 27,
+				player.position[1] + 80
+			);
+			player.shootList.forEach(playerShoot => {
+				this.context.drawImage(
+					this.feu,
+					playerShoot.position[0],
+					playerShoot.position[1],
+					20,
+					20
+				);
+			});
+		});
+
+		ennemy.forEach(ennemi => {
+			this.context.drawImage(
+				this.feu,
+				ennemi.position[0],
+				ennemi.position[1],
+				10,
+				10
+			);
+		});
+
+		requestAnimationFrame(this.render);
+	}
 }

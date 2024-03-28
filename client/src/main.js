@@ -4,14 +4,17 @@ import Shoot from '../../server/Obstacle/EnnemyShoot.js';
 import ConnectionManager from '../../server/Menu/ConnectionManager.js';
 import AuthenticationHandler from './auth.js';
 import WelcomeNewPlayer from './welcomeNewPlayer.js';
+import Rendering from './rendering.js';
+import Keyboard from './keyboard.js';
 
 const socket = io();
 
-const canvas = document.querySelector('.gameCanvas'),
-	context = canvas.getContext('2d');
+const rendering = new Rendering();
+const keyboard = new Keyboard();
 
-canvas.width = document.documentElement.clientWidth;
-canvas.height = document.documentElement.clientHeight;
+export let joueur = new Player('', '', 0);
+export let players = [];
+export let ennemy = [new Shoot(500)];
 
 // récupère le nom de l'utilisateur en sessionStorage
 const userName = sessionStorage.getItem('userName') || null;
@@ -30,177 +33,61 @@ if (userName != null) {
 const startButton = document.querySelector('.startButton');
 const startButtonDebug = document.querySelector('.startButtonDebug');
 
+// Start débug button
 startButtonDebug.addEventListener('click', () => {
-	canvas.style.display = 'block';
+	rendering.canvas.style.display = 'block';
 	socket.emit('startGame');
 	socket.emit('userName');
 });
 
+// Start button
 startButton.addEventListener('click', () => {
-	canvas.style.display = 'block';
+	rendering.canvas.style.display = 'block';
 	socket.emit('startGame');
 	socket.emit('userName');
 });
 
-const fond = new Image();
-fond.src = './image/fond.jpg';
-
-fond.addEventListener('load', () => {
-	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
-});
-
-const direction = [4];
-let isShooting = false;
-
-document.addEventListener('keydown', e => {
-	console.log(e.key);
-	switch (e.key) {
-		case 'ArrowRight':
-			direction[0] = e.key;
-			break;
-		case 'ArrowLeft':
-			direction[1] = e.key;
-			break;
-		case 'ArrowDown':
-			direction[2] = e.key;
-			break;
-		case 'ArrowUp':
-			direction[3] = e.key;
-			break;
-		case ' ':
-			isShooting = true;
-			break;
-		default:
-			break;
-	}
-});
-
-document.addEventListener('keyup', e => {
-	switch (e.key) {
-		case 'ArrowRight':
-			direction[0] = '';
-			break;
-		case 'ArrowLeft':
-			direction[1] = '';
-			break;
-		case 'ArrowDown':
-			direction[2] = '';
-			break;
-		case 'ArrowUp':
-			direction[3] = '';
-			break;
-		case ' ':
-			isShooting = false;
-			break;
-		default:
-			break;
-	}
-});
-
-let joueur = new Player('', '', 0);
+// sert à initialiser quand le server le demande
 socket.on('init', player => {
-	avatar.src = player.avatarURL;
-	avatar.addEventListener('load', () => {
+	rendering.avatar.src = player.avatarURL;
+	rendering.avatar.addEventListener('load', () => {
 		joueur = new Player(player.name, player.avatarURL, player.playerID);
 
 		setInterval(emitShoot, 100);
 
-		setInterval(
-			// joueur.move(direction);
-			emitDirection,
-			1000 / 60
-		);
+		setInterval(emitDirection, 1000 / 60);
 	});
-	render();
+	rendering.render();
 });
 
+// Envoie au serveur le signal de tir lorsque espace est presser
 function emitShoot() {
-	if (isShooting) socket.emit('PlayerHasShoot');
+	if (keyboard.isShooting) socket.emit('PlayerHasShoot');
 }
+
+// Envoie au serveur le signal de déplacement lorsqueune touche de direction est presser
 function emitDirection() {
-	// if(direction[0] == '' && direction[1] == '' && direction[2] == '' && direction[3] == ''){
-	socket.emit('directionPlayerMove', direction);
-	// }
-
-	// VOIR POUR EMMTRE UNIQUEMENT LORSQUE L'ON APPUIE SUR UNE TOUCHE
+	if (
+		!(
+			keyboard.direction[0] == '' &&
+			keyboard.direction[1] == '' &&
+			keyboard.direction[2] == '' &&
+			keyboard.direction[3] == ''
+		)
+	) {
+		socket.emit('directionPlayerMove', keyboard.direction);
+	}
 }
-// const shoot1 = new Shoot(200);
-// const shoot2 = new Shoot(400);
-// const shoot3 = new Shoot(300);
-const avatar = new Image();
 
-const feu = new Image();
-feu.src = './image/feu.png';
+rendering.render();
 
-const coeur = new Image();
-coeur.src = './image/coeur.png';
-
-function render() {
-	context.font = '48px serif';
-	context.clearRect(0, 0, canvas.width, canvas.height);
-	context.drawImage(fond, 0, 0, canvas.width, canvas.height);
-	joueurs.forEach(player => {
-		if (player.playerID == joueur.playerID) {
-			for (let index = 0; index < player.life; index++) {
-				context.drawImage(coeur, 30 * index, 0, 30, 25);
-			}
-
-			context.fillText(`Score = ${player.score}`, 0, 65);
-		}
-
-		context.drawImage(avatar, player.position[0], player.position[1], 100, 45);
-		context.fillText(
-			`${player.name}`,
-			player.position[0] + 27,
-			player.position[1] + 80
-		);
-		console.log(player.position[0]);
-		console.log(player.position[1]);
-		console.log(player.name);
-		player.shootList.forEach(playerShoot => {
-			context.drawImage(
-				feu,
-				playerShoot.position[0],
-				playerShoot.position[1],
-				20,
-				20
-			);
-		});
-	});
-	// shoot1.move();
-	// shoot2.move();
-	// shoot3.move();
-	// context.drawImage(feu, shoot1.position[0], shoot1.position[1], 10, 10);
-	// context.drawImage(feu, shoot2.position[0], shoot2.position[1], 10, 10);
-	// context.drawImage(feu, shoot3.position[0], shoot3.position[1], 10, 10);
-	ennemy.forEach(ennemi => {
-		// console.log(ennemi.position[0]);
-		context.drawImage(feu, ennemi.position[0], ennemi.position[1], 10, 10);
-	});
-
-	requestAnimationFrame(render);
-}
-let joueurs = [];
-let ennemy = [new Shoot(500)];
+//modifie les info lorssque le serveur en envoie de nouvelle
 socket.on('Jeu', game => {
-	joueurs = game.playerList;
+	players = game.playerList;
 	ennemy = game.EnnemyList;
 });
 
-document.querySelectorAll('.form_container').forEach(formCont => {
-	const form = formCont.querySelector('form');
-	formCont.addEventListener('mouseover', () => {
-		form.classList.remove('hide');
-		form.classList.add('show');
-	});
-
-	formCont.addEventListener('mouseout', () => {
-		form.classList.add('hide');
-		form.classList.remove('show');
-	});
-});
-
-const auth = new AuthenticationHandler(socket, canvas);
+const auth = new AuthenticationHandler(socket, rendering.canvas);
 auth.init();
 
 document.querySelector('.edit_player').classList.add('hide');
