@@ -8,7 +8,6 @@ export default class keyboard {
 
 	keyDown() {
 		document.addEventListener('keydown', e => {
-			console.log(e.key);
 			switch (e.key) {
 				case 'ArrowRight':
 					this.direction[0] = e.key;

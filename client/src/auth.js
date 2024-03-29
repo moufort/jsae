@@ -6,7 +6,6 @@ class AuthenticationHandler {
 		this.socket = io();
 		this.canvas = null;
 		this.pseudo = null;
-		this.init();
 	}
 
 	static getInstance() {

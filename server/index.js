@@ -4,7 +4,7 @@ import { env } from 'node:process';
 import express from 'express';
 import { Server as IOServer } from 'socket.io';
 import Player from './Player/Player.js';
-import Shoot from './Obstacle/EnnemyShoot.js';
+import Shoot from './Ennemy/BillBall.js';
 import Game from './Game/Game.js';
 import expressStatusMonitor from 'express-status-monitor';
 import ConnectionManager from './Menu/ConnectionManager.js';

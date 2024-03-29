@@ -14,6 +14,9 @@ export default class Rendering {
 		this.feu = new Image();
 		this.feu.src = './image/feu.png';
 
+		this.billBall = new Image();
+		this.billBall.src = './image/BillBall.png'
+
 		this.coeur = new Image();
 		this.coeur.src = './image/coeur.png';
 
@@ -76,11 +79,11 @@ export default class Rendering {
 
 		ennemy.forEach(ennemi => {
 			this.context.drawImage(
-				this.feu,
+				this.billBall,
 				ennemi.position[0],
 				ennemi.position[1],
-				10,
-				10
+				20,
+				20
 			);
 		});
 

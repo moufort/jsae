@@ -1,6 +1,5 @@
 import { io } from 'socket.io-client';
 import Player from '../../server/Player/Player.js';
-import Shoot from '../../server/Obstacle/EnnemyShoot.js';
 import AuthenticationHandler from './auth.js';
 import WelcomeNewPlayer from './welcomeNewPlayer.js';
 import Rendering from './rendering.js';
@@ -13,7 +12,7 @@ const keyboard = new Keyboard();
 
 export let joueur = new Player('', '', 0);
 export let players = [];
-export let ennemy = [new Shoot(500)];
+export let ennemy = [];
 
 // récupère le nom de l'utilisateur en sessionStorage
 const userName = sessionStorage.getItem('userName') || null;
@@ -64,7 +63,7 @@ socket.on('init', player => {
 	rendering.avatar.addEventListener('load', () => {
 		joueur = new Player(player.name, player.avatarURL, player.playerID);
 
-		setInterval(emitShoot, 100);
+		setInterval(emitShoot, 150);
 
 		setInterval(emitDirection, 1000 / 60);
 	});

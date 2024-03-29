@@ -1,10 +1,11 @@
 // Classe qui devrait contenir toute les infos du jeu, comme les joueurs, obstacle, ennemie...ect
 // Il faudra faire içi les fonctions le calcul des collision, qu'il faudra boucler dans le server, et envoyer en cas de collision au client
-import Shoot from '../Obstacle/EnnemyShoot.js';
+import BillBall from '../Ennemy/BillBall.js';
 export default class Game {
 	constructor() {
 		this.playerList = []; // Liste des joueurs
 		this.EnnemyList = []; // Liste des obstacle
+		this.ennemyMax = 20;
 	}
 
 	// Verifiy si une entité et son ennemie sont en colision
@@ -61,7 +62,7 @@ export default class Game {
 		this.colisionBetweenPlayerShootAndEnnemy();
 
 		// Fais apparaître des ennemies tant qu'il y en as moins de 10
-		ennemySpawn();
+		this.ennemySpawn();
 	}
 
 	// Sert à détruire les ennemis en dehors de l'écran
@@ -126,7 +127,8 @@ export default class Game {
 
 	ennemySpawn(){
 		while (this.EnnemyList.length < this.ennemyMax) {
-			this.EnnemyList.push(new Shoot(Math.random() * 500));
+			console.log("ennemyspawn");
+			this.EnnemyList.push(new BillBall());
 		}
 	}
 }
