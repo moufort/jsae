@@ -1,7 +1,6 @@
 import { io } from 'socket.io-client';
 import Player from '../../server/Player/Player.js';
 import Shoot from '../../server/Obstacle/EnnemyShoot.js';
-import ConnectionManager from '../../server/Menu/ConnectionManager.js';
 import AuthenticationHandler from './auth.js';
 import WelcomeNewPlayer from './welcomeNewPlayer.js';
 import Rendering from './rendering.js';
@@ -99,7 +98,20 @@ socket.on('Jeu', game => {
 	ennemy = game.EnnemyList;
 });
 
-const auth = new AuthenticationHandler(socket, rendering.canvas);
-auth.init();
+document.querySelectorAll('.form_container').forEach(formCont => {
+	const form = formCont.querySelector('form');
+	formCont.addEventListener('mouseover', () => {
+		form.classList.remove('hide');
+		form.classList.add('show');
+	});
+
+	formCont.addEventListener('mouseout', () => {
+		form.classList.add('hide');
+		form.classList.remove('show');
+	});
+});
+// DOMLOADED
+const authHandler = AuthenticationHandler;
+authHandler.init();
 
 document.querySelector('.edit_player').classList.add('hide');

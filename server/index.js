@@ -53,6 +53,7 @@ io.on('connection', socket => {
 		console.log(`Changement de skin de ${data.pseudo} pour ${data.skin}`);
 		conManager.setSkinPath(data.pseudo, data.skin);
 	});
+
 	socket.on('startGame', () => {
 		console.log('hello');
 		const player = new Player('', './image/joueur.webp', socket.id); // Création du joueur
