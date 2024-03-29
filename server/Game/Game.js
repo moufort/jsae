@@ -61,9 +61,7 @@ export default class Game {
 		this.colisionBetweenPlayerShootAndEnnemy();
 
 		// Fais apparaître des ennemies tant qu'il y en as moins de 10
-		while (this.EnnemyList.length <= 10) {
-			this.EnnemyList.push(new Shoot(Math.random() * 500));
-		}
+		ennemySpawn();
 	}
 
 	// Sert à détruire les ennemis en dehors de l'écran
@@ -123,6 +121,12 @@ export default class Game {
 			// on retire les entité de la premiére liste qui n'ont plus de vie
 			if (firstList[firstListIndex].life == 0)
 				firstList.splice(firstListIndex, 1);
+		}
+	}
+
+	ennemySpawn(){
+		while (this.EnnemyList.length < this.ennemyMax) {
+			this.EnnemyList.push(new Shoot(Math.random() * 500));
 		}
 	}
 }
