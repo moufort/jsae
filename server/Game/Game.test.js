@@ -105,4 +105,11 @@ describe('Game', () => {
 		assert.deepStrictEqual(game.EnnemyList, [ennemyShoot2]);
 		assert.deepStrictEqual(playerTest.life, 2);
 	});
+
+	it("should add ennemy until ennemy max", () => {
+		const game = new Game();
+		game.ennemyMax = 15;
+		game.ennemySpawn();
+		assert.deepStrictEqual(game.EnnemyList.length, 15);
+	});
 });
