@@ -110,8 +110,7 @@ document.querySelectorAll('.form_container').forEach(formCont => {
 		form.classList.remove('show');
 	});
 });
-// DOMLOADED
-const authHandler = AuthenticationHandler;
-authHandler.init();
+
+AuthenticationHandler;
 
 document.querySelector('.edit_player').classList.add('hide');
