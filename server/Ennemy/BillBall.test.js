@@ -1,12 +1,12 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import shoot from './EnnemyShoot.js';
+import billball from './BillBall.js';
 
-describe('EnnemyShoot', () => {
-	it('should change ennemy shoot position', () => {
-		const shootTest = new shoot(200);
+describe('BillBall', () => {
+	it('should change BillBall position', () => {
+		const shootTest = new billball();
 		shootTest.speed = 3;
-		shootTest.position[0] = 500;
+		shootTest.position = [500,200];
 		shootTest.move();
 		assert.deepStrictEqual(shootTest.position, [497, 200]);
 	});

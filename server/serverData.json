@@ -89,6 +89,12 @@
             "mdp": "Y14",
             "skinPath": "../../client/public/image/skins/default.png",
             "score": 0
+        },
+        {
+            "pseudo": "t",
+            "mdp": "t",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
         }
     ]
 }
