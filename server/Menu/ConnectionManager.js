@@ -1,12 +1,13 @@
 import fs from 'fs';
 
-const USERS_FILE_PATH = './server/usersList.json';
+const USERS_FILE_PATH = './server/serverData.json';
 
 export default class ConnectionManager {
-	constructor() {
-		if (!fs.existsSync(USERS_FILE_PATH)) {
+	constructor(usersFilePath) {
+		this.path = usersFilePath || USERS_FILE_PATH;
+		if (!fs.existsSync(this.path)) {
 			fs.writeFileSync(
-				USERS_FILE_PATH,
+				this.path,
 				JSON.stringify({ usersList: [] }, null, 4),
 				'utf8'
 			);
@@ -16,7 +17,7 @@ export default class ConnectionManager {
 
 	loadData() {
 		try {
-			const jsonData = fs.readFileSync(USERS_FILE_PATH, 'utf8');
+			const jsonData = fs.readFileSync(this.path, 'utf8');
 			const data = JSON.parse(jsonData);
 			if (data.usersList && Array.isArray(data.usersList)) {
 				this.usersList = data.usersList;
@@ -36,11 +37,10 @@ export default class ConnectionManager {
 	save(usersList) {
 		try {
 			fs.writeFileSync(
-				USERS_FILE_PATH,
+				this.path,
 				JSON.stringify({ usersList }, null, 4),
 				'utf8'
 			);
-			this.loadData(); // Recharger les données après la sauvegarde
 			return true;
 		} catch (error) {
 			console.error(
@@ -67,14 +67,14 @@ export default class ConnectionManager {
 			score: 0,
 		});
 
-		return this.save(usersList);
+		return this.sync();
 	}
 
 	setSkinPath(pseudo, skinPath) {
 		const user = this.getUsersList().find(user => user.pseudo === pseudo);
 		if (user) {
 			user.skinPath = '../../client/public/image/skins/' + skinPath + '.png';
-			return this.save(this.getUsersList());
+			return this.sync();
 		}
 		return false;
 	}
@@ -90,6 +90,14 @@ export default class ConnectionManager {
 	}
 
 	sync() {
-		return this.save(this.getUsersList());
+		if (this.save(this.getUsersList())) {
+			this.loadData();
+			return true;
+		}
+		return false;
+	}
+
+	reset() {
+		if (fs.existsSync(this.path)) fs.unlinkSync(this.path);
 	}
 }

@@ -1,0 +1,94 @@
+{
+    "usersList": [
+        {
+            "pseudo": "pseudo",
+            "mdp": "mdp",
+            "skinPath": "../../client/public/image/skins/skin.png",
+            "score": 0
+        },
+        {
+            "pseudo": "pseudo2",
+            "mdp": "mdp2",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "test",
+            "mdp": "test",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "test2",
+            "mdp": "test",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "X",
+            "mdp": "Y",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "X5",
+            "mdp": "Y5",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "X6",
+            "mdp": "Y6",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "X7",
+            "mdp": "Y7",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "X8",
+            "mdp": "Y8",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "X9",
+            "mdp": "Y9",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "X10",
+            "mdp": "Y10",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "X11",
+            "mdp": "Y11",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "X12",
+            "mdp": "Y12",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "X13",
+            "mdp": "Y13",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "X14",
+            "mdp": "Y14",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        }
+    ]
+}
