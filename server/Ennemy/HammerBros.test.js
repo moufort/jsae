@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import hammerBros from './HammerBros.js'
-import player from './Player.js';
+import player from '../Player/Player.js';
 
 describe('Hammer Bros', () => {
 	it('should change Hammer Bros position', () => {
-		const shootTest = new billball();
+		const shootTest = new hammerBros();
 		shootTest.speed = 3;
 		shootTest.position = [500,200];
 
