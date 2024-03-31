@@ -1,0 +1,16 @@
+{
+    "usersList": [
+        {
+            "pseudo": "pseudo",
+            "mdp": "mdp",
+            "skinPath": "../../client/public/image/skins/skin.png",
+            "score": 0
+        },
+        {
+            "pseudo": "pseudo3",
+            "mdp": "mdp3",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        }
+    ]
+}
