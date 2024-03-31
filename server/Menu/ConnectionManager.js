@@ -1,9 +1,16 @@
 import fs from 'fs';
 
-const USERS_FILE_PATH = './usersList.json';
+const USERS_FILE_PATH = './server/usersList.json';
 
 export default class ConnectionManager {
 	constructor() {
+		if (!fs.existsSync(USERS_FILE_PATH)) {
+			fs.writeFileSync(
+				USERS_FILE_PATH,
+				JSON.stringify({ usersList: [] }, null, 4),
+				'utf8'
+			);
+		}
 		this.loadData();
 	}
 
@@ -26,13 +33,14 @@ export default class ConnectionManager {
 		}
 	}
 
-	save() {
+	save(usersList) {
 		try {
 			fs.writeFileSync(
 				USERS_FILE_PATH,
-				JSON.stringify({ usersList: this.usersList }, null, 4),
+				JSON.stringify({ usersList }, null, 4),
 				'utf8'
 			);
+			this.loadData(); // Recharger les données après la sauvegarde
 			return true;
 		} catch (error) {
 			console.error(
@@ -43,38 +51,45 @@ export default class ConnectionManager {
 		}
 	}
 
-	register(pseudo, mdp) {
-		if (!pseudo || !mdp) return false;
-		if (this.usersList.find(user => user.pseudo === pseudo)) return false;
-		this.usersList.push({
-			pseudo: pseudo,
-			mdp: mdp,
-			skinPath: '../../client/public/image/skins/default.png',
-			score: 0,
-		});
-		return this.save();
-	}
-
-	setSkinPath(pseudo, skinPath) {
-		const user = this.usersList.find(user => user.pseudo === pseudo);
-		if (user) {
-			user.skinPath = '../../client/public/image/skins/' + skinPath + '.png';
-			return this.save();
-		}
-		return false;
-	}
-
 	getUsersList() {
 		return this.usersList;
 	}
 
+	register(pseudo, mdp) {
+		if (!pseudo || !mdp) return false;
+		const usersList = this.getUsersList();
+		if (usersList.find(user => user.pseudo === pseudo)) return false;
+
+		usersList.push({
+			pseudo,
+			mdp,
+			skinPath: '../../client/public/image/skins/default.png',
+			score: 0,
+		});
+
+		return this.save(usersList);
+	}
+
+	setSkinPath(pseudo, skinPath) {
+		const user = this.getUsersList().find(user => user.pseudo === pseudo);
+		if (user) {
+			user.skinPath = '../../client/public/image/skins/' + skinPath + '.png';
+			return this.save(this.getUsersList());
+		}
+		return false;
+	}
+
 	getUser(pseudo) {
-		return this.usersList.find(user => user.pseudo === pseudo);
+		return this.getUsersList().find(user => user.pseudo === pseudo);
 	}
 
 	verify(pseudo, mdp) {
-		return this.usersList.find(
+		return this.getUsersList().find(
 			user => user.pseudo === pseudo && user.mdp === mdp
 		);
+	}
+
+	sync() {
+		return this.save(this.getUsersList());
 	}
 }

@@ -11,6 +11,7 @@ class AuthenticationHandler {
 	static getInstance() {
 		if (!AuthenticationHandler.instance) {
 			AuthenticationHandler.instance = new AuthenticationHandler();
+			AuthenticationHandler.instance.init();
 		}
 		return AuthenticationHandler.instance;
 	}
