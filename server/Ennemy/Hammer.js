@@ -8,4 +8,8 @@ export default class Hammer {
 		this.heigth = 15;
 		this.life = 1;
 	}
+
+	move() {
+		this.position[0] = this.position[0] - this.speed;
+	}
 }
