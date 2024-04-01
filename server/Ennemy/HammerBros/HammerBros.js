@@ -1,5 +1,5 @@
-import genericEnnemy from "./genericEnnemy.js";
-import hammer from './Hammer.js';
+import genericEnnemy from "../genericEnnemy.js";
+import hammer from './Hammer/Hammer.js';
 
 export default class BillBall extends genericEnnemy{
 	constructor() {

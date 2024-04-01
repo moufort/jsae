@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import Game from './Game.js';
 import Player from '../Player/Player.js';
-import EnnemyShoot from '../Ennemy/BillBall.js';
+import EnnemyShoot from '../Ennemy/BillBall/BillBall.js';
 
 describe('Game', () => {
 	it('should had a colision between player and ennemie ', () => {

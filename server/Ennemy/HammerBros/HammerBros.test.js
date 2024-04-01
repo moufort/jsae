@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import hammerBros from './HammerBros.js'
-import player from '../Player/Player.js';
+import player from '../../Player/Player.js';
 
 describe('Hammer Bros', () => {
 	it('should change Hammer Bros position', () => {

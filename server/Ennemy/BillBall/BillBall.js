@@ -1,4 +1,4 @@
-import genericEnnemy from "./genericEnnemy.js";
+import genericEnnemy from "../genericEnnemy.js";
 
 export default class BillBall extends genericEnnemy{
 	constructor() {
