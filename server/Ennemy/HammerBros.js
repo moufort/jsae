@@ -1,4 +1,5 @@
 import genericEnnemy from "./genericEnnemy.js";
+import hammer from './Hammer.js';
 
 export default class BillBall extends genericEnnemy{
 	constructor() {
@@ -10,10 +11,20 @@ export default class BillBall extends genericEnnemy{
 		this.width = 15;
 		this.heigth = 15;
 		this.life = 1;
+		this.shootList = [];
 	}
 
 	move(player) {
         if(player.position[1] > this.position[1]) this.position[1] = this.position[1] + this.speed;
         else if(player.position[1] < this.position[1]) this.position[1] = this.position[1] - this.speed;
+	}
+
+	shoot(){
+		this.shootList.push(
+			new hammer(
+				this.position[0],
+				this.position[1] + this.heigth / 2
+			)
+		);
 	}
 }
