@@ -84,7 +84,9 @@ export default class Game {
 	// Sert à vérifier si il y a colision entre les ennemies et les tirs des joueurs
 	colisionBetweenPlayerShootAndEnnemy() {
 		this.playerList.forEach(player => {
-			this.colisionBetweenTwoList(player.shootList, this.EnnemyList);
+			player.score =
+				player.score +
+				1000 * this.colisionBetweenTwoList(player.shootList, this.EnnemyList);
 		});
 	}
 
@@ -95,6 +97,7 @@ export default class Game {
 
 	// Sert à vérifier si il y a colision entre 2 list d'entité, et retire la vie des entité qui sont rentré en colision
 	colisionBetweenTwoList(firstList, secondList) {
+		let nb = 0;
 		for (
 			let firstListIndex = 0;
 			firstListIndex < firstList.length;
@@ -116,21 +119,30 @@ export default class Game {
 					secondList[secondListIndex].life--;
 				}
 				// on retire les entité de la seconde liste qui n'ont plus de vie
-				if (secondList[secondListIndex].life == 0)
+				if (secondList[secondListIndex].life == 0) {
 					secondList.splice(secondListIndex, 1);
+					nb += 1;
+				}
 			}
 			// on retire les entité de la premiére liste qui n'ont plus de vie
 			if (firstList[firstListIndex].life == 0)
 				firstList.splice(firstListIndex, 1);
 		}
+		return nb;
 	}
 
 	ennemySpawn() {
+<<<<<<< HEAD
 		let proba;
 		while (this.EnnemyList.length < this.ennemyMax) {
 			proba = Math.random() * 100;
 			if (proba >= 90) this.EnnemyList.push(new hammerBros());
 			else this.EnnemyList.push(new BillBall());
+=======
+		while (this.EnnemyList.length < this.ennemyMax) {
+			console.log('ennemyspawn');
+			this.EnnemyList.push(new BillBall());
+>>>>>>> refs/remotes/origin/main
 		}
 	}
 }
