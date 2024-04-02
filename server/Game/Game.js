@@ -1,6 +1,7 @@
 // Classe qui devrait contenir toute les infos du jeu, comme les joueurs, obstacle, ennemie...ect
 // Il faudra faire içi les fonctions le calcul des collision, qu'il faudra boucler dans le server, et envoyer en cas de collision au client
 import BillBall from '../Ennemy/BillBall/BillBall.js';
+import hammerBros from '../Ennemy/HammerBros/HammerBros.js';
 export default class Game {
 	constructor() {
 		this.playerList = []; // Liste des joueurs
@@ -43,7 +44,6 @@ export default class Game {
 
 	// correspond à un tour de jeu
 	gameLoop() {
-		//console.log(this.playerList);
 		// on fait se déplacer tout les ennemie et on détruit ceux en dehors de l'écran
 		this.moveAllEnnemie();
 		this.destroyEnnemyOutScreen();
@@ -77,7 +77,7 @@ export default class Game {
 	// sert à déplacer tout les ennemies de la liste des ennemies
 	moveAllEnnemie() {
 		this.EnnemyList.forEach(ennemy => {
-			ennemy.move();
+			ennemy.move(this.playerList[0]);
 		});
 	}
 
@@ -132,9 +132,17 @@ export default class Game {
 	}
 
 	ennemySpawn() {
+<<<<<<< HEAD
+		let proba;
+		while (this.EnnemyList.length < this.ennemyMax) {
+			proba = Math.random() * 100;
+			if (proba >= 90) this.EnnemyList.push(new hammerBros());
+			else this.EnnemyList.push(new BillBall());
+=======
 		while (this.EnnemyList.length < this.ennemyMax) {
 			console.log('ennemyspawn');
 			this.EnnemyList.push(new BillBall());
+>>>>>>> refs/remotes/origin/main
 		}
 	}
 }

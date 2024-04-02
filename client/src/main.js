@@ -60,6 +60,7 @@ startButton.addEventListener('click', () => {
 
 // sert à initialiser quand le server le demande
 socket.on('init', player => {
+	console.log('A ETE INIt');
 	rendering.avatar.src = player.avatarURL;
 	rendering.avatar.addEventListener('load', () => {
 		canvasHeight = player.canvasHeigth;
@@ -72,7 +73,7 @@ socket.on('init', player => {
 			player.canvasHeigth
 		);
 
-		setInterval(emitShoot, 150);
+		setInterval(emitShoot, 1500);
 
 		setInterval(emitDirection, 1000 / 60);
 	});
@@ -86,6 +87,7 @@ function emitShoot() {
 
 // Envoie au serveur le signal de déplacement lorsqueune touche de direction est presser
 function emitDirection() {
+	console.log();
 	if (
 		!(
 			keyboard.direction[0] == '' &&
@@ -94,6 +96,7 @@ function emitDirection() {
 			keyboard.direction[3] == ''
 		)
 	) {
+		console.log('emit');
 		socket.emit('directionPlayerMove', keyboard.direction);
 	}
 	if (joueur.life <= 0) {
