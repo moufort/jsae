@@ -1,4 +1,4 @@
-export default class WelcomeNewPlayer {
+export default class SkinEditor {
 	constructor(socket, pseudo) {
 		this.socket = socket;
 		this.pseudo = pseudo;
@@ -27,6 +27,11 @@ export default class WelcomeNewPlayer {
 			const selectedSkin = skinSelect.value;
 			console.log(selectedSkin);
 			previewImg.src = `./image/skins/${selectedSkin}.png`;
+			
+			this.socket.emit('editPlayerSkin', {
+				pseudo: this.pseudo,
+				skin: selectedSkin,
+			});
 		});
 
 		const editPlayerForm = editPlayerSection.querySelector('.editPlayerForm');

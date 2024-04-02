@@ -1,7 +1,7 @@
 import { io } from 'socket.io-client';
 import Player from '../../server/Player/Player.js';
 import AuthenticationHandler from './auth.js';
-import WelcomeNewPlayer from './welcomeNewPlayer.js';
+import SkinEditor from './SkinEditor.js';
 import Rendering from './rendering.js';
 import Keyboard from './keyboard.js';
 

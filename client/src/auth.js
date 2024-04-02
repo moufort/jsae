@@ -1,5 +1,5 @@
 import { io } from 'socket.io-client';
-import WelcomeNewPlayer from './welcomeNewPlayer.js';
+import SkinEditor from './SkinEditor.js';
 
 class AuthenticationHandler {
 	constructor() {
@@ -102,7 +102,7 @@ class AuthenticationHandler {
 		this.socket.on('registerResponse', value => {
 			if (value) {
 				window.alert('Inscription réussie ! Vous pouvez vous connecter...');
-				new WelcomeNewPlayer(this.socket).init();
+				new SkinEditor(this.socket, this.pseudo);
 			} else {
 				window.alert('Pseudo déjà utilisé');
 			}

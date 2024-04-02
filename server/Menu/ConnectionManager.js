@@ -73,6 +73,7 @@ export default class ConnectionManager {
 	setSkinPath(pseudo, skinPath) {
 		const user = this.getUsersList().find(user => user.pseudo === pseudo);
 		if (user) {
+			console.log('setSkinPath', skinPath);
 			user.skinPath = '../../client/public/image/skins/' + skinPath + '.png';
 			return this.sync();
 		}

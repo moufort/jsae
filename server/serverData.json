@@ -1,6 +1,6 @@
 {
     "usersList": [
-        {
+        {   
             "pseudo": "pseudo",
             "mdp": "mdp",
             "skinPath": "../../client/public/image/skins/skin.png",
@@ -94,6 +94,42 @@
             "pseudo": "t",
             "mdp": "t",
             "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "bonjour",
+            "mdp": "bonjour",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "a",
+            "mdp": "a",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "aa",
+            "mdp": "aa",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "tt",
+            "mdp": "tt",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "aaa",
+            "mdp": "aaa",
+            "skinPath": "../../client/public/image/skins/default.png",
+            "score": 0
+        },
+        {
+            "pseudo": "oo",
+            "mdp": "oo",
+            "skinPath": "../../client/public/image/skins/green.png",
             "score": 0
         }
     ]

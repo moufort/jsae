@@ -55,7 +55,7 @@ export default class Rendering {
 				this.context.fillText(`Score = ${player.score}`, 0, 65);
 			}
 			this.context.drawImage(
-				this.avatar,
+				new Image().src = player.avatarURL,
 				player.position[0],
 				player.position[1],
 				100,
