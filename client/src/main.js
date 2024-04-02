@@ -64,7 +64,7 @@ socket.on('init', player => {
 	rendering.avatar.addEventListener('load', () => {
 		joueur = new Player(player.name, player.avatarURL, player.playerID);
 
-		setInterval(emitShoot, 150);
+		setInterval(emitShoot, 1500);
 
 		setInterval(emitDirection, 1000 / 60);
 	});
@@ -78,6 +78,7 @@ function emitShoot() {
 
 // Envoie au serveur le signal de déplacement lorsqueune touche de direction est presser
 function emitDirection() {
+	console.log();
 	if (
 		!(
 			keyboard.direction[0] == '' &&
