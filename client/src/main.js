@@ -59,6 +59,7 @@ startButton.addEventListener('click', () => {
 
 // sert à initialiser quand le server le demande
 socket.on('init', player => {
+	console.log('A ETE INIt');
 	rendering.avatar.src = player.avatarURL;
 	rendering.avatar.addEventListener('load', () => {
 		joueur = new Player(player.name, player.avatarURL, player.playerID);
@@ -85,6 +86,7 @@ function emitDirection() {
 			keyboard.direction[3] == ''
 		)
 	) {
+		console.log('emit');
 		socket.emit('directionPlayerMove', keyboard.direction);
 	}
 }

@@ -1,10 +1,9 @@
-import genericEnnemy from "../genericEnnemy.js";
+import genericEnnemy from '../genericEnnemy.js';
 
-export default class BillBall extends genericEnnemy{
+export default class BillBall extends genericEnnemy {
 	constructor() {
 		super();
-		this.avatarURL =
-			'client/public/image/BillBall.png';
+		this.avatarURL = './image/BillBall.png';
 		this.position = [1500, Math.random() * 600]; // x et y
 		this.speed = 6;
 		this.width = 15;

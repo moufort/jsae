@@ -14,8 +14,7 @@ export default class Rendering {
 		this.feu = new Image();
 		this.feu.src = './image/feu.png';
 
-		this.billBall = new Image();
-		this.billBall.src = './image/BillBall.png'
+		this.ennemi = new Image();
 
 		this.coeur = new Image();
 		this.coeur.src = './image/coeur.png';
@@ -54,12 +53,13 @@ export default class Rendering {
 
 				this.context.fillText(`Score = ${player.score}`, 0, 65);
 			}
+			this.avatar.src = player.avatarURL;
 			this.context.drawImage(
-				new Image().src = player.avatarURL,
+				this.avatar,
 				player.position[0],
 				player.position[1],
-				100,
-				45
+				player.width,
+				player.heigth
 			);
 			this.context.fillText(
 				`${player.name}`,
@@ -78,12 +78,13 @@ export default class Rendering {
 		});
 
 		ennemy.forEach(ennemi => {
+			this.ennemi.src = ennemi.avatarURL;
 			this.context.drawImage(
-				this.billBall,
+				this.ennemi,
 				ennemi.position[0],
 				ennemi.position[1],
-				20,
-				20
+				ennemi.width,
+				ennemi.height
 			);
 		});
 

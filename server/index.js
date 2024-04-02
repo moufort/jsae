@@ -78,6 +78,7 @@ io.on('connection', socket => {
 
 			// Quand un joueur se déplace
 			socket.on('directionPlayerMove', direction => {
+				console.log('MOVVVEE');
 				if (game.playerList.length != 0)
 					game.playerList[player.playerPlace].move(direction);
 			});
@@ -96,20 +97,23 @@ io.on('connection', socket => {
 				game.playerList[i].setPlayerPlace(game.playerList[i].playerPlace - 1);
 			}
 		});
-		sendIfnoIntervalID = setInterval(sendInfo, 1000 / 60);
+		start = true;
 	});
 });
 
-let sendIfnoIntervalID;
+let start = false;
+const sendIfnoIntervalID = setInterval(sendInfo, 1000 / 60);
 
 // Sert à envoyer toutes les info à tous les joueurs
 function sendInfo() {
-	game.gameLoop();
-	// console.log('GAME LENGTH PLAYER == ' + game.playerList.length);
-	if (game.playerList.length == 0) {
-		clearInterval(sendIfnoIntervalID);
-		// console.log('SetInterval arreter');
-	} else io.emit('Jeu', game);
+	if (start) {
+		game.gameLoop();
+		// console.log('GAME LENGTH PLAYER == ' + game.playerList.length);
+		if (game.playerList.length == 0) {
+			start = false;
+			clearInterval(sendIfnoIntervalID);
+		} else io.emit('Jeu', game);
+	}
 }
 
 app.use(express.static('./client/public/'));
