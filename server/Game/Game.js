@@ -132,17 +132,11 @@ export default class Game {
 	}
 
 	ennemySpawn() {
-<<<<<<< HEAD
 		let proba;
 		while (this.EnnemyList.length < this.ennemyMax) {
 			proba = Math.random() * 100;
 			if (proba >= 90) this.EnnemyList.push(new hammerBros());
 			else this.EnnemyList.push(new BillBall());
-=======
-		while (this.EnnemyList.length < this.ennemyMax) {
-			console.log('ennemyspawn');
-			this.EnnemyList.push(new BillBall());
->>>>>>> refs/remotes/origin/main
 		}
 	}
 }

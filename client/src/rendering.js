@@ -53,7 +53,7 @@ export default class Rendering {
 				for (let index = 0; index < player.life; index++) {
 					this.context.drawImage(this.coeur, 30 * index, 0, 30, 25);
 				}
-
+				console.log(player.life);
 				this.context.fillText(`Score = ${player.score}`, 0, 65);
 			}
 			this.avatar.src = player.avatarURL;
