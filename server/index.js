@@ -33,6 +33,8 @@ app.use(expressStatusMonitor({ websocket: io }));
 const game = new Game();
 let conManager = new ConnectionManager();
 
+export let canvasWidth;
+export let canvasHeigth;
 //Se lance quand un joueur se connecte
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
@@ -62,7 +64,11 @@ io.on('connection', socket => {
 		game.playerList.push(player);
 
 		// Crée un avatar quand un joueur se connect avec ses info
-		socket.on('userName', (userName, canvasWidth, canvasHeigth) => {
+		socket.on('userName', (userName, Width, Heigth) => {
+			if (canvasWidth == null || canvasHeigth == null) {
+				canvasWidth = Width;
+				canvasHeigth = Heigth;
+			}
 			game.playerList[player.playerPlace].name = userName;
 			game.playerList[player.playerPlace].canvasWidth = canvasWidth;
 			game.playerList[player.playerPlace].canvasHeigth = canvasHeigth;

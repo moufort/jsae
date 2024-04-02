@@ -13,7 +13,8 @@ const keyboard = new Keyboard();
 export let joueur = new Player('', '', 0);
 export let players = [];
 export let ennemy = [];
-
+export let canvasHeight;
+export let canvasWidth;
 // récupère le nom de l'utilisateur en sessionStorage
 const userName = sessionStorage.getItem('userName') || null;
 
@@ -61,7 +62,15 @@ startButton.addEventListener('click', () => {
 socket.on('init', player => {
 	rendering.avatar.src = player.avatarURL;
 	rendering.avatar.addEventListener('load', () => {
-		joueur = new Player(player.name, player.avatarURL, player.playerID);
+		canvasHeight = player.canvasHeigth;
+		canvasWidth = player.canvasWidth;
+		joueur = new Player(
+			player.name,
+			player.avatarURL,
+			player.playerID,
+			player.canvasWidth,
+			player.canvasHeigth
+		);
 
 		setInterval(emitShoot, 150);
 
@@ -86,6 +95,14 @@ function emitDirection() {
 		)
 	) {
 		socket.emit('directionPlayerMove', keyboard.direction);
+	}
+	if (joueur.life <= 0) {
+		joueur.life = 1;
+		startButtonDebug.disabled = false;
+		startButton.disabled = false;
+		rendering.canvas.style.display = none;
+		console.log('mort');
+		socket.emit('playerDeath');
 	}
 }
 
