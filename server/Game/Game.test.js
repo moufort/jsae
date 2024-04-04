@@ -135,5 +135,31 @@ describe('Game', () => {
 		game.EnnemyList[0].shootList[0].position = [100,200];
 		game.moveAllEnnemyShoot();
 		assert.deepStrictEqual(game.EnnemyList[0].shootList[0].position, [97,200]);
+	});	
+
+	it('should had colision between player and ennemy shoot', () => {
+		const game = new Game();
+		const ennemyShoot1 = new EnnemyShoot();
+		ennemyShoot1.position = [100, 200];
+		const ennemyShoot2 = new EnnemyShoot();
+		ennemyShoot2.position = [200, 200];
+		game.EnnemyList = [ennemyShoot1];
+
+		game.shootAllEnnemie();
+		game.shootAllEnnemie();
+		game.EnnemyList[0].shootList[0].speed = 3;
+		game.EnnemyList[0].shootList[0].position = [100,200];
+		game.EnnemyList[0].shootList[1].speed = 3;
+		game.EnnemyList[0].shootList[1].position = [200,200];
+
+		const playerTest = new Player('test');
+		playerTest.position = [100, 200];
+		playerTest.life = 3;
+		game.playerList = [playerTest];
+
+		game.colisionBetweenPlayerAndEnnemy();
+
+		assert.deepStrictEqual(game.EnnemyList.length, 1);
+		assert.deepStrictEqual(playerTest.life, 2);
 	});
 });
