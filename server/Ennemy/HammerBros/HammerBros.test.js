@@ -33,9 +33,9 @@ describe('Hammer Bros', () => {
 		ennemyShoot1.speed = 3;
 		const ennemyShoot2 = new hammer(400, 200);
 		ennemyShoot2.speed = 3;
-		playerTest.shootList = [ennemyShoot1, ennemyShoot2];
-		playerTest.moveAllShoot();
-		assert.deepStrictEqual(playerTest.shootList[0].position[0], 497);
-		assert.deepStrictEqual(playerTest.shootList[1].position[0], 397);
+		ennemyTest.shootList = [ennemyShoot1, ennemyShoot2];
+		ennemyTest.moveAllShoot();
+		assert.deepStrictEqual(ennemyTest.shootList[0].position[0], 497);
+		assert.deepStrictEqual(ennemyTest.shootList[1].position[0], 397);
 	});
 });

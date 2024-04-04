@@ -25,4 +25,10 @@ export default class HammerBros extends genericEnnemy {
 			new hammer(this.position[0], this.position[1] + this.heigth / 2)
 		);
 	}
+
+	moveAllShoot() {
+		this.shootList.forEach(hammer => {
+			hammer.move();
+		});
+	}
 }
