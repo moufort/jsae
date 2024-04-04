@@ -15,7 +15,8 @@ export default class Rendering {
 		this.feu = new Image();
 		this.feu.src = './image/feu.png';
 
-		this.ennemi = new Image();
+		this.ennemiPicture = new Image();
+		this.ennemiPicture.src = './image/BillBall.png';
 
 		this.coeur = new Image();
 		this.coeur.src = './image/coeur.png';
@@ -83,8 +84,9 @@ export default class Rendering {
 
 		ennemy.forEach(ennemi => {
 			// this.ennemi.src = ennemi.avatarURL;
+			console.log('ennemy');
 			this.context.drawImage(
-				this.ennemi,
+				this.ennemiPicture,
 				ennemi.position[0],
 				ennemi.position[1],
 				ennemi.width,

@@ -87,7 +87,6 @@ function emitShoot() {
 
 // Envoie au serveur le signal de déplacement lorsqueune touche de direction est presser
 function emitDirection() {
-	console.log();
 	if (
 		!(
 			keyboard.direction[0] == '' &&
@@ -96,7 +95,6 @@ function emitDirection() {
 			keyboard.direction[3] == ''
 		)
 	) {
-		console.log('emit');
 		socket.emit('directionPlayerMove', keyboard.direction);
 	}
 	if (joueur.life <= 0) {

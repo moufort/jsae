@@ -84,7 +84,6 @@ io.on('connection', socket => {
 
 			// Quand un joueur se déplace
 			socket.on('directionPlayerMove', direction => {
-				console.log('MOVVVEE');
 				if (game.playerList.length != 0)
 					game.playerList[player.playerPlace].move(direction);
 			});
@@ -119,6 +118,7 @@ function sendInfo() {
 			start = false;
 			clearInterval(sendIfnoIntervalID);
 		} else io.emit('Jeu', game);
+		// io.emit('Jeu', game);
 	}
 }
 
