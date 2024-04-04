@@ -1,7 +1,8 @@
 import { joueur } from './main.js';
 import { players } from './main.js';
 import { ennemy } from './main.js';
-
+import { canvasHeight } from './main.js';
+import { canvasWidth } from './main.js';
 export default class Rendering {
 	constructor() {
 		this.canvas = document.querySelector('.gameCanvas');
@@ -42,19 +43,22 @@ export default class Rendering {
 			this.fond,
 			0,
 			0,
-			this.canvas.width,
-			this.canvas.height
+			this.canvas.width - 15,
+			this.canvas.height - 15
 		);
+		this.context.lineWidth = 15;
+		this.context.strokeRect(1, 1, canvasWidth, canvasHeight);
 		players.forEach(player => {
 			if (player.playerID == joueur.playerID) {
 				for (let index = 0; index < player.life; index++) {
 					this.context.drawImage(this.coeur, 30 * index, 0, 30, 25);
 				}
-
+				console.log(player.life);
 				this.context.fillText(`Score = ${player.score}`, 0, 65);
 			}
 			// this.avatar.src = player.avatarURL;
 			this.context.drawImage(
+				//new Image().src = player.avatarURL,
 				this.avatar,
 				player.position[0],
 				player.position[1],
