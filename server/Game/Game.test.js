@@ -114,4 +114,13 @@ describe('Game', () => {
 		game.ennemySpawn();
 		assert.deepStrictEqual(game.EnnemyList.length, 15);
 	});
+
+	it("should shoot all ennemy", () => {
+		const game = new Game();
+		const ennemyShoot1 = new EnnemyShoot();
+		ennemyShoot1.position = [100, 200];
+		game.EnnemyList = [ennemyShoot1];
+		game.shootAllEnnemy();
+		assert.deepStrictEqual(game.EnnemyList[0].shootList.length, 1);
+	});
 });

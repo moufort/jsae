@@ -8,6 +8,7 @@ export default class genericEnnemy{
 		this.width;
 		this.heigth;
 		this.life;
+        this.shootList = [];
     }
 
     move(){}
