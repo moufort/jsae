@@ -53,7 +53,7 @@ export default class Rendering {
 
 				this.context.fillText(`Score = ${player.score}`, 0, 65);
 			}
-			this.avatar.src = player.avatarURL;
+			// this.avatar.src = player.avatarURL;
 			this.context.drawImage(
 				this.avatar,
 				player.position[0],
@@ -78,7 +78,7 @@ export default class Rendering {
 		});
 
 		ennemy.forEach(ennemi => {
-			this.ennemi.src = ennemi.avatarURL;
+			// this.ennemi.src = ennemi.avatarURL;
 			this.context.drawImage(
 				this.ennemi,
 				ennemi.position[0],

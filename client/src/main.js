@@ -64,7 +64,7 @@ socket.on('init', player => {
 	rendering.avatar.addEventListener('load', () => {
 		joueur = new Player(player.name, player.avatarURL, player.playerID);
 
-		setInterval(emitShoot, 1500);
+		setInterval(emitShoot, 150);
 
 		setInterval(emitDirection, 1000 / 60);
 	});
