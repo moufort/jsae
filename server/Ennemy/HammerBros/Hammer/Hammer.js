@@ -3,8 +3,8 @@ export default class Hammer {
 		this.avatarURL = 'hammer';
 		this.position = [origineX, origineY]; // x et y
 		this.speed = 3;
-		this.width = 15;
-		this.heigth = 15;
+		this.width = 20;
+		this.heigth = 20;
 		this.life = 1;
 	}
 

@@ -14,4 +14,6 @@ export default class genericEnnemy{
 
     shoot(){}
 
+    moveAllShoot(){}
+
 }

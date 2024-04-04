@@ -78,6 +78,7 @@ export default class Game {
 	moveAllEnnemie() {
 		this.EnnemyList.forEach(ennemy => {
 			ennemy.move(this.playerList[0]);
+			ennemy.shoot();
 		});
 	}
 

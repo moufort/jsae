@@ -63,9 +63,7 @@ export default class Rendering {
 				console.log(player.life);
 				this.context.fillText(`Score = ${player.score}`, 0, 65);
 			}
-			// this.avatar.src = player.avatarURL;
 			this.context.drawImage(
-				//new Image().src = player.avatarURL,
 				this.avatar,
 				player.position[0],
 				player.position[1],

@@ -60,7 +60,6 @@ startButton.addEventListener('click', () => {
 
 // sert à initialiser quand le server le demande
 socket.on('init', player => {
-	console.log('A ETE INIt');
 	rendering.avatar.src = player.avatarURL;
 	rendering.avatar.addEventListener('load', () => {
 		canvasHeight = player.canvasHeigth;

@@ -7,8 +7,8 @@ export default class BillBall extends genericEnnemy {
 		this.avatarURL = 'billball';
 		this.position = [canvasWidth, Math.random() * canvasHeigth]; // x et y
 		this.speed = 6;
-		this.width = 15;
-		this.heigth = 15;
+		this.width = 30;
+		this.heigth = 30;
 		this.life = 1;
 	}
 

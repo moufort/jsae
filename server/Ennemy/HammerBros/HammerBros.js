@@ -7,8 +7,8 @@ export default class HammerBros extends genericEnnemy {
 		this.avatarURL = 'hammerBros';
 		this.position = [1500, Math.random() * 600]; // x et y
 		this.speed = 6;
-		this.width = 15;
-		this.heigth = 15;
+		this.width = 30;
+		this.heigth = 30;
 		this.life = 1;
 		this.shootList = [];
 	}
