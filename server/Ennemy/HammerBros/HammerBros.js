@@ -1,10 +1,10 @@
 import genericEnnemy from '../genericEnnemy.js';
 import hammer from './Hammer/Hammer.js';
 
-export default class BillBall extends genericEnnemy {
+export default class HammerBros extends genericEnnemy {
 	constructor() {
 		super();
-		this.avatarURL = './image/hammer_bros.png';
+		this.avatarURL = 'hammerBros';
 		this.position = [1500, Math.random() * 600]; // x et y
 		this.speed = 6;
 		this.width = 15;

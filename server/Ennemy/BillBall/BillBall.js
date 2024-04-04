@@ -4,7 +4,7 @@ import { canvasWidth } from '../../index.js';
 export default class BillBall extends genericEnnemy {
 	constructor() {
 		super();
-		this.avatarURL = 'client/public/image/BillBall.png';
+		this.avatarURL = 'billball';
 		this.position = [canvasWidth, Math.random() * canvasHeigth]; // x et y
 		this.speed = 6;
 		this.width = 15;

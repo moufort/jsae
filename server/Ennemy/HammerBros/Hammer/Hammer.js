@@ -1,6 +1,6 @@
 export default class Hammer {
 	constructor(origineX, origineY) {
-		this.avatarURL = './image/hammer.png';
+		this.avatarURL = 'hammer';
 		this.position = [origineX, origineY]; // x et y
 		this.speed = 3;
 		this.width = 15;

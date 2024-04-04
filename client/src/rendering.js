@@ -15,8 +15,14 @@ export default class Rendering {
 		this.feu = new Image();
 		this.feu.src = './image/feu.png';
 
-		this.ennemiPicture = new Image();
-		this.ennemiPicture.src = './image/BillBall.png';
+		this.billball = new Image();
+		this.billball.src = './image/BillBall.png';
+
+		this.hammer = new Image();
+		this.hammer.src = './image/hammer.png';
+
+		this.hammerBros = new Image();
+		this.hammerBros.src = './image/hammer_bros.png';
 
 		this.coeur = new Image();
 		this.coeur.src = './image/coeur.png';
@@ -83,15 +89,37 @@ export default class Rendering {
 		});
 
 		ennemy.forEach(ennemi => {
-			// this.ennemi.src = ennemi.avatarURL;
-			console.log('ennemy');
-			this.context.drawImage(
-				this.ennemiPicture,
-				ennemi.position[0],
-				ennemi.position[1],
-				ennemi.width,
-				ennemi.height
-			);
+			switch (ennemi.avatarURL) {
+				case 'billball':
+					this.context.drawImage(
+						this.billball,
+						ennemi.position[0],
+						ennemi.position[1],
+						ennemi.width,
+						ennemi.heigth
+					);
+					break;
+				case 'hammer':
+					this.context.drawImage(
+						this.hammer,
+						ennemi.position[0],
+						ennemi.position[1],
+						ennemi.width,
+						ennemi.heigth
+					);
+					break;
+				case 'hammerBros':
+					this.context.drawImage(
+						this.hammerBros,
+						ennemi.position[0],
+						ennemi.position[1],
+						ennemi.width,
+						ennemi.heigth
+					);
+					break;
+				default:
+					break;
+			}
 		});
 
 		requestAnimationFrame(this.render);
