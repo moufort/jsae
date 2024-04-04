@@ -87,19 +87,19 @@ export default class Rendering {
 		});
 
 		ennemy.forEach(ennemi => {
+			ennemi.shootList.forEach(shoot => {
+				this.context.drawImage(
+					this.hammer,
+					shoot.position[0],
+					shoot.position[1],
+					shoot.width,
+					shoot.heigth
+				);
+			})
 			switch (ennemi.avatarURL) {
 				case 'billball':
 					this.context.drawImage(
 						this.billball,
-						ennemi.position[0],
-						ennemi.position[1],
-						ennemi.width,
-						ennemi.heigth
-					);
-					break;
-				case 'hammer':
-					this.context.drawImage(
-						this.hammer,
 						ennemi.position[0],
 						ennemi.position[1],
 						ennemi.width,
