@@ -60,6 +60,8 @@ export default class Game {
 		// On vérifie si les joueurs et les ennemies rentre en colision
 		this.colisionBetweenPlayerAndEnnemy();
 
+		this.colisionBetweenPlayerAndEnnemyShoot();
+
 		// On vérifie si les tirs des joueurs et les ennemies rentre en colision
 		this.colisionBetweenPlayerShootAndEnnemy();
 
@@ -109,6 +111,12 @@ export default class Game {
 	// Sert à vérifier si il y a colision entre les ennemies et les joueurs
 	colisionBetweenPlayerAndEnnemy() {
 		this.colisionBetweenTwoList(this.playerList, this.EnnemyList);
+	}
+
+	colisionBetweenPlayerAndEnnemyShoot(){
+		this.EnnemyList.forEach(ennemy => {
+			this.colisionBetweenTwoList(this.playerList, ennemy.shootList);
+		});
 	}
 
 	// Sert à vérifier si il y a colision entre 2 list d'entité, et retire la vie des entité qui sont rentré en colision
