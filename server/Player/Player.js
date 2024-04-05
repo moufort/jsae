@@ -1,8 +1,8 @@
 // Classe des joueurs, içi on retrouve toute les infos lié aux joueurs, comme le nom, l'id, la position
 // c'est içi qu'il faudra gérer les fonctions comme le déplacement, les tirs, la vie du personnage...
 import shoot from './PlayerShoot/PlayerShoot.js';
-import { canvasHeigth } from '../index.js';
-import { canvasWidth } from '../index.js';
+// import { canvasHeigth } from '../index.js';
+// import { canvasWidth } from '../index.js';
 
 export default class Player {
 	constructor(name, avatarURL, playerID) {
@@ -22,6 +22,9 @@ export default class Player {
 		this.shootList = [];
 		this.life = 3;
 		this.score = 0;
+
+		this.canvasWidth = canvasWidth;
+		this.canvasHeigth = canvasHeigth;
 	}
 
 	move(direction) {

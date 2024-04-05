@@ -30,8 +30,8 @@ const io = new IOServer(httpServer, {
 const game = new Game();
 let conManager = new ConnectionManager();
 
-export let canvasWidth;
-export let canvasHeigth;
+// export let canvasWidth;
+// export let canvasHeigth;
 
 //////////////////////////////// STATUS //////////////////////////////
 
@@ -91,6 +91,8 @@ io.on('connection', socket => {
 			if (canvasWidth == null || canvasHeigth == null) {
 				canvasWidth = Width;
 				canvasHeigth = Heigth;
+				game.playerList[player.playerPlace].canvasWidth = canvasWidth;
+				game.playerList[player.playerPlace].canvasHeigth = canvasHeigth;
 			}
 			game.playerList[player.playerPlace].name = userName;
 
