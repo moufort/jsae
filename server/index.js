@@ -150,7 +150,7 @@ const sendIfnoIntervalID = setInterval(sendInfo, 1000 / 60);
 function sendInfo() {
 	if (start) {
 		game.gameLoop();
-		// console.log('GAME LENGTH PLAYER == ' + game.playerList.length);
+		console.log('GAME LENGTH PLAYER == ' + game.playerList.length);
 		// if (game.playerList.length == 0) {
 		// 	start = false;
 		// 	//clearInterval(sendIfnoIntervalID);

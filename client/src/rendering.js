@@ -10,6 +10,7 @@ import { socket } from './main.js';
 import { replayMenu } from './main.js';
 import { globalMenu } from './main.js';
 import { scoreInfo } from './main.js';
+import { replayButton } from './main.js';
 export default class Rendering {
 	constructor() {
 		this.canvas = document.querySelector('.gameCanvas');
@@ -66,12 +67,16 @@ export default class Rendering {
 			return player.playerID === joueur.playerID;
 		});
 		if (result.length == 0 && start.isStart) {
+			console.log(players);
+			console.log(start.isStart);
+			replayButton.disabled = false;
 			this.canvas.style.display = 'none';
 			replayMenu.style.display = 'block';
 			globalMenu.style.display = 'none';
 			console.log('mort');
 			socket.emit('playerDeath');
 			scoreInfo.innerHTML = `Score : ${joueur.score}`;
+			cancelAnimationFrame(this.render);
 			start.isStart = false;
 		}
 		players.forEach(player => {
