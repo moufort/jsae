@@ -34,4 +34,12 @@ export default class HammerBros extends genericEnnemy {
 			hammer.move();
 		});
 	}
+
+	destroyShootOutOfScreen() {
+		for (let index = 0; index < this.shootList.length; index++) {
+			if (this.shootList[index].position[0] < 0) {
+				this.shootList.splice(index, index + 1);
+			}
+		}
+	}
 }

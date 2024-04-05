@@ -41,7 +41,7 @@ describe('Hammer Bros', () => {
 
 	it('should destroy hammer bros Shoot when they are out of screen', () => {
 		const ennemyTest = new hammerBros();
-		const ennemyShoot1 = new hammer(2500, 200);
+		const ennemyShoot1 = new hammer(-100, 200);
 		const ennemyShoot2 = new hammer(500, 200);
 		ennemyTest.shootList.push(ennemyShoot1);
 		ennemyTest.shootList.push(ennemyShoot2);
