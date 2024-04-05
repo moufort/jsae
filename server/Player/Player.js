@@ -18,17 +18,29 @@ export default class Player {
 		this.canvasHeigth = canvasHeigth;
 		this.life = 3;
 		this.score = 0;
-		this.accelerationRate = 0.02;
+		this.accelerationRate = 0.08;
 	}
 
 	move(direction) {
-		if (direction[3] == 'ArrowUp' || direction[2] == 'ArrowDown')
-			this.acceleration(this.speedY);
-		else this.deceleration(this.speedY);
+		if (direction[3] == 'ArrowUp' || direction[2] == 'ArrowDown') {
+			if (this.speedY == 0) this.speedY = 0.5;
+			else if (this.speedY < this.speedMax)
+				this.speedY = this.speedY * (this.accelerationRate + 1);
+		} else {
+			if (this.speedY <= 0.5) this.speedY = 0;
+			else if (this.speedY > 0.5)
+				this.speedY = this.speedY * (1 - this.accelerationRate);
+		}
 
-		if (direction[1] == 'ArrowLeft' || direction[0] == 'ArrowRight')
-			this.acceleration(this.speedX);
-		else this.deceleration(this.speedX);
+		if (direction[1] == 'ArrowLeft' || direction[0] == 'ArrowRight') {
+			if (this.speedX == 0) this.speedX = 0.5;
+			else if (this.speedX < this.speedMax)
+				this.speedX = this.speedX * (this.accelerationRate + 1);
+		} else {
+			if (this.speedX <= 0.5) this.speedX = 0;
+			else if (this.speedX > 0.5)
+				this.speedX = this.speedX * (1 - this.accelerationRate);
+		}
 
 		console.log(this.speedX);
 		console.log(this.speedY);
@@ -43,25 +55,15 @@ export default class Player {
 			this.position[0] = this.position[0] + this.speedX;
 
 		if (this.position[0] < 0) {
-			this.position[0] += this.speed;
+			this.position[0] += this.speedX;
 		} else if (this.position[0] + this.width > this.canvasWidth) {
-			this.position[0] -= this.speed;
+			this.position[0] -= this.speedX;
 		}
 		if (this.position[1] < 0) {
-			this.position[1] += this.speed;
+			this.position[1] += this.speedY;
 		} else if (this.position[1] + this.heigth > this.canvasHeigth) {
-			this.position[1] -= this.speed;
+			this.position[1] -= this.speedY;
 		}
-	}
-
-	acceleration(axe) {
-		if (axe == 0) axe = 0.5;
-		else if (axe < this.speedMax) axe = axe * (this.accelerationRate + 1);
-	}
-
-	deceleration(axe) {
-		if (axe <= 0.5) axe = 0;
-		else if (axe > 0.5) axe = axe * (1 - this.accelerationRate);
 	}
 
 	setPlayerPlace(newPlayerPlace) {
