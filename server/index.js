@@ -83,6 +83,7 @@ io.on('connection', socket => {
 
 			// Quand un joueur se déplace
 			socket.on('directionPlayerMove', direction => {
+				console.log('MOVE');
 				if (game.playerList.length != 0)
 					game.playerList[player.playerPlace].move(direction);
 			});

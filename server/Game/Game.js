@@ -89,6 +89,7 @@ export default class Game {
 			ennemy.shootList.forEach(shoot => {
 				shoot.move();
 			});
+			ennemy.destroyShootOutOfScreen();
 		});
 	}
 
