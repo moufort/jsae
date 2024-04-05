@@ -31,7 +31,10 @@ if (userName != null) {
 
 export const startButton = document.querySelector('.startButton');
 export const startButtonDebug = document.querySelector('.startButtonDebug');
-
+export const replayMenu = document.querySelector('.replay_menu');
+export const globalMenu = document.querySelector('global_menu');
+export const scoreInfo = document.querySelector('scoreInfo');
+export const replayButton = document.querySelector('replayButton');
 // Start débug button
 startButtonDebug.addEventListener('click', () => {
 	rendering.canvas.style.display = 'block';

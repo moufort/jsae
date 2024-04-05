@@ -6,6 +6,10 @@ import { canvasWidth } from './main.js';
 import { start } from './main.js';
 import { startButtonDebug } from './main.js';
 import { startButton } from './main.js';
+import { socket } from './main.js';
+import { replayMenu } from './main.js';
+import { globalMenu } from './main.js';
+import { scoreInfo } from './main.js';
 export default class Rendering {
 	constructor() {
 		this.canvas = document.querySelector('.gameCanvas');
@@ -65,9 +69,12 @@ export default class Rendering {
 			startButtonDebug.disabled = false;
 			startButton.disabled = false;
 			this.canvas.style.display = 'none';
+			replayMenu.style.display = 'block';
+			globalMenu.style.display = 'none';
 			console.log('mort');
-			//socket.emit('playerDeath');
+			socket.emit('playerDeath');
 			start = false;
+			scoreInfo.innerHTML = `Score : ${joueur.score}`;
 		}
 		players.forEach(player => {
 			if (player.playerID == joueur.playerID) {

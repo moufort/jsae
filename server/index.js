@@ -92,7 +92,7 @@ io.on('connection', socket => {
 					game.playerList[player.playerPlace].shoot();
 			});
 		});
-
+		socket.on('playerDeath', () => {});
 		//Se lance quand un joueur se deconnecte
 		socket.on('disconnect', () => {
 			console.log(`Déconnexion du client ${socket.id}`);
