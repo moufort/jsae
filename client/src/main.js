@@ -23,9 +23,9 @@ const userName = sessionStorage.getItem('userName') || null;
 export const startButton = document.querySelector('.startButton');
 export const startButtonDebug = document.querySelector('.startButtonDebug');
 export const replayMenu = document.querySelector('.replay_menu');
-export const globalMenu = document.querySelector('global_menu');
-export const scoreInfo = document.querySelector('scoreInfo');
-export const replayButton = document.querySelector('replayButton');
+export const globalMenu = document.querySelector('.global_menu');
+export const scoreInfo = document.querySelector('.scoreInfo');
+export const replayButton = document.querySelector('.replayButton');
 export let start = false;
 
 //////////////////////////////   INSCRIPTION CONNECTION  //////////////////////////////

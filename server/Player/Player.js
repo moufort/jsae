@@ -23,8 +23,8 @@ export default class Player {
 		this.life = 3;
 		this.score = 0;
 
-		this.canvasWidth = canvasWidth;
-		this.canvasHeigth = canvasHeigth;
+		// this.canvasWidth = canvasWidth;
+		// this.canvasHeigth = canvasHeigth;
 	}
 
 	move(direction) {
@@ -65,12 +65,12 @@ export default class Player {
 
 		if (this.position[0] < 0) {
 			this.position[0] += this.speedX;
-		} else if (this.position[0] + this.width > canvasWidth) {
+		} else if (this.position[0] + this.width > this.canvasWidth) {
 			this.position[0] -= this.speedX;
 		}
 		if (this.position[1] < 0) {
 			this.position[1] += this.speedY;
-		} else if (this.position[1] + this.heigth > canvasHeigth) {
+		} else if (this.position[1] + this.heigth > this.canvasHeigth) {
 			this.position[1] -= this.speedY;
 		}
 	}

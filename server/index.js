@@ -30,8 +30,8 @@ const io = new IOServer(httpServer, {
 const game = new Game();
 let conManager = new ConnectionManager();
 
-// export let canvasWidth;
-// export let canvasHeigth;
+export let canvasWidth;
+export let canvasHeigth;
 
 //////////////////////////////// STATUS //////////////////////////////
 
