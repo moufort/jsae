@@ -95,7 +95,7 @@ export default class Rendering {
 					shoot.width,
 					shoot.heigth
 				);
-			})
+			});
 			switch (ennemi.avatarURL) {
 				case 'billball':
 					this.context.drawImage(

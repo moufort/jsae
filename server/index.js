@@ -113,11 +113,11 @@ function sendInfo() {
 	if (start) {
 		game.gameLoop();
 		// console.log('GAME LENGTH PLAYER == ' + game.playerList.length);
-		if (game.playerList.length == 0) {
-			start = false;
-			clearInterval(sendIfnoIntervalID);
-		} else io.emit('Jeu', game);
-		// io.emit('Jeu', game);
+		// if (game.playerList.length == 0) {
+		// 	start = false;
+		// 	clearInterval(sendIfnoIntervalID);
+		// } else io.emit('Jeu', game);
+		io.emit('Jeu', game);
 	}
 }
 

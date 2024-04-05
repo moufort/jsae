@@ -46,7 +46,6 @@ export default class Game {
 	gameLoop() {
 		// on fait se déplacer tout les ennemie et on détruit ceux en dehors de l'écran
 		this.moveAllEnnemie();
-		this.shootAllEnnemie();
 		this.moveAllEnnemyShoot();
 		this.destroyEnnemyOutScreen();
 
@@ -93,12 +92,6 @@ export default class Game {
 		});
 	}
 
-	shootAllEnnemie() {
-		this.EnnemyList.forEach(ennemy => {
-			ennemy.shoot();
-		});
-	}
-
 	// Sert à vérifier si il y a colision entre les ennemies et les tirs des joueurs
 	colisionBetweenPlayerShootAndEnnemy() {
 		this.playerList.forEach(player => {
@@ -113,7 +106,7 @@ export default class Game {
 		this.colisionBetweenTwoList(this.playerList, this.EnnemyList);
 	}
 
-	colisionBetweenPlayerAndEnnemyShoot(){
+	colisionBetweenPlayerAndEnnemyShoot() {
 		this.EnnemyList.forEach(ennemy => {
 			this.colisionBetweenTwoList(this.playerList, ennemy.shootList);
 		});
@@ -149,7 +142,7 @@ export default class Game {
 				}
 			}
 			// on retire les entité de la premiére liste qui n'ont plus de vie
-			if (firstList[firstListIndex].life == 0)
+			if (firstList[firstListIndex].life <= 0)
 				firstList.splice(firstListIndex, 1);
 		}
 		return nb;

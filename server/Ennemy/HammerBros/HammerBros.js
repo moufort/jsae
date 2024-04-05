@@ -11,16 +11,19 @@ export default class HammerBros extends genericEnnemy {
 		this.heigth = 30;
 		this.life = 1;
 		this.shootList = [];
+		setInterval(this.shoot.bind(this), 1000);
 	}
 
 	move(player) {
-		if (player.position[1] > this.position[1])
+		if (player == undefined) return;
+		else if (player.position[1] > this.position[1])
 			this.position[1] = this.position[1] + this.speed;
 		else if (player.position[1] < this.position[1])
 			this.position[1] = this.position[1] - this.speed;
 	}
 
 	shoot() {
+		console.log('NOMBRE DE TIR ' + this.shootList.length);
 		this.shootList.push(
 			new hammer(this.position[0], this.position[1] + this.heigth / 2)
 		);
