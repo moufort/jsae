@@ -41,6 +41,25 @@ if (userName != null) {
 	document.querySelector('.connection').classList.add('hide');
 }
 
+////////////////////////////////// CREDIT ///////////////////////////////
+
+const credit = document.querySelector('.credit');
+const backMenu = document.querySelector('.backMenu');
+const creditButton = document.querySelector('.creditButton');
+creditButton.addEventListener('click', () => {
+	globalMenu.classList.remove('show');
+	globalMenu.classList.add('hide');
+	credit.classList.remove('hide');
+	credit.classList.add('show');
+});
+
+backMenu.addEventListener('click', () => {
+	credit.classList.remove('show');
+	credit.classList.add('hide');
+	globalMenu.classList.remove('hide');
+	globalMenu.classList.add('show');
+});
+
 //////////////////////////////// START DEBUG BUTTON ///////////////////////////////
 
 // Start débug button

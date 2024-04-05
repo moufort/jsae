@@ -10,3 +10,22 @@
 .replay_menu{
     display: none;
 }
+
+.credit{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--menu-color-bg);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin: 1rem;
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--menu-color-bg);
+    width: 60%;
+}
+
+table{
+    color: white;
+}
