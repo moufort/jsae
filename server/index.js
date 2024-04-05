@@ -118,6 +118,7 @@ io.on('connection', socket => {
 					game.playerList[player.playerPlace].shoot();
 			});
 		});
+<<<<<<< HEAD
 
 		//////////////////////////////// MORT DU JOUEUR //////////////////////////////
 
@@ -125,6 +126,11 @@ io.on('connection', socket => {
 
 		//////////////////////////////// DÉCONNECTION DU JOUEUR //////////////////////////////
 
+=======
+		socket.on('playerDeath', () => {
+			socket.emit('dead');
+		});
+>>>>>>> refs/remotes/origin/main
 		//Se lance quand un joueur se deconnecte
 		socket.on('disconnect', () => {
 			console.log(`Déconnexion du client ${socket.id}`);
