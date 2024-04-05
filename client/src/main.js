@@ -5,6 +5,8 @@ import SkinEditor from './SkinEditor.js';
 import Rendering from './rendering.js';
 import Keyboard from './keyboard.js';
 
+///////////////////// VARIABLE ET CONSTANTES ///////////////////////////////////////
+
 export const socket = io();
 
 const rendering = new Rendering();
@@ -18,6 +20,16 @@ export let canvasWidth;
 // récupère le nom de l'utilisateur en sessionStorage
 const userName = sessionStorage.getItem('userName') || null;
 
+export const startButton = document.querySelector('.startButton');
+export const startButtonDebug = document.querySelector('.startButtonDebug');
+export const replayMenu = document.querySelector('.replay_menu');
+export const globalMenu = document.querySelector('global_menu');
+export const scoreInfo = document.querySelector('scoreInfo');
+export const replayButton = document.querySelector('replayButton');
+export let start = false;
+
+//////////////////////////////   INSCRIPTION CONNECTION  //////////////////////////////
+
 if (userName != null) {
 	document.querySelectorAll('.forConnected').forEach(forConnected => {
 		forConnected.classList.remove('hide');
@@ -29,13 +41,8 @@ if (userName != null) {
 	document.querySelector('.connection').classList.add('hide');
 }
 
-export const startButton = document.querySelector('.startButton');
-export const startButtonDebug = document.querySelector('.startButtonDebug');
-export const replayMenu = document.querySelector('.replay_menu');
-export const globalMenu = document.querySelector('global_menu');
-export const scoreInfo = document.querySelector('scoreInfo');
-export const replayButton = document.querySelector('replayButton');
-// Start débug button
+//////////////////////////////// START DEBUG BUTTON ///////////////////////////////
+
 startButtonDebug.addEventListener('click', () => {
 	rendering.canvas.style.display = 'block';
 	socket.emit('startGame');
@@ -48,7 +55,8 @@ startButtonDebug.addEventListener('click', () => {
 	startButtonDebug.disabled = true;
 });
 
-// Start button
+//////////////////////////////// START BUTTON //////////////////////////////
+
 startButton.addEventListener('click', () => {
 	rendering.canvas.style.display = 'block';
 	socket.emit('startGame');
@@ -60,20 +68,16 @@ startButton.addEventListener('click', () => {
 	);
 	startButton.disabled = true;
 });
-export let start = false;
+
+//////////////////////////////// INITIALISATION //////////////////////////////
+
 // sert à initialiser quand le server le demande
 socket.on('init', player => {
 	rendering.avatar.src = player.avatarURL;
 	rendering.avatar.addEventListener('load', () => {
 		canvasHeight = player.canvasHeigth;
 		canvasWidth = player.canvasWidth;
-		joueur = new Player(
-			player.name,
-			player.avatarURL,
-			player.playerID,
-			player.canvasWidth,
-			player.canvasHeigth
-		);
+		joueur = new Player(player.name, player.avatarURL, player.playerID);
 		start = true;
 		setInterval(emitShoot, 150);
 
@@ -82,6 +86,8 @@ socket.on('init', player => {
 	rendering.render();
 });
 
+//////////////////////////////// EMIT //////////////////////////////
+
 // Envoie au serveur le signal de tir lorsque espace est presser
 function emitShoot() {
 	if (keyboard.isShooting) socket.emit('PlayerHasShoot');
@@ -89,16 +95,8 @@ function emitShoot() {
 
 // Envoie au serveur le signal de déplacement lorsqueune touche de direction est presser
 function emitDirection() {
-	// if (
-	// 	!(
-	// 		keyboard.direction[0] == '' &&
-	// 		keyboard.direction[1] == '' &&
-	// 		keyboard.direction[2] == '' &&
-	// 		keyboard.direction[3] == ''
-	// 	)
-	// ) {
 	socket.emit('directionPlayerMove', keyboard.direction);
-	// }
+
 	if (joueur.life <= 1) {
 		startButtonDebug.disabled = false;
 		startButton.disabled = false;
@@ -108,13 +106,19 @@ function emitDirection() {
 	}
 }
 
+//////////////////////////////// RENDER //////////////////////////////
+
 rendering.render();
+
+//////////////////////////////// INFORMATION DU JEU //////////////////////////////
 
 //modifie les info lorssque le serveur en envoie de nouvelle
 socket.on('Jeu', game => {
 	players = game.playerList;
 	ennemy = game.EnnemyList;
 });
+
+//////////////////////////////// FORMULAIRE //////////////////////////////
 
 document.querySelectorAll('.form_container').forEach(formCont => {
 	const form = formCont.querySelector('form');

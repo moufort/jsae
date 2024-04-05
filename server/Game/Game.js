@@ -9,38 +9,7 @@ export default class Game {
 		this.ennemyMax = 20;
 	}
 
-	// Verifiy si une entité et son ennemie sont en colision
-	colisionBetweenEntity(entity, ennemy) {
-		let YColision = false;
-		let XColision = false;
-
-		//Verifie si ils se chevauche dans l'axe X
-		if (
-			entity.position[0] <= ennemy.position[0] &&
-			entity.position[0] + entity.width >= ennemy.position[0]
-		) {
-			XColision = true;
-		} else if (
-			entity.position[0] <= ennemy.position[0] + ennemy.width &&
-			entity.position[0] + entity.width >= ennemy.position[0] + ennemy.width
-		) {
-			XColision = true;
-		}
-
-		//Verifie si ils se chevauche dans l'axe Y
-		if (
-			entity.position[1] <= ennemy.position[1] &&
-			entity.position[1] + entity.heigth >= ennemy.position[1]
-		) {
-			YColision = true;
-		} else if (
-			entity.position[1] <= ennemy.position[1] + ennemy.heigth &&
-			entity.position[1] + entity.heigth >= ennemy.position[1] + ennemy.heigth
-		) {
-			YColision = true;
-		}
-		return YColision && XColision;
-	}
+	//////////////////////////////// GAME LOOP //////////////////////////////
 
 	// correspond à un tour de jeu
 	gameLoop() {
@@ -68,14 +37,7 @@ export default class Game {
 		this.ennemySpawn();
 	}
 
-	// Sert à détruire les ennemis en dehors de l'écran
-	destroyEnnemyOutScreen() {
-		for (let index = 0; index < this.EnnemyList.length; index++) {
-			if (this.EnnemyList[index].position[0] < 0) {
-				this.EnnemyList.splice(index, 1);
-			}
-		}
-	}
+	//////////////////////////////// MOVE ENNEMY AND THEIR SHOOT //////////////////////////////
 
 	// sert à déplacer tout les ennemies de la liste des ennemies
 	moveAllEnnemie() {
@@ -93,25 +55,29 @@ export default class Game {
 		});
 	}
 
-	// Sert à vérifier si il y a colision entre les ennemies et les tirs des joueurs
-	colisionBetweenPlayerShootAndEnnemy() {
-		this.playerList.forEach(player => {
-			player.score =
-				player.score +
-				1000 * this.colisionBetweenTwoList(player.shootList, this.EnnemyList);
-		});
+	//////////////////////////////// DESTROY ENNEMI //////////////////////////////
+
+	// Sert à détruire les ennemis en dehors de l'écran
+	destroyEnnemyOutScreen() {
+		for (let index = 0; index < this.EnnemyList.length; index++) {
+			if (this.EnnemyList[index].position[0] < 0) {
+				this.EnnemyList.splice(index, 1);
+			}
+		}
 	}
 
-	// Sert à vérifier si il y a colision entre les ennemies et les joueurs
-	colisionBetweenPlayerAndEnnemy() {
-		this.colisionBetweenTwoList(this.playerList, this.EnnemyList);
+	//////////////////////////////// ENNEMY SPAWN //////////////////////////////
+
+	ennemySpawn() {
+		let proba;
+		while (this.EnnemyList.length < this.ennemyMax) {
+			proba = Math.random() * 100;
+			if (proba >= 90) this.EnnemyList.push(new hammerBros());
+			else this.EnnemyList.push(new BillBall());
+		}
 	}
 
-	colisionBetweenPlayerAndEnnemyShoot() {
-		this.EnnemyList.forEach(ennemy => {
-			this.colisionBetweenTwoList(this.playerList, ennemy.shootList);
-		});
-	}
+	//////////////////////////////// COLISION //////////////////////////////
 
 	// Sert à vérifier si il y a colision entre 2 list d'entité, et retire la vie des entité qui sont rentré en colision
 	colisionBetweenTwoList(firstList, secondList) {
@@ -149,12 +115,56 @@ export default class Game {
 		return nb;
 	}
 
-	ennemySpawn() {
-		let proba;
-		while (this.EnnemyList.length < this.ennemyMax) {
-			proba = Math.random() * 100;
-			if (proba >= 90) this.EnnemyList.push(new hammerBros());
-			else this.EnnemyList.push(new BillBall());
+	// Verifiy si une entité et son ennemie sont en colision
+	colisionBetweenEntity(entity, ennemy) {
+		let YColision = false;
+		let XColision = false;
+
+		//Verifie si ils se chevauche dans l'axe X
+		if (
+			entity.position[0] <= ennemy.position[0] &&
+			entity.position[0] + entity.width >= ennemy.position[0]
+		) {
+			XColision = true;
+		} else if (
+			entity.position[0] <= ennemy.position[0] + ennemy.width &&
+			entity.position[0] + entity.width >= ennemy.position[0] + ennemy.width
+		) {
+			XColision = true;
 		}
+
+		//Verifie si ils se chevauche dans l'axe Y
+		if (
+			entity.position[1] <= ennemy.position[1] &&
+			entity.position[1] + entity.heigth >= ennemy.position[1]
+		) {
+			YColision = true;
+		} else if (
+			entity.position[1] <= ennemy.position[1] + ennemy.heigth &&
+			entity.position[1] + entity.heigth >= ennemy.position[1] + ennemy.heigth
+		) {
+			YColision = true;
+		}
+		return YColision && XColision;
+	}
+
+	// Sert à vérifier si il y a colision entre les ennemies et les tirs des joueurs
+	colisionBetweenPlayerShootAndEnnemy() {
+		this.playerList.forEach(player => {
+			player.score =
+				player.score +
+				1000 * this.colisionBetweenTwoList(player.shootList, this.EnnemyList);
+		});
+	}
+
+	// Sert à vérifier si il y a colision entre les ennemies et les joueurs
+	colisionBetweenPlayerAndEnnemy() {
+		this.colisionBetweenTwoList(this.playerList, this.EnnemyList);
+	}
+
+	colisionBetweenPlayerAndEnnemyShoot() {
+		this.EnnemyList.forEach(ennemy => {
+			this.colisionBetweenTwoList(this.playerList, ennemy.shootList);
+		});
 	}
 }

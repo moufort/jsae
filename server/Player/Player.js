@@ -1,27 +1,31 @@
 // Classe des joueurs, içi on retrouve toute les infos lié aux joueurs, comme le nom, l'id, la position
 // c'est içi qu'il faudra gérer les fonctions comme le déplacement, les tirs, la vie du personnage...
 import shoot from './PlayerShoot/PlayerShoot.js';
+import { canvasHeigth } from '../index.js';
+import { canvasWidth } from '../index.js';
 
 export default class Player {
-	constructor(name, avatarURL, playerID, canvasWidth, canvasHeigth) {
+	constructor(name, avatarURL, playerID) {
 		this.name = name;
 		this.avatarURL = avatarURL;
+		this.playerID = playerID;
+
 		this.position = [0, 0]; // x et y
+		this.width = 100;
+		this.heigth = 45;
+
 		this.speedX = 0;
 		this.speedY = 0;
 		this.speedMax = 5;
-		this.playerID = playerID;
-		this.width = 100;
-		this.heigth = 45;
+		this.accelerationRate = 0.08;
+
 		this.shootList = [];
-		this.canvasWidth = canvasWidth;
-		this.canvasHeigth = canvasHeigth;
 		this.life = 3;
 		this.score = 0;
-		this.accelerationRate = 0.08;
 	}
 
 	move(direction) {
+		// ACCÉLERE OU DÉCELERE LE JOUEUR SUR L'AXE Y
 		if (direction[3] == 'ArrowUp' || direction[2] == 'ArrowDown') {
 			if (this.speedY == 0) this.speedY = 0.5;
 			else if (this.speedY < this.speedMax)
@@ -32,6 +36,7 @@ export default class Player {
 				this.speedY = this.speedY * (1 - this.accelerationRate);
 		}
 
+		// ACCÉLERE OU DÉCELERE LE JOUEUR SUR L'AXE X
 		if (direction[1] == 'ArrowLeft' || direction[0] == 'ArrowRight') {
 			if (this.speedX == 0) this.speedX = 0.5;
 			else if (this.speedX < this.speedMax)
@@ -42,8 +47,7 @@ export default class Player {
 				this.speedX = this.speedX * (1 - this.accelerationRate);
 		}
 
-		console.log(this.speedX);
-		console.log(this.speedY);
+		// DÉPLACE LE JOUEUR
 
 		if (direction[3] == 'ArrowUp')
 			this.position[1] = this.position[1] - this.speedY;
@@ -54,24 +58,22 @@ export default class Player {
 		else if (direction[0] == 'ArrowRight')
 			this.position[0] = this.position[0] + this.speedX;
 
+		// VERIFIE QU'IL NE DÉPASSE PAS LES BORDS DU CANVAS
+
 		if (this.position[0] < 0) {
 			this.position[0] += this.speedX;
-		} else if (this.position[0] + this.width > this.canvasWidth) {
+		} else if (this.position[0] + this.width > canvasWidth) {
 			this.position[0] -= this.speedX;
 		}
 		if (this.position[1] < 0) {
 			this.position[1] += this.speedY;
-		} else if (this.position[1] + this.heigth > this.canvasHeigth) {
+		} else if (this.position[1] + this.heigth > canvasHeigth) {
 			this.position[1] -= this.speedY;
 		}
 	}
 
 	setPlayerPlace(newPlayerPlace) {
 		this.playerPlace = newPlayerPlace; // Place dans le tableau des joueurs dans le Game
-	}
-
-	setPosition(newPosition) {
-		this.position = newPosition;
 	}
 
 	shoot() {

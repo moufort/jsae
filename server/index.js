@@ -9,6 +9,8 @@ import expressStatusMonitor from 'express-status-monitor';
 import ConnectionManager from './Menu/ConnectionManager.js';
 // permet d'avoir une page http://localhost/status pour suivre la consommation mémoire/cpu/etc.
 
+//////////////////////////////// VAIRABLE ET CONSTANTES //////////////////////////////
+
 const firstName = argv[2];
 const fileOptions = { root: process.cwd() };
 
@@ -25,18 +27,34 @@ const io = new IOServer(httpServer, {
 	allowEIO3: true,
 });
 
-// SERT pour afficher le status du site web
-app.use(expressStatusMonitor({ websocket: io }));
-
-// Crée une liste de joueur
 const game = new Game();
 let conManager = new ConnectionManager();
 
 export let canvasWidth;
 export let canvasHeigth;
+
+//////////////////////////////// STATUS //////////////////////////////
+
+// SERT pour afficher le status du site web
+app.use(expressStatusMonitor({ websocket: io }));
+
+//////////////////////////////// LANCEMENT SERVER //////////////////////////////
+
+app.use(express.static('./client/public/'));
+
+// port d'écoute
+httpServer.listen(port, () => {
+	console.log(`Think ${firstName}, Think !`);
+	console.log(`HOME ${port}`);
+});
+
+//////////////////////////////// CONNECTION D'UN JOUEUR //////////////////////////////
+
 //Se lance quand un joueur se connecte
 io.on('connection', socket => {
 	console.log(`Nouvelle connexion du client ${socket.id}`);
+
+	//////////////////////////////// INSCRIPTION ET CONNECTION  //////////////////////////////
 
 	socket.on('register', data => {
 		console.log(
@@ -50,10 +68,14 @@ io.on('connection', socket => {
 		socket.emit('loginResponse', conManager.verify(data.pseudo, data.mdp));
 	});
 
+	//////////////////////////////// SKIN DU JOUEUR //////////////////////////////
+
 	socket.on('editPlayerSkin', data => {
 		console.log(`Changement de skin de ${data.pseudo} pour ${data.skin}`);
 		conManager.setSkinPath(data.pseudo, data.skin);
 	});
+
+	//////////////////////////////// DÉMARRER LA PARTIE //////////////////////////////
 
 	socket.on('startGame', () => {
 		console.log('hello');
@@ -62,6 +84,8 @@ io.on('connection', socket => {
 		// On le met et on lui donne sa place dans le tableau de joueur
 		game.playerList.push(player);
 
+		//////////////////////////////// REÇOIT INFO JOUEUR //////////////////////////////
+
 		// Crée un avatar quand un joueur se connect avec ses info
 		socket.on('userName', (userName, Width, Heigth) => {
 			if (canvasWidth == null || canvasHeigth == null) {
@@ -69,8 +93,6 @@ io.on('connection', socket => {
 				canvasHeigth = Heigth;
 			}
 			game.playerList[player.playerPlace].name = userName;
-			game.playerList[player.playerPlace].canvasWidth = canvasWidth;
-			game.playerList[player.playerPlace].canvasHeigth = canvasHeigth;
 
 			socket.on('inscription', data => {
 				console.log(
@@ -78,12 +100,15 @@ io.on('connection', socket => {
 				);
 			});
 
+			//////////////////////////////// ENVOIE LE PLAYER DU JOUEUR //////////////////////////////
+
 			//Envoie au joueur les informations de son propres avatars
 			socket.emit('init', game.playerList[game.playerList.length - 1]);
 
+			//////////////////////////////// ÉCOUTE DÉPLACEMENT ET TIRE //////////////////////////////
+
 			// Quand un joueur se déplace
 			socket.on('directionPlayerMove', direction => {
-				console.log('MOVE');
 				if (game.playerList.length != 0)
 					game.playerList[player.playerPlace].move(direction);
 			});
@@ -93,7 +118,13 @@ io.on('connection', socket => {
 					game.playerList[player.playerPlace].shoot();
 			});
 		});
+
+		//////////////////////////////// MORT DU JOUEUR //////////////////////////////
+
 		socket.on('playerDeath', () => {});
+
+		//////////////////////////////// DÉCONNECTION DU JOUEUR //////////////////////////////
+
 		//Se lance quand un joueur se deconnecte
 		socket.on('disconnect', () => {
 			console.log(`Déconnexion du client ${socket.id}`);
@@ -105,6 +136,8 @@ io.on('connection', socket => {
 		start = true;
 	});
 });
+
+//////////////////////////////// ENVOIE INFO JEU //////////////////////////////
 
 let start = false;
 const sendIfnoIntervalID = setInterval(sendInfo, 1000 / 60);
@@ -121,11 +154,3 @@ function sendInfo() {
 		io.emit('Jeu', game);
 	}
 }
-
-app.use(express.static('./client/public/'));
-
-// port d'écoute"
-httpServer.listen(port, () => {
-	console.log(`Think ${firstName}, Think !`);
-	console.log(`HOME ${port}`);
-});
