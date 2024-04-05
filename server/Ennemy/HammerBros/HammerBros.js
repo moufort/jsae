@@ -1,11 +1,13 @@
 import genericEnnemy from '../genericEnnemy.js';
 import hammer from './Hammer/Hammer.js';
+import { canvasHeigth } from '../../index.js';
+import { canvasWidth } from '../../index.js';
 
 export default class HammerBros extends genericEnnemy {
 	constructor() {
 		super();
 		this.avatarURL = 'hammerBros';
-		this.position = [1500, Math.random() * 600]; // x et y
+		this.position = [canvasWidth, Math.random() * canvasHeigth]; // x et y
 		this.speed = 6;
 		this.width = 30;
 		this.heigth = 30;
@@ -15,7 +17,9 @@ export default class HammerBros extends genericEnnemy {
 	}
 
 	move(player) {
-		if (player == undefined) return;
+		if (this.position[0] > canvasWidth * 0.9)
+			this.position[0] = this.position[0] - this.speed;
+		else if (player == undefined) return;
 		else if (player.position[1] > this.position[1])
 			this.position[1] = this.position[1] + this.speed;
 		else if (player.position[1] < this.position[1])
@@ -23,7 +27,6 @@ export default class HammerBros extends genericEnnemy {
 	}
 
 	shoot() {
-		console.log('NOMBRE DE TIR ' + this.shootList.length);
 		this.shootList.push(
 			new hammer(this.position[0], this.position[1] + this.heigth / 2)
 		);
