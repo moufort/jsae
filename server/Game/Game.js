@@ -113,7 +113,7 @@ export default class Game {
 		this.colisionBetweenTwoList(this.playerList, this.EnnemyList);
 	}
 
-	colisionBetweenPlayerAndEnnemyShoot(){
+	colisionBetweenPlayerAndEnnemyShoot() {
 		this.EnnemyList.forEach(ennemy => {
 			this.colisionBetweenTwoList(this.playerList, ennemy.shootList);
 		});
@@ -143,13 +143,13 @@ export default class Game {
 					secondList[secondListIndex].life--;
 				}
 				// on retire les entité de la seconde liste qui n'ont plus de vie
-				if (secondList[secondListIndex].life == 0) {
+				if (secondList[secondListIndex].life <= 0) {
 					secondList.splice(secondListIndex, 1);
 					nb += 1;
 				}
 			}
 			// on retire les entité de la premiére liste qui n'ont plus de vie
-			if (firstList[firstListIndex].life == 0)
+			if (firstList[firstListIndex].life <= 0)
 				firstList.splice(firstListIndex, 1);
 		}
 		return nb;

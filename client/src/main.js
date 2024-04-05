@@ -5,7 +5,7 @@ import SkinEditor from './SkinEditor.js';
 import Rendering from './rendering.js';
 import Keyboard from './keyboard.js';
 
-const socket = io();
+export const socket = io();
 
 const rendering = new Rendering();
 const keyboard = new Keyboard();
@@ -29,8 +29,8 @@ if (userName != null) {
 	document.querySelector('.connection').classList.add('hide');
 }
 
-const startButton = document.querySelector('.startButton');
-const startButtonDebug = document.querySelector('.startButtonDebug');
+export const startButton = document.querySelector('.startButton');
+export const startButtonDebug = document.querySelector('.startButtonDebug');
 
 // Start débug button
 startButtonDebug.addEventListener('click', () => {
@@ -57,7 +57,7 @@ startButton.addEventListener('click', () => {
 	);
 	startButton.disabled = true;
 });
-
+export let start = false;
 // sert à initialiser quand le server le demande
 socket.on('init', player => {
 	rendering.avatar.src = player.avatarURL;
@@ -71,7 +71,7 @@ socket.on('init', player => {
 			player.canvasWidth,
 			player.canvasHeigth
 		);
-
+		start = true;
 		setInterval(emitShoot, 150);
 
 		setInterval(emitDirection, 1000 / 60);
@@ -96,8 +96,7 @@ function emitDirection() {
 	) {
 		socket.emit('directionPlayerMove', keyboard.direction);
 	}
-	if (joueur.life <= 0) {
-		joueur.life = 1;
+	if (joueur.life <= 1) {
 		startButtonDebug.disabled = false;
 		startButton.disabled = false;
 		rendering.canvas.style.display = none;

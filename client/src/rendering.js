@@ -3,6 +3,9 @@ import { players } from './main.js';
 import { ennemy } from './main.js';
 import { canvasHeight } from './main.js';
 import { canvasWidth } from './main.js';
+import { start } from './main.js';
+import { startButtonDebug } from './main.js';
+import { startButton } from './main.js';
 export default class Rendering {
 	constructor() {
 		this.canvas = document.querySelector('.gameCanvas');
@@ -55,6 +58,17 @@ export default class Rendering {
 		);
 		this.context.lineWidth = 15;
 		this.context.strokeRect(1, 1, canvasWidth, canvasHeight);
+		let result = players.filter(player => {
+			return player.playerID === joueur.playerID;
+		});
+		if (result.length == 0 && start) {
+			startButtonDebug.disabled = false;
+			startButton.disabled = false;
+			this.canvas.style.display = 'none';
+			console.log('mort');
+			//socket.emit('playerDeath');
+			start = false;
+		}
 		players.forEach(player => {
 			if (player.playerID == joueur.playerID) {
 				for (let index = 0; index < player.life; index++) {
@@ -95,7 +109,7 @@ export default class Rendering {
 					shoot.width,
 					shoot.heigth
 				);
-			})
+			});
 			switch (ennemi.avatarURL) {
 				case 'billball':
 					this.context.drawImage(
@@ -119,7 +133,6 @@ export default class Rendering {
 					break;
 			}
 		});
-
 		requestAnimationFrame(this.render);
 	}
 }
