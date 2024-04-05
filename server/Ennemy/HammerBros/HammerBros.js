@@ -11,16 +11,19 @@ export default class HammerBros extends genericEnnemy {
 		this.heigth = 30;
 		this.life = 1;
 		this.shootList = [];
+		setInterval(this.shoot.bind(this), 1000);
 	}
 
 	move(player) {
-		if (player.position[1] > this.position[1])
+		if (player == undefined) return;
+		else if (player.position[1] > this.position[1])
 			this.position[1] = this.position[1] + this.speed;
 		else if (player.position[1] < this.position[1])
 			this.position[1] = this.position[1] - this.speed;
 	}
 
 	shoot() {
+		console.log('NOMBRE DE TIR ' + this.shootList.length);
 		this.shootList.push(
 			new hammer(this.position[0], this.position[1] + this.heigth / 2)
 		);
@@ -30,5 +33,13 @@ export default class HammerBros extends genericEnnemy {
 		this.shootList.forEach(hammer => {
 			hammer.move();
 		});
+	}
+
+	destroyShootOutOfScreen() {
+		for (let index = 0; index < this.shootList.length; index++) {
+			if (this.shootList[index].position[0] < 0) {
+				this.shootList.splice(index, index + 1);
+			}
+		}
 	}
 }

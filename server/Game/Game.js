@@ -46,7 +46,6 @@ export default class Game {
 	gameLoop() {
 		// on fait se déplacer tout les ennemie et on détruit ceux en dehors de l'écran
 		this.moveAllEnnemie();
-		this.shootAllEnnemie();
 		this.moveAllEnnemyShoot();
 		this.destroyEnnemyOutScreen();
 
@@ -90,12 +89,6 @@ export default class Game {
 			ennemy.shootList.forEach(shoot => {
 				shoot.move();
 			});
-		});
-	}
-
-	shootAllEnnemie() {
-		this.EnnemyList.forEach(ennemy => {
-			ennemy.shoot();
 		});
 	}
 
