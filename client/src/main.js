@@ -26,7 +26,7 @@ export const replayMenu = document.querySelector('.replay_menu');
 export const globalMenu = document.querySelector('.global_menu');
 export const scoreInfo = document.querySelector('.scoreInfo');
 export const replayButton = document.querySelector('.replayButton');
-export let start = false;
+export const start = { isStart: false };
 
 //////////////////////////////   INSCRIPTION CONNECTION  //////////////////////////////
 
@@ -91,7 +91,7 @@ socket.on('init', player => {
 		canvasHeight = player.canvasHeigth;
 		canvasWidth = player.canvasWidth;
 		joueur = new Player(player.name, player.avatarURL, player.playerID);
-		start = true;
+		start.isStart = true;
 		setInterval(emitShoot, 150);
 
 		setInterval(emitDirection, 1000 / 60);

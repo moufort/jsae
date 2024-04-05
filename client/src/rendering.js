@@ -65,14 +65,14 @@ export default class Rendering {
 		let result = players.filter(player => {
 			return player.playerID === joueur.playerID;
 		});
-		if (result.length == 0 && start) {
+		if (result.length == 0 && start.isStart) {
 			this.canvas.style.display = 'none';
 			replayMenu.style.display = 'block';
 			globalMenu.style.display = 'none';
 			console.log('mort');
 			socket.emit('playerDeath');
 			scoreInfo.innerHTML = `Score : ${joueur.score}`;
-			start = false;
+			start.isStart = false;
 		}
 		players.forEach(player => {
 			if (player.playerID == joueur.playerID) {
