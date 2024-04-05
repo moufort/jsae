@@ -32,9 +32,9 @@ if (userName != null) {
 export const startButton = document.querySelector('.startButton');
 export const startButtonDebug = document.querySelector('.startButtonDebug');
 export const replayMenu = document.querySelector('.replay_menu');
-export const globalMenu = document.querySelector('global_menu');
-export const scoreInfo = document.querySelector('scoreInfo');
-export const replayButton = document.querySelector('replayButton');
+export const globalMenu = document.querySelector('.global_menu');
+export const scoreInfo = document.querySelector('.scoreInfo');
+export const replayButton = document.querySelector('.replayButton');
 // Start débug button
 startButtonDebug.addEventListener('click', () => {
 	rendering.canvas.style.display = 'block';
@@ -60,6 +60,18 @@ startButton.addEventListener('click', () => {
 	);
 	startButton.disabled = true;
 });
+replayButton.addEventListener('click', () => {
+	rendering.canvas.style.display = 'block';
+	socket.emit('startGame');
+	socket.emit(
+		'userName',
+		userName,
+		rendering.canvas.width,
+		rendering.canvas.height
+	);
+	console.log(start);
+	replayButton.disabled = true;
+});
 export let start = false;
 // sert à initialiser quand le server le demande
 socket.on('init', player => {
@@ -81,7 +93,9 @@ socket.on('init', player => {
 	});
 	rendering.render();
 });
-
+socket.on('init', () => {
+	start = false;
+});
 // Envoie au serveur le signal de tir lorsque espace est presser
 function emitShoot() {
 	if (keyboard.isShooting) socket.emit('PlayerHasShoot');
@@ -89,16 +103,16 @@ function emitShoot() {
 
 // Envoie au serveur le signal de déplacement lorsqueune touche de direction est presser
 function emitDirection() {
-	// if (
-	// 	!(
-	// 		keyboard.direction[0] == '' &&
-	// 		keyboard.direction[1] == '' &&
-	// 		keyboard.direction[2] == '' &&
-	// 		keyboard.direction[3] == ''
-	// 	)
-	// ) {
-	socket.emit('directionPlayerMove', keyboard.direction);
-	// }
+	if (
+		!(
+			keyboard.direction[0] == '' &&
+			keyboard.direction[1] == '' &&
+			keyboard.direction[2] == '' &&
+			keyboard.direction[3] == ''
+		)
+	) {
+		socket.emit('directionPlayerMove', keyboard.direction);
+	}
 	if (joueur.life <= 1) {
 		startButtonDebug.disabled = false;
 		startButton.disabled = false;

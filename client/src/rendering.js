@@ -66,18 +66,17 @@ export default class Rendering {
 			return player.playerID === joueur.playerID;
 		});
 		if (result.length == 0 && start) {
-			startButtonDebug.disabled = false;
-			startButton.disabled = false;
 			this.canvas.style.display = 'none';
 			replayMenu.style.display = 'block';
 			globalMenu.style.display = 'none';
 			console.log('mort');
 			socket.emit('playerDeath');
-			start = false;
 			scoreInfo.innerHTML = `Score : ${joueur.score}`;
+			start = false;
 		}
 		players.forEach(player => {
 			if (player.playerID == joueur.playerID) {
+				//joueur = player;
 				for (let index = 0; index < player.life; index++) {
 					this.context.drawImage(this.coeur, 30 * index, 0, 30, 25);
 				}
