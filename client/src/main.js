@@ -89,20 +89,19 @@ startButton.addEventListener('click', () => {
 	startButton.disabled = true;
 });
 
-//////////////////////////////// INITIALISATION //////////////////////////////
+//////////////////////////////// REJOUER //////////////////////////////
 
 replayButton.addEventListener('click', () => {
 	rendering.canvas.style.display = 'block';
-	socket.emit('startGame');
-	socket.emit(
-		'userName',
-		userName,
-		rendering.canvas.width,
-		rendering.canvas.height
-	);
-	console.log(start);
+	socket.emit('restart');
+	// console.log(start);
 	replayButton.disabled = true;
 });
+
+//////////////////////////////// INITIALISATION //////////////////////////////
+
+const interval = {shootInterval: 0, directionInterval: 0};
+
 // sert à initialiser quand le server le demande
 socket.on('init', player => {
 	rendering.avatar.src = player.avatarURL;
@@ -111,11 +110,18 @@ socket.on('init', player => {
 		canvasWidth = player.canvasWidth;
 		joueur = new Player(player.name, player.avatarURL, player.playerID);
 		start.isStart = true;
-		setInterval(emitShoot, 150);
+		interval.shootInterval = setInterval(emitShoot, 150);
 
-		setInterval(emitDirection, 1000 / 60);
+		interval.directionInterval = setInterval(emitDirection, 1000 / 60);
 	});
 	rendering.render();
+});
+
+//////////////////////////////// REINITIALISATION //////////////////////////////	
+
+socket.on('reinit', () => {
+	clearInterval(interval.shootInterval);
+	clearInterval(interval.directionInterval);
 });
 
 //////////////////////////////// EMIT //////////////////////////////
@@ -130,9 +136,6 @@ function emitDirection() {
 	socket.emit('directionPlayerMove', keyboard.direction);
 }
 
-//////////////////////////////// RENDER //////////////////////////////
-
-rendering.render();
 
 //////////////////////////////// INFORMATION DU JEU //////////////////////////////
 
@@ -140,6 +143,20 @@ rendering.render();
 socket.on('Jeu', game => {
 	players = game.playerList;
 	ennemy = game.EnnemyList;
+	rendering.render();
+});
+
+//////////////////////////////// FINISH //////////////////////////////
+
+socket.on('finish', () => {
+	replayButton.disabled = false;
+	const canvas = document.querySelector('.gameCanvas');
+	canvas.style.display = 'none';
+	replayMenu.style.display = 'block';
+	globalMenu.style.display = 'none';
+	// socket.emit('playerDeath');
+	scoreInfo.innerHTML = `Score : ${joueur.score}`;
+	start.isStart = false;
 });
 
 //////////////////////////////// FORMULAIRE //////////////////////////////

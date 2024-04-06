@@ -48,7 +48,7 @@ export default class Rendering {
 			);
 		});
 
-		this.render = this.render.bind(this);
+		// this.render = this.render.bind(this);
 	}
 
 	render() {
@@ -63,29 +63,29 @@ export default class Rendering {
 		);
 		this.context.lineWidth = 15;
 		this.context.strokeRect(1, 1, canvasWidth, canvasHeight);
-		let result = players.filter(player => {
-			return player.playerID === joueur.playerID;
-		});
-		if (result.length == 0 && start.isStart) {
-			console.log(players);
-			console.log(start.isStart);
-			replayButton.disabled = false;
-			this.canvas.style.display = 'none';
-			replayMenu.style.display = 'block';
-			globalMenu.style.display = 'none';
-			console.log('mort');
-			socket.emit('playerDeath');
-			scoreInfo.innerHTML = `Score : ${joueur.score}`;
-			cancelAnimationFrame(this.render);
-			start.isStart = false;
-		}
+		// let result = players.filter(player => {
+		// 	return player.playerID === joueur.playerID;
+		// });
+		// if (result.length == 0 && start.isStart) {
+		// 	// console.log(players);
+		// 	// console.log(start.isStart);
+		// 	replayButton.disabled = false;
+		// 	this.canvas.style.display = 'none';
+		// 	replayMenu.style.display = 'block';
+		// 	globalMenu.style.display = 'none';
+		// 	// console.log('mort');
+		// 	socket.emit('playerDeath');
+		// 	scoreInfo.innerHTML = `Score : ${joueur.score}`;
+		// 	cancelAnimationFrame(this.render);
+		// 	start.isStart = false;
+		// }
 		players.forEach(player => {
 			if (player.playerID == joueur.playerID) {
 				//joueur = player;
 				for (let index = 0; index < player.life; index++) {
 					this.context.drawImage(this.coeur, 30 * index, 0, 30, 25);
 				}
-				console.log(player.life);
+				// console.log(player.life);
 				this.context.fillText(`Score = ${player.score}`, 0, 65);
 			}
 			this.context.drawImage(
@@ -144,6 +144,6 @@ export default class Rendering {
 					break;
 			}
 		});
-		requestAnimationFrame(this.render);
+		// requestAnimationFrame(this.render);
 	}
 }

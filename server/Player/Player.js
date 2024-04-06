@@ -10,24 +10,34 @@ export default class Player {
 		this.avatarURL = avatarURL;
 		this.playerID = playerID;
 
-		this.position = [0, 0]; // x et y
-		this.width = 100;
-		this.heigth = 45;
+		this.width = 75;
+		this.heigth = 100;
 
-		this.speedX = 0;
-		this.speedY = 0;
 		this.speedMax = 5;
 		this.accelerationRate = 0.08;
 
-		this.shootList = [];
+		this.canvasWidth;
+		this.canvasHeigth;
+
+		this.init();
+		this.nb = 0;
+	}
+
+	init(){
 		this.life = 3;
 		this.score = 0;
-
-		// this.canvasWidth = canvasWidth;
-		// this.canvasHeigth = canvasHeigth;
+		this.shootList = [];
+		this.speedX = 0;
+		this.speedY = 0;
+		this.position = [0, 0]; // x et y
+		
 	}
 
 	move(direction) {
+
+		console.log("PLAYER NB == " + this.nb++);
+
+		// console.log("X == " + this.speedX + " Y == " + this.speedY)
 		// ACCÉLERE OU DÉCELERE LE JOUEUR SUR L'AXE Y
 		if (direction[3] == 'ArrowUp' || direction[2] == 'ArrowDown') {
 			if (this.speedY == 0) this.speedY = 0.5;

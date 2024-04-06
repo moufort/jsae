@@ -9,6 +9,10 @@ export default class Game {
 		this.ennemyMax = 20;
 	}
 
+	reinit(){
+		this.EnnemyList = [];
+	}
+
 	//////////////////////////////// GAME LOOP //////////////////////////////
 
 	// correspond à un tour de jeu

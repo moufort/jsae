@@ -88,13 +88,14 @@ io.on('connection', socket => {
 
 		// Crée un avatar quand un joueur se connect avec ses info
 		socket.on('userName', (userName, Width, Heigth) => {
+			console.log('hello TOO');
 			if (canvasWidth == null || canvasHeigth == null) {
 				canvasWidth = Width;
 				canvasHeigth = Heigth;
-				game.playerList[player.playerPlace].canvasWidth = canvasWidth;
-				game.playerList[player.playerPlace].canvasHeigth = canvasHeigth;
+				player.canvasWidth = canvasWidth;
+				player.canvasHeigth = canvasHeigth;
 			}
-			game.playerList[player.playerPlace].name = userName;
+			player.name = userName;
 
 			socket.on('inscription', data => {
 				console.log(
@@ -105,20 +106,36 @@ io.on('connection', socket => {
 			//////////////////////////////// ENVOIE LE PLAYER DU JOUEUR //////////////////////////////
 
 			//Envoie au joueur les informations de son propres avatars
-			socket.emit('init', game.playerList[game.playerList.length - 1]);
+			socket.emit('init', player);
 
 			//////////////////////////////// ÉCOUTE DÉPLACEMENT ET TIRE //////////////////////////////
 
 			// Quand un joueur se déplace
+			let nb = 0;
 			socket.on('directionPlayerMove', direction => {
-				if (game.playerList.length != 0)
-					game.playerList[player.playerPlace].move(direction);
+				
+				if (game.playerList[player.playerPlace] != undefined){
+					console.log("INDEX NB == " + nb++);
+					player.move(direction);
+				}
+					
 			});
 
 			socket.on(`PlayerHasShoot`, test => {
-				if (game.playerList.length != 0)
-					game.playerList[player.playerPlace].shoot();
+				if (game.playerList[player.playerPlace] != undefined)
+					player.shoot();
 			});
+		});
+
+		socket.on("restart", () => {
+			game.reinit();
+			player.playerPlace = game.playerList.length;
+			// On le met et on lui donne sa place dans le tableau de joueur
+			game.playerList.push(player);
+			player.init();
+			socket.emit('reinit');
+			socket.emit('init', player);
+			start = true;
 		});
 
 		//////////////////////////////// MORT DU JOUEUR //////////////////////////////
@@ -150,11 +167,12 @@ const sendIfnoIntervalID = setInterval(sendInfo, 1000 / 60);
 function sendInfo() {
 	if (start) {
 		game.gameLoop();
-		console.log('GAME LENGTH PLAYER == ' + game.playerList.length);
-		// if (game.playerList.length == 0) {
-		// 	start = false;
-		// 	//clearInterval(sendIfnoIntervalID);
-		// } else io.emit('Jeu', game);
-		io.emit('Jeu', game);
+		// console.log('GAME LENGTH PLAYER == ' + game.playerList.length);
+		if (game.playerList.length == 0) {
+			start = false;
+			//clearInterval(sendIfnoIntervalID);
+			io.emit('finish');
+		} else io.emit('Jeu', game);
+		// io.emit('Jeu', game);
 	}
 }
