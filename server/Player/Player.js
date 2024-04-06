@@ -34,10 +34,6 @@ export default class Player {
 	}
 
 	move(direction) {
-
-		console.log("PLAYER NB == " + this.nb++);
-
-		// console.log("X == " + this.speedX + " Y == " + this.speedY)
 		// ACCÉLERE OU DÉCELERE LE JOUEUR SUR L'AXE Y
 		if (direction[3] == 'ArrowUp' || direction[2] == 'ArrowDown') {
 			if (this.speedY == 0) this.speedY = 0.5;

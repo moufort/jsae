@@ -100,7 +100,7 @@ replayButton.addEventListener('click', () => {
 
 //////////////////////////////// INITIALISATION //////////////////////////////
 
-const interval = {shootInterval: 0, directionInterval: 0};
+// const interval = {shootInterval: 0, directionInterval: 0, test:0};
 
 // sert à initialiser quand le server le demande
 socket.on('init', player => {
@@ -110,21 +110,34 @@ socket.on('init', player => {
 		canvasWidth = player.canvasWidth;
 		joueur = new Player(player.name, player.avatarURL, player.playerID);
 		start.isStart = true;
-		interval.shootInterval = setInterval(emitShoot, 150);
 
-		interval.directionInterval = setInterval(emitDirection, 1000 / 60);
+		// interval.shootInterval = setInterval(emitShoot, 150);
+		// interval.test = setInterval(add, 1000 / 60);
+		// interval.directionInterval = setInterval(emitDirection, 1000 / 60);
+
+		setInterval(emitShoot, 150);
+		setInterval(add, 1000 / 60);
+		setInterval(emitDirection, 1000 / 60);
 	});
 	rendering.render();
 });
 
 //////////////////////////////// REINITIALISATION //////////////////////////////	
 
-socket.on('reinit', () => {
-	clearInterval(interval.shootInterval);
-	clearInterval(interval.directionInterval);
-});
+// socket.on('reinit', () => {
+// 	clearInterval(interval.shootInterval);
+// 	clearInterval(interval.directionInterval);
+// 	clearInterval(interval.test);
+// });
 
 //////////////////////////////// EMIT //////////////////////////////
+
+
+
+let nb = 0;
+function add() {
+	// console.log("ADD == " + nb++);
+}
 
 // Envoie au serveur le signal de tir lorsque espace est presser
 function emitShoot() {
@@ -132,7 +145,9 @@ function emitShoot() {
 }
 
 // Envoie au serveur le signal de déplacement lorsqueune touche de direction est presser
+let nb2 = 0;
 function emitDirection() {
+	// console.log("DIRECT == " + nb2++);	
 	socket.emit('directionPlayerMove', keyboard.direction);
 }
 

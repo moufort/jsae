@@ -88,7 +88,6 @@ io.on('connection', socket => {
 
 		// Crée un avatar quand un joueur se connect avec ses info
 		socket.on('userName', (userName, Width, Heigth) => {
-			console.log('hello TOO');
 			if (canvasWidth == null || canvasHeigth == null) {
 				canvasWidth = Width;
 				canvasHeigth = Heigth;
@@ -115,7 +114,6 @@ io.on('connection', socket => {
 			socket.on('directionPlayerMove', direction => {
 				
 				if (game.playerList[player.playerPlace] != undefined){
-					console.log("INDEX NB == " + nb++);
 					player.move(direction);
 				}
 					
@@ -133,8 +131,8 @@ io.on('connection', socket => {
 			// On le met et on lui donne sa place dans le tableau de joueur
 			game.playerList.push(player);
 			player.init();
-			socket.emit('reinit');
-			socket.emit('init', player);
+			// socket.emit('reinit');
+			// socket.emit('init', player);
 			start = true;
 		});
 
