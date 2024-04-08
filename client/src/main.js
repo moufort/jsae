@@ -100,8 +100,6 @@ replayButton.addEventListener('click', () => {
 
 //////////////////////////////// INITIALISATION //////////////////////////////
 
-// const interval = {shootInterval: 0, directionInterval: 0, test:0};
-
 // sert à initialiser quand le server le demande
 socket.on('init', player => {
 	rendering.avatar.src = player.avatarURL;
@@ -109,6 +107,7 @@ socket.on('init', player => {
 		canvasHeight = player.canvasHeigth;
 		canvasWidth = player.canvasWidth;
 		joueur = new Player(player.name, player.avatarURL, player.playerID);
+		// joueur = player;
 		start.isStart = true;
 
 		// interval.shootInterval = setInterval(emitShoot, 150);
@@ -116,13 +115,12 @@ socket.on('init', player => {
 		// interval.directionInterval = setInterval(emitDirection, 1000 / 60);
 
 		setInterval(emitShoot, 150);
-		setInterval(add, 1000 / 60);
 		setInterval(emitDirection, 1000 / 60);
 	});
 	rendering.render();
 });
 
-//////////////////////////////// REINITIALISATION //////////////////////////////	
+//////////////////////////////// REINITIALISATION //////////////////////////////
 
 // socket.on('reinit', () => {
 // 	clearInterval(interval.shootInterval);
@@ -132,25 +130,15 @@ socket.on('init', player => {
 
 //////////////////////////////// EMIT //////////////////////////////
 
-
-
-let nb = 0;
-function add() {
-	// console.log("ADD == " + nb++);
-}
-
 // Envoie au serveur le signal de tir lorsque espace est presser
 function emitShoot() {
 	if (keyboard.isShooting) socket.emit('PlayerHasShoot');
 }
 
 // Envoie au serveur le signal de déplacement lorsqueune touche de direction est presser
-let nb2 = 0;
 function emitDirection() {
-	// console.log("DIRECT == " + nb2++);	
 	socket.emit('directionPlayerMove', keyboard.direction);
 }
-
 
 //////////////////////////////// INFORMATION DU JEU //////////////////////////////
 
@@ -163,14 +151,16 @@ socket.on('Jeu', game => {
 
 //////////////////////////////// FINISH //////////////////////////////
 
-socket.on('finish', () => {
+socket.on('finish', player => {
 	replayButton.disabled = false;
 	const canvas = document.querySelector('.gameCanvas');
 	canvas.style.display = 'none';
 	replayMenu.style.display = 'block';
 	globalMenu.style.display = 'none';
 	// socket.emit('playerDeath');
-	scoreInfo.innerHTML = `Score : ${joueur.score}`;
+	scoreInfo.innerHTML = `Ennemy Kill : ${player.nbKill}
+	Temps : ${player.score - player.nbKill * 1000} seconde
+	Score : ${player.score}`;
 	start.isStart = false;
 });
 

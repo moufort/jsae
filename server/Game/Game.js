@@ -9,7 +9,7 @@ export default class Game {
 		this.ennemyMax = 20;
 	}
 
-	reinit(){
+	reinit() {
 		this.EnnemyList = [];
 	}
 
@@ -155,9 +155,12 @@ export default class Game {
 	// Sert à vérifier si il y a colision entre les ennemies et les tirs des joueurs
 	colisionBetweenPlayerShootAndEnnemy() {
 		this.playerList.forEach(player => {
-			player.score =
-				player.score +
-				1000 * this.colisionBetweenTwoList(player.shootList, this.EnnemyList);
+			const kill = this.colisionBetweenTwoList(
+				player.shootList,
+				this.EnnemyList
+			);
+			player.score = player.score + 1000 * kill;
+			player.nbKill += kill;
 		});
 	}
 

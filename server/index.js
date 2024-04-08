@@ -110,22 +110,22 @@ io.on('connection', socket => {
 			//////////////////////////////// ÉCOUTE DÉPLACEMENT ET TIRE //////////////////////////////
 
 			// Quand un joueur se déplace
-			let nb = 0;
 			socket.on('directionPlayerMove', direction => {
-				
-				if (game.playerList[player.playerPlace] != undefined){
+				// console.log(player.playerPlace);
+				if (game.playerList[player.playerPlace] != undefined) {
 					player.move(direction);
+				} else {
+					// console.log('TTTTRRRE ' + player.playerPlace);
+					socket.emit('finish', player);
 				}
-					
 			});
 
 			socket.on(`PlayerHasShoot`, test => {
-				if (game.playerList[player.playerPlace] != undefined)
-					player.shoot();
+				if (game.playerList[player.playerPlace] != undefined) player.shoot();
 			});
 		});
 
-		socket.on("restart", () => {
+		socket.on('restart', () => {
 			game.reinit();
 			player.playerPlace = game.playerList.length;
 			// On le met et on lui donne sa place dans le tableau de joueur
@@ -169,7 +169,7 @@ function sendInfo() {
 		if (game.playerList.length == 0) {
 			start = false;
 			//clearInterval(sendIfnoIntervalID);
-			io.emit('finish');
+			// io.emit('finish');
 		} else io.emit('Jeu', game);
 		// io.emit('Jeu', game);
 	}
