@@ -159,8 +159,8 @@ socket.on('finish', player => {
 	replayMenu.style.display = 'block';
 	globalMenu.style.display = 'none';
 	// socket.emit('playerDeath');
-	scoreInfo.innerHTML = `Ennemy Kill : ${player.nbKill}
-	Temps : ${player.score - player.nbKill * 1000} seconde
+	scoreInfo.innerHTML = `Ennemy Kill : ${player.nbKill} <br>
+	Temps : ${Math.trunc((player.score - player.nbKill * 1000) * (60 / 1000))} seconde <br>
 	Score : ${player.score}`;
 	start.isStart = false;
 });
