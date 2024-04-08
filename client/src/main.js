@@ -105,6 +105,7 @@ replayButton.addEventListener('click', () => {
 // sert à initialiser quand le server le demande
 socket.on('init', player => {
 	rendering.avatar.src = player.avatarURL;
+	rendering.avatarBlesse.src = './image/joueur_blesse.png';
 	rendering.avatar.addEventListener('load', () => {
 		canvasHeight = player.canvasHeigth;
 		canvasWidth = player.canvasWidth;
@@ -122,7 +123,7 @@ socket.on('init', player => {
 	rendering.render();
 });
 
-//////////////////////////////// REINITIALISATION //////////////////////////////	
+//////////////////////////////// REINITIALISATION //////////////////////////////
 
 // socket.on('reinit', () => {
 // 	clearInterval(interval.shootInterval);
@@ -131,8 +132,6 @@ socket.on('init', player => {
 // });
 
 //////////////////////////////// EMIT //////////////////////////////
-
-
 
 let nb = 0;
 function add() {
@@ -147,10 +146,9 @@ function emitShoot() {
 // Envoie au serveur le signal de déplacement lorsqueune touche de direction est presser
 let nb2 = 0;
 function emitDirection() {
-	// console.log("DIRECT == " + nb2++);	
+	// console.log("DIRECT == " + nb2++);
 	socket.emit('directionPlayerMove', keyboard.direction);
 }
-
 
 //////////////////////////////// INFORMATION DU JEU //////////////////////////////
 

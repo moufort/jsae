@@ -18,19 +18,18 @@ export default class Player {
 
 		this.canvasWidth;
 		this.canvasHeigth;
-
+		this.invincibility = 200;
 		this.init();
 		this.nb = 0;
 	}
 
-	init(){
+	init() {
 		this.life = 3;
 		this.score = 0;
 		this.shootList = [];
 		this.speedX = 0;
 		this.speedY = 0;
 		this.position = [0, 0]; // x et y
-		
 	}
 
 	move(direction) {

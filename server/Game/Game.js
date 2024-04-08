@@ -9,7 +9,7 @@ export default class Game {
 		this.ennemyMax = 20;
 	}
 
-	reinit(){
+	reinit() {
 		this.EnnemyList = [];
 	}
 
@@ -39,6 +39,7 @@ export default class Game {
 
 		// Fais apparaître des ennemies tant qu'il y en as moins de 10
 		this.ennemySpawn();
+		this.reduceInvincibility();
 	}
 
 	//////////////////////////////// MOVE ENNEMY AND THEIR SHOOT //////////////////////////////
@@ -56,6 +57,12 @@ export default class Game {
 				shoot.move();
 			});
 			ennemy.destroyShootOutOfScreen();
+		});
+	}
+
+	reduceInvincibility() {
+		this.playerList.forEach(player => {
+			player.invincibility--;
 		});
 	}
 
@@ -103,7 +110,10 @@ export default class Game {
 					)
 				) {
 					// on retire la vie des entité en contact
-					firstList[firstListIndex].life--;
+					if (firstList[firstListIndex].invincibility < 1) {
+						firstList[firstListIndex].life--;
+						firstList[firstListIndex].invincibility = 200;
+					}
 					secondList[secondListIndex].life--;
 				}
 				// on retire les entité de la seconde liste qui n'ont plus de vie

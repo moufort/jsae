@@ -19,6 +19,7 @@ export default class Rendering {
 		this.canvas.width = document.documentElement.clientWidth;
 		this.canvas.height = document.documentElement.clientHeight;
 		this.avatar = new Image();
+		this.avatarBlesse = new Image();
 
 		this.feu = new Image();
 		this.feu.src = './image/feu.png';
@@ -88,13 +89,24 @@ export default class Rendering {
 				// console.log(player.life);
 				this.context.fillText(`Score = ${player.score}`, 0, 65);
 			}
-			this.context.drawImage(
-				this.avatar,
-				player.position[0],
-				player.position[1],
-				player.width,
-				player.heigth
-			);
+			if (player.invincibility < 1) {
+				this.context.drawImage(
+					this.avatar,
+					player.position[0],
+					player.position[1],
+					player.width,
+					player.heigth
+				);
+			} else {
+				this.context.drawImage(
+					this.avatarBlesse,
+					player.position[0],
+					player.position[1],
+					player.width,
+					player.heigth
+				);
+			}
+
 			this.context.fillText(
 				`${player.name}`,
 				player.position[0] + 27,
