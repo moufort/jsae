@@ -15,6 +15,7 @@ const keyboard = new Keyboard();
 export let joueur = new Player('', '', 0);
 export let players = [];
 export let ennemy = [];
+export let bonus = [];
 export let canvasHeight;
 export let canvasWidth;
 // récupère le nom de l'utilisateur en sessionStorage
@@ -147,6 +148,7 @@ function emitDirection() {
 socket.on('Jeu', game => {
 	players = game.playerList;
 	ennemy = game.EnnemyList;
+	bonus = game.BonusList;
 	rendering.render();
 });
 
