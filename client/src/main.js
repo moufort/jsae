@@ -44,7 +44,7 @@ if (userName != null) {
 ////////////////////////////////// CREDIT ///////////////////////////////
 
 const credit = document.querySelector('.credit');
-const backMenu = document.querySelector('.backMenu');
+const creditBackMenu = document.querySelector('.creditBackMenu');
 const creditButton = document.querySelector('.creditButton');
 creditButton.addEventListener('click', () => {
 	globalMenu.classList.remove('show');
@@ -53,13 +53,40 @@ creditButton.addEventListener('click', () => {
 	credit.classList.add('show');
 });
 
-backMenu.addEventListener('click', () => {
+creditBackMenu.addEventListener('click', () => {
 	credit.classList.remove('show');
 	credit.classList.add('hide');
 	globalMenu.classList.remove('hide');
 	globalMenu.classList.add('show');
 });
 
+////////////////////////////////// CLASSEMENT ///////////////////////////////
+
+const classement = document.querySelector('.classement');
+const classementBackMenu = document.querySelector('.classementBackMenu');
+const classementButton = document.querySelector('.classementButton');
+
+classementButton.addEventListener('click', () => {
+	globalMenu.classList.remove('show');
+	globalMenu.classList.add('hide');
+	classement.classList.remove('hide');
+	classement.classList.add('show');
+
+	fetch('./server/serverData.json')
+		.then(response => response.text())
+		.then(responseText => console.log(responseText))
+		// .then(responseText => JSON.parse(responseText))
+		.then(text => {
+			console.log(text);
+		});
+});
+
+classementBackMenu.addEventListener('click', () => {
+	classement.classList.remove('show');
+	classement.classList.add('hide');
+	globalMenu.classList.remove('hide');
+	globalMenu.classList.add('show');
+});
 //////////////////////////////// START DEBUG BUTTON ///////////////////////////////
 
 // Start débug button
