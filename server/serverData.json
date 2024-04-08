@@ -4,7 +4,7 @@
             "pseudo": "pseudo",
             "mdp": "mdp",
             "skinPath": "../../client/public/image/skins/skin.png",
-            "score": 5
+            "score": 91145
         },
         {
             "pseudo": "pseudo2",
@@ -147,6 +147,12 @@
         {
             "pseudo": "jiji",
             "mdp": "jiji",
+            "skinPath": "../../client/public/image/skins/red.png",
+            "score": 0
+        },
+        {
+            "pseudo": "qq",
+            "mdp": "qq",
             "skinPath": "../../client/public/image/skins/red.png",
             "score": 0
         }

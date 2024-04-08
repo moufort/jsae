@@ -105,7 +105,7 @@ startButtonDebug.addEventListener('click', () => {
 	socket.emit('startGame');
 	socket.emit(
 		'userName',
-		userName,
+		sessionStorage.getItem('userName'),
 		rendering.canvas.width,
 		rendering.canvas.height
 	);
@@ -119,7 +119,7 @@ startButton.addEventListener('click', () => {
 	socket.emit('startGame');
 	socket.emit(
 		'userName',
-		userName,
+		sessionStorage.getItem('userName'),
 		rendering.canvas.width,
 		rendering.canvas.height
 	);
