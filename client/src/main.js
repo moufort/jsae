@@ -103,6 +103,7 @@ replayButton.addEventListener('click', () => {
 
 // sert à initialiser quand le server le demande
 socket.on('init', player => {
+	
 	rendering.avatar.src = player.avatarURL;
 	rendering.avatarBlesse.src = './image/joueur_blesse.png';
 	rendering.avatar.addEventListener('load', () => {
@@ -111,7 +112,7 @@ socket.on('init', player => {
 		joueur = new Player(player.name, player.avatarURL, player.playerID);
 		// joueur = player;
 		start.isStart = true;
-
+		
 		// interval.shootInterval = setInterval(emitShoot, 150);
 		// interval.test = setInterval(add, 1000 / 60);
 		// interval.directionInterval = setInterval(emitDirection, 1000 / 60);
@@ -161,8 +162,8 @@ socket.on('finish', player => {
 	replayMenu.style.display = 'block';
 	globalMenu.style.display = 'none';
 	// socket.emit('playerDeath');
-	scoreInfo.innerHTML = `Ennemy Kill : ${player.nbKill}
-	Temps : ${player.score - player.nbKill * 1000} seconde
+	scoreInfo.innerHTML = `Ennemy Kill : ${player.nbKill} <br>
+	Temps : ${Math.trunc((player.score - player.nbKill * 1000) * (60 / 1000))} seconde <br>
 	Score : ${player.score}`;
 	start.isStart = false;
 });
