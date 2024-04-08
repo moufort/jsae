@@ -73,12 +73,21 @@ classementButton.addEventListener('click', () => {
 	classement.classList.remove('hide');
 	classement.classList.add('show');
 
-	fetch('./server/serverData.json')
+	fetch('/serverData')
 		.then(response => response.text())
-		.then(responseText => console.log(responseText))
-		// .then(responseText => JSON.parse(responseText))
+		.then(responseText => JSON.parse(responseText))
 		.then(text => {
-			console.log(text);
+			console.log(text.usersList);
+			classement.querySelector("table").innerHTML = `<tr>
+			<th>Pseudo</th>
+			<th>Score</th>
+		</tr>`;
+				text.usersList.forEach(element => {
+					classement.querySelector("table").innerHTML += `<tr>
+			<td>${element.pseudo}</td>
+			<td>${element.score}</td>
+		</tr>`;
+				})
 		});
 });
 

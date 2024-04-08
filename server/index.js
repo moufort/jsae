@@ -7,6 +7,7 @@ import Player from './Player/Player.js';
 import Game from './Game/Game.js';
 import expressStatusMonitor from 'express-status-monitor';
 import ConnectionManager from './Menu/ConnectionManager.js';
+import fs from 'fs';
 // permet d'avoir une page http://localhost/status pour suivre la consommation mémoire/cpu/etc.
 
 //////////////////////////////// VAIRABLE ET CONSTANTES //////////////////////////////
@@ -37,6 +38,17 @@ export let canvasHeigth;
 
 // SERT pour afficher le status du site web
 app.use(expressStatusMonitor({ websocket: io }));
+
+app.get('/serverData', (req, res) => {
+    fs.readFile('./server/serverData.json', (err, data) => {
+        if (err) {
+            res.status(500).send('Erreur lors de la lecture du fichier');
+            return;
+        }
+        res.setHeader('Content-Type', 'application/json');
+        res.send(data);
+    });
+});
 
 //////////////////////////////// LANCEMENT SERVER //////////////////////////////
 
