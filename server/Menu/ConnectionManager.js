@@ -57,10 +57,9 @@ export default class ConnectionManager {
 
 	register(pseudo, mdp) {
 		if (!pseudo || !mdp) return false;
-		const usersList = this.getUsersList();
-		if (usersList.find(user => user.pseudo === pseudo)) return false;
+		if (this.findUser(pseudo)) return false;
 
-		usersList.push({
+		this.getUsersList().push({
 			pseudo,
 			mdp,
 			skinPath: '../../client/public/image/skins/default.png',
@@ -71,7 +70,7 @@ export default class ConnectionManager {
 	}
 
 	setSkinPath(pseudo, skinPath) {
-		const user = this.getUsersList().find(user => user.pseudo === pseudo);
+		const user = this.findUser(pseudo);
 		if (user) {
 			console.log('setSkinPath', skinPath);
 			user.skinPath = '../../client/public/image/skins/' + skinPath + '.png';
@@ -80,20 +79,22 @@ export default class ConnectionManager {
 		return false;
 	}
 
-	getUserSkinPath(pseudo) {
-		return this.getUser(pseudo).skinPath;
+	setbestScore(pseudo, score) {
+		const user = this.findUser(pseudo);
+		if (user) {
+			if(score > user.score) user.score = score;
+			return this.sync();
+		}
+		return false;
 	}
 
-	getUser(pseudo) {
-		console.log("test" + this.getUsersList().find((user) => user.pseudo === pseudo));
-		console.log(this.getUsersList());
-		return this.getUsersList().find(user => user.pseudo === pseudo);
+	getUserSkinPath(pseudo) {
+		console.log(this.findUser(pseudo));
+		return this.findUser(pseudo).skinPath;
 	}
 
 	verify(pseudo, mdp) {
-		return this.getUsersList().find(
-			user => user.pseudo === pseudo && user.mdp === mdp
-		);
+		return this.findUser(pseudo);
 	}
 
 	sync() {
@@ -106,5 +107,12 @@ export default class ConnectionManager {
 
 	reset() {
 		if (fs.existsSync(this.path)) fs.unlinkSync(this.path);
+	}
+
+	findUser(pseudo){
+		console.log(pseudo);
+		return this.getUsersList().find(function(user) {
+			return user.pseudo === pseudo;
+		} );
 	}
 }
