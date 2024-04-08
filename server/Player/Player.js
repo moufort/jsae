@@ -18,7 +18,7 @@ export default class Player {
 
 		this.canvasWidth;
 		this.canvasHeigth;
-
+		this.invincibility = 200;
 		this.init();
 		this.nb = 0;
 	}

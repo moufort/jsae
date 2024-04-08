@@ -103,6 +103,7 @@ replayButton.addEventListener('click', () => {
 // sert à initialiser quand le server le demande
 socket.on('init', player => {
 	rendering.avatar.src = player.avatarURL;
+	rendering.avatarBlesse.src = './image/joueur_blesse.png';
 	rendering.avatar.addEventListener('load', () => {
 		canvasHeight = player.canvasHeigth;
 		canvasWidth = player.canvasWidth;
