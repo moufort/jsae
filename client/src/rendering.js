@@ -1,6 +1,7 @@
 import { joueur } from './main.js';
 import { players } from './main.js';
 import { ennemy } from './main.js';
+import { bonus } from './main.js';
 import { canvasHeight } from './main.js';
 import { canvasWidth } from './main.js';
 import { start } from './main.js';
@@ -155,6 +156,15 @@ export default class Rendering {
 				default:
 					break;
 			}
+		});
+		bonus.forEach(bon => {
+			this.context.drawImage(
+				this.coeur,
+				bon.position[0],
+				bon.position[1],
+				30,
+				25
+			);
 		});
 		// requestAnimationFrame(this.render);
 	}

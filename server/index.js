@@ -95,6 +95,9 @@ io.on('connection', socket => {
 				player.canvasHeigth = canvasHeigth;
 			}
 			player.name = userName;
+			console.log(conManager.getUserSkinPath(player.name));
+			player.avatarURL = conManager.getUserSkinPath(player.name);
+			console.log(`Le joueur ${player.name} s'est connecté avec l'avatar ${player.avatarURL}`);
 
 			socket.on('inscription', data => {
 				console.log(

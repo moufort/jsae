@@ -1,12 +1,18 @@
 // Classe qui devrait contenir toute les infos du jeu, comme les joueurs, obstacle, ennemie...ect
 // Il faudra faire içi les fonctions le calcul des collision, qu'il faudra boucler dans le server, et envoyer en cas de collision au client
+import Life from '../Bonus/Life.js';
 import BillBall from '../Ennemy/BillBall/BillBall.js';
 import hammerBros from '../Ennemy/HammerBros/HammerBros.js';
+import { canvasHeigth } from '../index.js';
+import { canvasWidth } from '../index.js';
 export default class Game {
 	constructor() {
 		this.playerList = []; // Liste des joueurs
-		this.EnnemyList = []; // Liste des obstacle
+		this.EnnemyList = []; // Liste des obstacles
+		this.BonusList = []; // Liste des bonus
 		this.ennemyMax = 20;
+		this.time = 0;
+		this.nextBonus = 100;
 	}
 
 	reinit() {
@@ -27,6 +33,7 @@ export default class Game {
 			player.moveAllShoot();
 			player.destroyPlayerShootOutOfScreen();
 			player.score = player.score + 1;
+			player.invincibility--;
 		});
 
 		// On vérifie si les joueurs et les ennemies rentre en colision
@@ -34,12 +41,19 @@ export default class Game {
 
 		this.colisionBetweenPlayerAndEnnemyShoot();
 
+		this.colisionBetweenPlayerAndBonus();
+
 		// On vérifie si les tirs des joueurs et les ennemies rentre en colision
 		this.colisionBetweenPlayerShootAndEnnemy();
 
 		// Fais apparaître des ennemies tant qu'il y en as moins de 10
 		this.ennemySpawn();
-		this.reduceInvincibility();
+		this.time++;
+		if (this.nextBonus == this.time) {
+			this.BonusList.push(new Life());
+			this.nextBonus = this.time + Math.floor(500 + Math.random() * 1000);
+		}
+		console.log(this.BonusList.length);
 	}
 
 	//////////////////////////////// MOVE ENNEMY AND THEIR SHOOT //////////////////////////////
@@ -57,12 +71,6 @@ export default class Game {
 				shoot.move();
 			});
 			ennemy.destroyShootOutOfScreen();
-		});
-	}
-
-	reduceInvincibility() {
-		this.playerList.forEach(player => {
-			player.invincibility--;
 		});
 	}
 
@@ -177,6 +185,30 @@ export default class Game {
 	// Sert à vérifier si il y a colision entre les ennemies et les joueurs
 	colisionBetweenPlayerAndEnnemy() {
 		this.colisionBetweenTwoList(this.playerList, this.EnnemyList);
+	}
+
+	colisionBetweenPlayerAndBonus() {
+		for (
+			let playerIndex = 0;
+			playerIndex < this.playerList.length;
+			playerIndex++
+		) {
+			for (
+				let BonusIndex = 0;
+				BonusIndex < this.BonusList.length;
+				BonusIndex++
+			) {
+				if (
+					this.colisionBetweenEntity(
+						this.playerList[playerIndex],
+						this.BonusList[BonusIndex]
+					)
+				) {
+					this.playerList[playerIndex].life++;
+					this.BonusList.splice(BonusIndex, 1);
+				}
+			}
+		}
 	}
 
 	colisionBetweenPlayerAndEnnemyShoot() {

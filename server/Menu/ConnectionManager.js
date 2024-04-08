@@ -80,7 +80,13 @@ export default class ConnectionManager {
 		return false;
 	}
 
+	getUserSkinPath(pseudo) {
+		return this.getUser(pseudo).skinPath;
+	}
+
 	getUser(pseudo) {
+		console.log("test" + this.getUsersList().find((user) => user.pseudo === pseudo));
+		console.log(this.getUsersList());
 		return this.getUsersList().find(user => user.pseudo === pseudo);
 	}
 
