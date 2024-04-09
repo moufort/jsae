@@ -40,14 +40,14 @@ export let canvasHeigth;
 app.use(expressStatusMonitor({ websocket: io }));
 
 app.get('/serverData', (req, res) => {
-    fs.readFile('./server/serverData.json', (err, data) => {
-        if (err) {
-            res.status(500).send('Erreur lors de la lecture du fichier');
-            return;
-        }
-        res.setHeader('Content-Type', 'application/json');
-        res.send(data);
-    });
+	fs.readFile('./server/serverData.json', (err, data) => {
+		if (err) {
+			res.status(500).send('Erreur lors de la lecture du fichier');
+			return;
+		}
+		res.setHeader('Content-Type', 'application/json');
+		res.send(data);
+	});
 });
 
 //////////////////////////////// LANCEMENT SERVER //////////////////////////////
@@ -107,10 +107,12 @@ io.on('connection', socket => {
 				player.canvasHeigth = canvasHeigth;
 			}
 			player.name = userName;
-			console.log("NAME == " + userName);
-			console.log(conManager.getUserSkinPath(player.name));
-			player.avatarURL = conManager.getUserSkinPath(player.name);
-			console.log(`Le joueur ${player.name} s'est connecté avec l'avatar ${player.avatarURL}`);
+			console.log('NAME == ' + userName);
+			// console.log(conManager.getUserSkinPath(player.name));
+			// player.avatarURL = conManager.getUserSkinPath(player.name);
+			console.log(
+				`Le joueur ${player.name} s'est connecté avec l'avatar ${player.avatarURL}`
+			);
 
 			socket.on('inscription', data => {
 				console.log(
@@ -132,7 +134,7 @@ io.on('connection', socket => {
 					player.move(direction);
 				} else {
 					// console.log('TTTTRRRE ' + player.playerPlace);
-					conManager.setbestScore(player.name, player.score)
+					conManager.setbestScore(player.name, player.score);
 					socket.emit('finish', player);
 				}
 			});
